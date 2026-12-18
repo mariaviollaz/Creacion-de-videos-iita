@@ -55,4 +55,4 @@ Completar con el instituto y después actualizar este archivo, el manual y la pl
 - [ ] Trato en los textos: **vos**, **tú** o **usted**
 - [ ] Logo en vector (SVG, PDF o AI) y manual de marca oficial, si existe
 - [ ] Fuente de música con licencia (biblioteca elegida) y voz para locuciones (persona del equipo o voz sintética)
-- [ ] Dónde se guardan los videos (carpeta compartida) y quién aprueba antes de publicar
+- [ ] Dónde se guardan los videos (carpeta compartida) y quién aprueba antes de publicar. La biblioteca de fotos y videos ya tiene carpeta en Drive: «IITA – Biblioteca de medios» (ver `biblioteca/README.md`); falta compartirla con el equipo

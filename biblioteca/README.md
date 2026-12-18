@@ -27,7 +27,9 @@ Qué sirve más para los videos:
 
 ## Dónde vive la biblioteca
 
-La carpeta `medios/` se guarda en la carpeta compartida del instituto (por ejemplo, una carpeta de Google Drive «IITA – Biblioteca de medios»). Hay dos formas de traerla a la computadora donde trabaja Claude:
+La carpeta `medios/` se guarda en Google Drive, en la carpeta **[IITA – Biblioteca de medios](https://drive.google.com/drive/folders/1tvIgVNBTYrm61H4U5ae-m4Apdj-AdIQB)** (id `1tvIgVNBTYrm61H4U5ae-m4Apdj-AdIQB`), con una subcarpeta por evento igual que acá. Para que el equipo suba material, hay que compartirla con quienes corresponda como editores.
+
+Hay dos formas de traerla a la computadora donde trabaja Claude:
 
 - **Recomendada: Google Drive para computadora.** Sincroniza la carpeta compartida con `biblioteca/medios/` y trae los archivos originales, de cualquier tamaño.
 - **Desde Claude, con el conector de Google Drive.** Sirve para buscar y bajar archivos sueltos, pero **solo baja archivos de hasta 10 MB**: los videos originales casi nunca entran. En ese caso, Claude te avisa qué archivos faltan para que los copies a mano.
