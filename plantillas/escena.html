@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Escena con foto · IITA</title>
+<!--
+  Escena con foto: una foto a pantalla completa con movimiento lento (Ken Burns)
+  y un bloque de texto de marca. Es la pieza base de los videos hechos con fotos
+  de la biblioteca (reels promocionales, resúmenes de eventos).
+
+  Parámetros:
+    imagen      ruta a la foto (opcional). Sin imagen, el fondo es azul noche o transparente.
+    enfoque     punto de la foto que tiene que quedar a la vista, como en CSS object-position
+                (por defecto "50% 50%"; por ejemplo "30% 60%" para una cara a la izquierda y abajo)
+    movimiento  acercar (por defecto) | alejar | izquierda | derecha | quieto
+    etiqueta    texto corto en mayúsculas sobre el título (opcional)
+    titulo      hasta ~7 palabras (opcional)
+    bajada      una idea, hasta ~14 palabras (opcional)
+    posicion    abajo (por defecto) | arriba | centro: dónde va el bloque de texto
+    encuadre    completo (por defecto) | tarjeta: en 9:16 y 1:1 la foto (o el video, que el editor
+                superpone en el mismo lugar) va en una franja 16:9 a lo ancho, con el texto arriba.
+                Sirve para fotos y videos horizontales en formato vertical. En 16:9 no cambia nada.
+                Tarjeta en 9:16: x 0, y 840, 1080×608.  En 1:1: x 0, y 400, 1080×608.
+    marca       1 (por defecto) muestra el logo chico arriba | 0 lo oculta
+    fondo       noche (por defecto, si no hay imagen) | transparente (para superponer sobre video con --alpha)
+    formato     16x9 | 9x16 | 1x1     dur  recomendado 3–5 s     salida  1 | 0
+
+  Áreas seguras: en 9:16 el texto queda entre los 250 px de arriba y los 420 px de abajo.
+  En 16:9 deja 96 px a los costados.
+-->
+<link rel="stylesheet" href="base.css">
+<style>
+  body { background: radial-gradient(circle at 80% 20%, #1d4a92 0%, var(--iita-noche) 64%); }
+  body[data-fondo="transparente"] { background: transparent; }
+
+  /* Foto con movimiento */
+  .foto { position: absolute; inset: 0; overflow: hidden; }
+  .foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+              object-position: var(--enfoque, 50% 50%); transform-origin: var(--enfoque, 50% 50%);
+              animation: var(--mov, acercar) calc(var(--dur) * 1s) linear both; }
+  /* Manual de marca, sección 6: acercamiento lento de 5 % a 7 % en toda la escena */
+  @keyframes acercar   { from { transform: scale(1.02); } to { transform: scale(1.08); } }
+  @keyframes alejar    { from { transform: scale(1.08); } to { transform: scale(1.02); } }
+  @keyframes izquierda { from { transform: scale(1.08) translateX(1.8%); } to { transform: scale(1.08) translateX(-1.8%); } }
+  @keyframes derecha   { from { transform: scale(1.08) translateX(-1.8%); } to { transform: scale(1.08) translateX(1.8%); } }
+  @keyframes quieto    { from { transform: scale(1.02); } to { transform: scale(1.02); } }
+
+  /* Velos para que el texto se lea sobre cualquier foto */
+  .velo { position: absolute; inset: 0; pointer-events: none; }
+  .velo-abajo  { background: linear-gradient(to top, rgba(14,34,72,.94) 0%, rgba(14,34,72,.86) 28%, rgba(14,34,72,.58) 46%, rgba(14,34,72,0) 66%); }
+  .velo-arriba { background: linear-gradient(to bottom, rgba(14,34,72,.94) 0%, rgba(14,34,72,.80) 28%, rgba(14,34,72,.30) 50%, rgba(14,34,72,0) 64%); }
+  .velo-centro { background: rgba(14,34,72,.58); }
+  .velo-logo   { background: linear-gradient(to bottom, rgba(14,34,72,.55) 0%, rgba(14,34,72,0) 22%); }
+
+  /* Bloque de texto */
+  .texto { position: absolute; left: 120px; right: 120px; }
+  .etiqueta { font: 600 28px/1.2 var(--fuente-texto); letter-spacing: .16em; text-transform: uppercase;
+              color: var(--iita-naranja); margin-bottom: 26px; }
+  h1 { font: 800 92px/1.04 var(--fuente-titulos); color: var(--iita-blanco); letter-spacing: -.01em;
+       text-wrap: balance; max-width: 1400px; }
+  .franja-iita { --franja-ancho: 240px; --franja-alto: 10px; margin: 34px 0 30px; }
+  .franja-iita span { transform-origin: left; }
+  .bajada { font: 500 38px/1.35 var(--fuente-texto); color: rgba(255,255,255,.88); max-width: 1200px; text-wrap: pretty; }
+  .sin-bajada .franja-iita { margin-bottom: 0; }
+
+  body[data-posicion="abajo"]  .texto { bottom: 96px; }
+  body[data-posicion="arriba"] .texto { top: 96px; }
+  body[data-posicion="centro"] .texto { top: 50%; transform: translateY(-50%); }
+
+  .logo { position: absolute; left: 120px; top: 70px; height: 104px; filter: drop-shadow(0 2px 10px rgba(0,0,0,.25)); }
+  body[data-posicion="arriba"] .logo { top: auto; bottom: 70px; left: auto; right: 120px; }
+
+  /* Tarjeta: foto o video horizontal dentro del formato vertical */
+  .franja-tarjeta { display: none; }
+  body.tarjeta:not(.f-16x9) .foto { top: var(--tarjeta-y); bottom: auto; height: 608px; background: #0a1a38; }
+  body.tarjeta:not(.f-16x9) .franja-tarjeta { display: flex; position: absolute; left: 0; width: 100%;
+       top: calc(var(--tarjeta-y) + 608px); --franja-ancho: 100%; --franja-alto: 12px; }
+  body.tarjeta:not(.f-16x9) .franja-tarjeta span { transform-origin: left; animation: crecer-x .5s var(--curva-entrada) both; }
+  body.tarjeta:not(.f-16x9) .franja-tarjeta span:nth-child(2) { animation-delay: .06s; }
+  body.tarjeta:not(.f-16x9) .franja-tarjeta span:nth-child(3) { animation-delay: .12s; }
+  body.tarjeta:not(.f-16x9) .franja-tarjeta span:nth-child(4) { animation-delay: .18s; }
+  body.tarjeta.f-9x16 { --tarjeta-y: 840px; }
+  body.tarjeta.f-1x1  { --tarjeta-y: 400px; }
+  body.tarjeta.f-9x16 .texto { top: 420px; bottom: auto; }
+  body.tarjeta.f-1x1 .texto { top: 60px; bottom: auto; }
+  body.tarjeta.f-1x1 .texto h1 { font-size: 60px; }
+  body.tarjeta:not(.f-16x9) .velo { display: none; }
+  body.tarjeta.f-9x16 .logo { top: 270px; bottom: auto; left: 80px; right: auto; }
+  body.tarjeta.f-1x1 .logo { display: none; }
+
+  /* Vertical: respeta 250 px arriba, 420 px abajo y 60 px a los costados */
+  .f-9x16 .texto { left: 80px; right: 80px; }
+  .f-9x16 h1 { font-size: 84px; max-width: none; }
+  .f-9x16 .bajada { font-size: 40px; max-width: none; }
+  .f-9x16 .etiqueta { font-size: 30px; }
+  .f-9x16[data-posicion="abajo"]  .texto { bottom: 440px; }
+  .f-9x16[data-posicion="arriba"] .texto { top: 300px; }
+  .f-9x16 .velo-abajo  { background: linear-gradient(to top, rgba(14,34,72,.96) 0%, rgba(14,34,72,.90) 24%, rgba(14,34,72,.55) 44%, rgba(14,34,72,0) 64%); }
+  .f-9x16 .velo-arriba { background: linear-gradient(to bottom, rgba(14,34,72,.96) 0%, rgba(14,34,72,.90) 30%, rgba(14,34,72,.45) 48%, rgba(14,34,72,0) 62%); }
+  .f-9x16 .velo-logo   { background: linear-gradient(to bottom, rgba(14,34,72,.55) 0%, rgba(14,34,72,0) 24%); }
+  .f-9x16 .logo { left: 80px; top: 270px; height: 112px; }
+  .f-9x16[data-posicion="arriba"] .logo { top: auto; bottom: 440px; left: auto; right: 80px; }
+
+  .f-1x1 .texto { left: 80px; right: 80px; }
+  .f-1x1 h1 { font-size: 74px; }
+  .f-1x1 .bajada { font-size: 34px; }
+  .f-1x1[data-posicion="abajo"] .texto { bottom: 80px; }
+  .f-1x1 .logo { left: 80px; top: 60px; height: 92px; }
+
+  /* Entrada */
+  .etiqueta { animation: subir-entrar .55s var(--curva-entrada) .15s both; }
+  h1        { animation: revelar-arriba .7s var(--curva-entrada) .22s both; }
+  .franja-iita span { animation: crecer-x .45s var(--curva-entrada) both; }
+  .franja-iita span:nth-child(1) { animation-delay: .40s; }
+  .franja-iita span:nth-child(2) { animation-delay: .47s; }
+  .franja-iita span:nth-child(3) { animation-delay: .54s; }
+  .franja-iita span:nth-child(4) { animation-delay: .61s; }
+  .bajada   { animation: subir-entrar .65s var(--curva-entrada) .55s both; --desde: 24px; }
+  .logo     { animation: aparecer .6s ease .1s both; }
+
+  /* Salida del texto (la foto sigue: el corte lo hace el editor) */
+  body:not(.sin-salida) .texto { animation: desaparecer .45s var(--curva-salida) calc(var(--dur) * 1s - .5s) forwards; }
+</style>
+</head>
+<body class="con-salida" data-dur="4" data-posicion="abajo">
+  <div class="foto"><img alt=""></div>
+  <div class="velo"></div>
+  <div class="franja-iita franja-tarjeta"><span></span><span></span><span></span><span></span></div>
+  <img class="logo" src="../marca/logo/iita-logo-negativo.png" alt="IITA">
+  <div class="texto">
+    <div class="etiqueta" data-param="etiqueta" data-opcional>Etiqueta</div>
+    <h1 data-param="titulo" data-opcional>Título de la escena</h1>
+    <div class="franja-iita"><span></span><span></span><span></span><span></span></div>
+    <p class="bajada" data-param="bajada" data-opcional>Bajada con una idea clara.</p>
+  </div>
+  <script>
+    // Antes de base.js: preparar foto, posición y velos para que base.js espere su carga.
+    (function () {
+      const q = new URLSearchParams(location.search);
+      const b = document.body;
+      const tarjeta = q.get("encuadre") === "tarjeta";
+      if (tarjeta) b.classList.add("tarjeta");
+      const pos = q.get("posicion") || (tarjeta && q.get("formato") !== "16x9" ? "arriba" : "abajo");
+      b.dataset.posicion = pos;
+      const img = q.get("imagen");
+      if (img) {
+        const el = document.querySelector(".foto img");
+        el.src = img;
+        if (q.get("enfoque")) b.style.setProperty("--enfoque", q.get("enfoque"));
+        b.style.setProperty("--mov", q.get("movimiento") || "acercar");
+      } else {
+        // Sin foto: en tarjeta queda el recuadro vacío donde el editor pone el video.
+        if (tarjeta) document.querySelector(".foto img").remove();
+        else document.querySelector(".foto").remove();
+        if (!q.get("fondo")) b.dataset.fondo = "noche";
+      }
+      const hayTexto = q.get("titulo") || q.get("etiqueta") || q.get("bajada");
+      const velo = document.querySelector(".velo");
+      if (!hayTexto) {
+        document.querySelector(".texto").remove();
+        velo.className = "velo" + (img ? " velo-logo" : "");
+      } else {
+        velo.className = "velo velo-" + pos;
+        if (!q.get("bajada")) document.querySelector(".texto").classList.add("sin-bajada");
+        if (!q.get("titulo")) document.querySelector(".texto .franja-iita").remove();
+      }
+      if (q.get("marca") === "0") document.querySelector(".logo").remove();
+      else if (img && hayTexto && pos !== "arriba") {
+        // Un segundo velo suave arriba para que el logo se lea sobre fotos claras.
+        const v2 = document.createElement("div");
+        v2.className = "velo velo-logo";
+        velo.after(v2);
+      }
+    })();
+  </script>
+  <script src="base.js"></script>
+</body>
+</html>

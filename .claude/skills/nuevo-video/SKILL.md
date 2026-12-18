@@ -1,6 +1,6 @@
 ---
 name: nuevo-video
-description: Produce un video institucional del IITA de punta a punta (brief, guion, piezas de marca, edición y revisión) coordinando a los agentes guionista, motion, editor y revisor-de-marca. Usar cuando alguien pide hacer, editar o rehacer un video del instituto.
+description: Produce un video institucional del IITA de punta a punta (brief, guion, piezas de marca, edición y revisión) coordinando a los agentes archivista, guionista, motion, editor y revisor-de-marca. Usar cuando alguien pide hacer, editar o rehacer un video del instituto, también si es un reel promocional con fotos y videos de la biblioteca de medios.
 ---
 
 # Nuevo video del IITA
@@ -16,7 +16,9 @@ Coordinás la producción. Los agentes hacen el trabajo especializado; vos mante
    - qué material hay (ubicación de los archivos) y si hay autorización de imagen;
    - datos exactos que deben aparecer (fechas, requisitos, nombres y cargos);
    - fecha de publicación.
-3. Pedí que el material grabado se copie (no se mueva) a `crudo/`.
+3. Material:
+   - **Si hay material grabado para este video** (entrevistas, una clase), pedí que se copie (no se mueva) a `crudo/`.
+   - **Si el video se arma con la biblioteca de medios** (reels promocionales, resúmenes de eventos), lanzá el agente **archivista**: actualiza el catálogo si hay archivos nuevos y propone el material con su estado de autorización. Anotá la selección en `brief.md`, en «Material disponible».
 
 ## 2. Guion → aprobación
 
@@ -25,6 +27,16 @@ Coordinás la producción. Los agentes hacen el trabajo especializado; vos mante
 - **No avances sin aprobación explícita del guion** ni con `[CONFIRMAR]` pendientes. Si hay cambios, volvé al guionista.
 
 ## 3. Piezas de marca y edición
+
+**Videos con fotos y clips de la biblioteca** (el caso más común en redes): el guionista, además del guion, escribe `montaje.json` (ver la documentación al principio de `herramientas/montar.py` y el ejemplo de `videos/2026-12-18_piloto-robocup-2026/`). Después:
+
+1. `python3 herramientas/montar.py videos/<video>/montaje.json --previa` arma `trabajo/previa-<formato>.jpg`, un cuadro por escena. **Miralo**: encuadres (que no se corten caras ni el tema), textos y logo. Ajustá `enfoque`, `posicion` o los tramos de video y repetí. Tarda segundos.
+2. `python3 herramientas/montar.py videos/<video>/montaje.json` renderiza todos los formatos con música, transición de marca y cierre, y corre el control técnico.
+3. Mirá las hojas de contactos `trabajo/hoja-<formato>.jpg` antes de pasar a la revisión.
+
+Si no hay música con licencia, `montar.py` genera una provisoria (`"musica": {"generar": {...}}`). Decile a la persona que es provisoria y que hay que cambiarla antes de publicar.
+
+**Videos con material grabado** (entrevistas, clases, eventos filmados):
 
 - Lanzá **motion** con la carpeta: renderiza las piezas en `trabajo/piezas/`.
 - Después lanzá **editor**: arma `salida/` en los formatos pedidos.

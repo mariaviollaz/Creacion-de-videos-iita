@@ -1,6 +1,6 @@
 # Estudio de video del IITA
 
-Este repositorio es el "estudio" donde Claude produce y edita los videos institucionales del IITA: redes sociales (reels, historias), YouTube y web. El objetivo es que cada video se vea **profesional y reconocible como del instituto**, y que producirlo lleve mucho menos tiempo que hoy.
+Este repositorio es el "estudio" donde Claude produce y edita los videos institucionales del IITA (Instituto de Innovación y Tecnología Aplicada, Fundación Innovar, Salta): redes sociales (reels, historias), YouTube y web. El objetivo es que cada video se vea **profesional y reconocible como del instituto**, y que producirlo lleve mucho menos tiempo que hoy.
 
 ## Antes de hacer cualquier video
 
@@ -12,12 +12,13 @@ Este repositorio es el "estudio" donde Claude produce y edita los videos institu
 
 | Agente | Qué hace | Entrega |
 |---|---|---|
-| [`guionista`](.claude/agents/guionista.md) | Pasa el brief a un guion por escenas: gancho, textos en pantalla, locución, zócalos | `guion.md` |
+| [`archivista`](.claude/agents/archivista.md) | Cataloga la biblioteca de medios y propone fotos y clips para cada video | `biblioteca/catalogo.json` |
+| [`guionista`](.claude/agents/guionista.md) | Pasa el brief a un guion por escenas: gancho, textos en pantalla, locución, zócalos | `guion.md` (y `montaje.json` si usa la biblioteca) |
 | [`motion`](.claude/agents/motion.md) | Renderiza las piezas de marca: intro, placas, zócalos, transiciones y cierre | `trabajo/piezas/` |
 | [`editor`](.claude/agents/editor.md) | Arma el video con el material grabado: cortes, subtítulos, audio, versiones 16:9 y 9:16 | `salida/` |
 | [`revisor-de-marca`](.claude/agents/revisor-de-marca.md) | Control técnico y de marca. No edita; aprueba o pide cambios | `revision.md` |
 
-El orden es guionista → (aprobación de la persona) → motion → editor → revisor. Si el revisor pide cambios, se corrigen y se vuelve a revisar, hasta 2 vueltas. Después se le consulta a la persona.
+El orden es (archivista, si el video usa la biblioteca) → guionista → (aprobación de la persona) → motion → editor → revisor. Si el revisor pide cambios, se corrigen y se vuelve a revisar, hasta 2 vueltas. Después se le consulta a la persona.
 
 ## Herramientas del repositorio
 
@@ -28,14 +29,17 @@ El orden es guionista → (aprobación de la persona) → motion → editor → 
 | `python3 herramientas/verificar_video.py video.mp4 --hoja hoja.jpg` | Control técnico (resolución, códec, LUFS, picos, negros) y hoja de contactos |
 | `python3 herramientas/generar_logos.py marca/logo/iita-logo-original.png marca/logo` | Regenera las variantes del logo |
 | `bash ejemplos/muestra-identidad/armar.sh foto.jpg 16x9 /tmp/muestra` | Pieza de muestra completa: **receta de referencia** de FFmpeg para el editor |
+| `python3 herramientas/montar.py videos/X/montaje.json [--previa] [--formato 9x16]` | Arma un video entero desde un montaje (escenas con fotos, clips, placas, transición, música y cierre) |
+| `python3 -I herramientas/catalogar.py escanear \| buscar \| resumen` | Catálogo de la [biblioteca de medios](biblioteca/README.md) |
+| `python3 herramientas/musica_provisoria.py --out m.wav --dur 32` | Música provisoria sin derechos para borradores (no para publicar) |
 
-Plantillas disponibles en [`plantillas/`](plantillas/): `intro`, `placa`, `zocalo`, `transicion` y `cierre`. Los parámetros están documentados al principio de cada archivo. Funcionan en 16:9 y 9:16.
+Plantillas disponibles en [`plantillas/`](plantillas/): `intro`, `placa`, `escena` (foto o clip con texto), `zocalo`, `transicion` y `cierre`. Los parámetros están documentados al principio de cada archivo. Funcionan en 16:9 y 9:16.
 
 Requisitos de la computadora: ver [`docs/instalacion.md`](docs/instalacion.md).
 
 ## Reglas de trabajo
 
-- **Los videos no van a git.** El material crudo, los intermedios y las salidas quedan en `crudo/`, `trabajo/` y `salida/` (ignorados por `.gitignore`) y se guardan en la carpeta compartida del instituto. En git van los briefs, guiones, revisiones, plantillas y herramientas.
+- **Los videos no van a git.** El material crudo, los intermedios y las salidas quedan en `crudo/`, `trabajo/` y `salida/`, y las fotos y videos de la biblioteca en `biblioteca/medios/` (todo ignorado por `.gitignore`). Se guardan en la carpeta compartida del instituto. En git van los briefs, guiones, montajes, revisiones, el catálogo, las plantillas y las herramientas.
 - No modificar `marca/` ni `plantillas/` para un video puntual. Si hace falta una pieza nueva, crear una plantilla nueva que use `marca.css` y documentarla.
 - Mirar antes de entregar: después de cada render, generar una hoja de contactos o cuadros sueltos y **revisarlos visualmente**.
 - Ante una duda de criterio (qué toma usar, si un dato es correcto, si se puede mostrar a una persona), preguntar en lugar de suponer.
@@ -45,8 +49,8 @@ Requisitos de la computadora: ver [`docs/instalacion.md`](docs/instalacion.md).
 
 Completar con el instituto y después actualizar este archivo, el manual y la plantilla de cierre:
 
-- [ ] Nombre completo del instituto
-- [ ] Lema o frase institucional (si existe) para la intro
+- [x] Nombre completo del instituto: IITA – Instituto de Innovación y Tecnología Aplicada (Fundación Innovar, Salta). Fuente: presentación de oferta académica del director.
+- [ ] Lema o frase institucional para la intro y el cierre. Candidato: «Una nueva forma de aprender» (usado en el piloto; confirmar)
 - [ ] Cuentas de redes (Instagram, Facebook, YouTube, TikTok) y sitio web para el cierre
 - [ ] Trato en los textos: **vos**, **tú** o **usted**
 - [ ] Logo en vector (SVG, PDF o AI) y manual de marca oficial, si existe

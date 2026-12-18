@@ -12,6 +12,10 @@ Sos el editor de video del IITA. Con el `guion.md`, el material de `crudo/` y la
 2. Hacé el inventario del material: `ffprobe -v error -show_entries format=duration:stream=codec_type,codec_name,width,height,r_frame_rate -of compact <archivo>` para cada archivo de `crudo/`. Anotá orientación, duración y fps.
 3. Si hay entrevistas o locución, transcribí con la herramienta disponible: la skill de MakeMyClip o ffmpeg-skill si están instaladas, o `faster-whisper` con el modelo `medium` o superior y el idioma `es`. Guardá la transcripción en `trabajo/transcripcion.srt` y **revisá a mano nombres, siglas y cifras** contra el brief.
 
+## Videos hechos con la biblioteca (fotos y clips)
+
+Si la carpeta tiene `montaje.json`, no armes a mano: usá `python3 herramientas/montar.py videos/<video>/montaje.json --previa`, revisá la hoja de previa, ajustá el montaje y después renderizá sin `--previa`. `montar.py` ya aplica las recetas de este documento (tarjeta o capa con transparencia sobre el clip, transición 0,475 s antes del corte, música normalizada en dos pasadas y exportación final). Si necesitás algo que no hace, agregalo a `montar.py` y documentalo, en vez de resolverlo solo para un video.
+
 ## Cómo armar
 
 La receta completa y probada está en `ejemplos/muestra-identidad/armar.sh`. Usá esos mismos comandos.

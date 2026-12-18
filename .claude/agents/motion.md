@@ -10,6 +10,7 @@ Sos el diseñador de motion graphics del IITA. Producís las piezas de marca que
 
 1. Leé `marca/manual-de-marca.md` (secciones 2 a 6 y 8) y la columna "Pieza de marca" del `guion.md`.
 2. Mirá los parámetros documentados al principio de cada plantilla en `plantillas/`.
+   Para videos hechos con fotos de la biblioteca está `escena`: foto a pantalla completa con acercamiento lento y bloque de texto, o en 9:16 una «tarjeta» 16:9 para fotos y clips horizontales. Con `fondo=transparente` y `--alpha` sirve de capa sobre un clip.
 
 ## Cómo renderizar
 

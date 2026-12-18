@@ -1,0 +1,138 @@
+{
+  "nombre": "piloto-robocup-2026",
+  "formatos": [
+    "9x16",
+    "16x9"
+  ],
+  "musica": {
+    "generar": {
+      "bpm": 120,
+      "semilla": 7
+    }
+  },
+  "escenas": [
+    {
+      "id": "01-gancho",
+      "plantilla": "escena",
+      "dur": 3.5,
+      "params": {
+        "imagen": "biblioteca/medios/2026-07_robocup-2026-corea/GOPR0790.JPG",
+        "movimiento": "acercar",
+        "etiqueta": "RoboCup 2026",
+        "titulo": "De Salta al mundial de robótica",
+        "bajada": "Incheon, Corea del Sur"
+      },
+      "9x16": {
+        "posicion": "arriba",
+        "enfoque": "30% 58%"
+      },
+      "16x9": {
+        "enfoque": "50% 62%"
+      }
+    },
+    {
+      "id": "02-equipo",
+      "plantilla": "placa",
+      "dur": 4,
+      "params": {
+        "fondo": "noche",
+        "imagen": "biblioteca/medios/2026-06_robots-low-battery-messi/WhatsApp Image 2026-06-22 at 5.02.42 PM.jpeg",
+        "etiqueta": "Low Battery Messi",
+        "titulo": "Robots hechos por estudiantes",
+        "bajada": "Placas electrónicas propias, diseñadas con ayuda de IA."
+      }
+    },
+    {
+      "id": "03-rescate",
+      "plantilla": "escena",
+      "dur": 4,
+      "video": {
+        "archivo": "biblioteca/medios/2026-07_robocup-2026-corea/VID-20260703-WA0056.mp4",
+        "desde": 70.0,
+        "zoom": 1.15,
+        "enfoque": "45% 35%"
+      },
+      "params": {
+        "encuadre": "tarjeta",
+        "etiqueta": "Rescue Line",
+        "titulo": "Dos equipos: fútbol y rescate",
+        "bajada": "El IITA compitió en dos ligas de RoboCupJunior."
+      },
+      "16x9": {
+        "video": {
+          "zoom": 1.0,
+          "enfoque": "50% 40%"
+        }
+      }
+    },
+    {
+      "id": "04-campeones",
+      "plantilla": "escena",
+      "dur": 3.5,
+      "params": {
+        "imagen": "biblioteca/medios/2026-07_robocup-2026-corea/GOPR0775.JPG",
+        "movimiento": "alejar",
+        "etiqueta": "Soccer Open League",
+        "titulo": "Llegaron como campeones nacionales",
+        "bajada": "1.ª RoboCupJunior Soccer Argentina · Roboliga 2025"
+      },
+      "9x16": {
+        "posicion": "arriba",
+        "enfoque": "51% 69%"
+      },
+      "16x9": {
+        "enfoque": "51% 100%"
+      }
+    },
+    {
+      "id": "05-premiacion",
+      "plantilla": "escena",
+      "dur": 3.5,
+      "params": {
+        "imagen": "biblioteca/medios/2026-07_robocup-2026-corea/IMG-20260705-WA0049.jpg",
+        "encuadre": "tarjeta",
+        "movimiento": "acercar",
+        "etiqueta": "Premiación",
+        "titulo": "Low Battery Messi, en el escenario",
+        "bajada": "RoboCupJunior Soccer · SSL Technical Challenge"
+      }
+    },
+    {
+      "id": "06-embajada",
+      "plantilla": "escena",
+      "dur": 3.5,
+      "params": {
+        "imagen": "biblioteca/medios/2026-07_robocup-2026-corea/20260710_115831.jpg",
+        "encuadre": "tarjeta",
+        "movimiento": "derecha",
+        "etiqueta": "Seúl",
+        "titulo": "Visita a la Embajada Argentina",
+        "bajada": "La delegación del IITA en Corea del Sur."
+      }
+    },
+    {
+      "id": "07-cursos",
+      "plantilla": "placa",
+      "dur": 4.5,
+      "params": {
+        "fondo": "noche",
+        "etiqueta": "En el IITA",
+        "titulo": "Robótica, programación e IA",
+        "bajada": "Cursos de 3 meses, 100 % prácticos y sin requisitos previos."
+      }
+    },
+    {
+      "id": "08-cierre",
+      "plantilla": "cierre",
+      "dur": 4.5,
+      "params": {
+        "mensaje": "Una nueva forma de aprender"
+      }
+    }
+  ],
+  "transiciones": [
+    {
+      "despues_de": "06-embajada"
+    }
+  ]
+}

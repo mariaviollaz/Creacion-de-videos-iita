@@ -8,7 +8,7 @@ Sistema para producir los videos institucionales del IITA con agentes de Claude:
 
 1. Instalar una vez lo necesario en la computadora: [docs/instalacion.md](docs/instalacion.md).
 2. Abrir Claude Code en esta carpeta y escribir **`/nuevo-video`**.
-3. Contar qué video hace falta y copiar el material grabado cuando lo pida.
+3. Contar qué video hace falta. Puede salir de la [biblioteca de medios](biblioteca/README.md) (fotos y videos del instituto ya catalogados) o de material grabado para ese video.
 4. Aprobar el guion. Los agentes arman las piezas de marca, editan y revisan.
 5. Copiar los videos de `salida/` a la carpeta compartida y publicar.
 
@@ -18,9 +18,10 @@ Sistema para producir los videos institucionales del IITA con agentes de Claude:
 |---|---|
 | [`CLAUDE.md`](CLAUDE.md) | Instrucciones generales para Claude y **datos pendientes** del instituto |
 | [`marca/`](marca/) | [Manual de marca para video](marca/manual-de-marca.md), logos, colores, fuentes y muestras |
-| [`plantillas/`](plantillas/) | Piezas animadas de marca: intro, placa, zócalo, transición y cierre (16:9 y 9:16) |
-| [`herramientas/`](herramientas/) | Renderizar plantillas, subtítulos con estilo de marca, control técnico y variantes del logo |
-| [`.claude/agents/`](.claude/agents/) | Los agentes: guionista, motion, editor y revisor de marca |
+| [`biblioteca/`](biblioteca/README.md) | Biblioteca de fotos y videos del instituto y su catálogo (los archivos no van a git) |
+| [`plantillas/`](plantillas/) | Piezas animadas de marca: intro, placa, escena con foto, zócalo, transición y cierre (16:9 y 9:16) |
+| [`herramientas/`](herramientas/) | Armar videos desde un montaje, catalogar la biblioteca, renderizar plantillas, subtítulos, control técnico, música provisoria y variantes del logo |
+| [`.claude/agents/`](.claude/agents/) | Los agentes: archivista, guionista, motion, editor y revisor de marca |
 | [`.claude/skills/nuevo-video/`](.claude/skills/nuevo-video/SKILL.md) | El flujo completo que coordina a los agentes |
 | [`videos/`](videos/) | Una carpeta por video (brief, guion, revisión). Los archivos de video no van a git |
 | [`ejemplos/`](ejemplos/) | Pieza de muestra que usa todas las plantillas; sirve de receta de referencia |
@@ -29,9 +30,11 @@ Sistema para producir los videos institucionales del IITA con agentes de Claude:
 ## Los agentes
 
 ```
-brief.md ──► guionista ──► guion.md ──(aprobación)──► motion ──► piezas de marca
-                                                     editor ──► salida/ (16:9, 9:16, .srt)
-                                                     revisor-de-marca ──► revision.md ──► publicar
+biblioteca/ ──► archivista ──┐
+                             ▼
+brief.md ──────────────► guionista ──► guion.md + montaje.json ──(aprobación)──► motion ──► piezas de marca
+                                                                                 editor ──► salida/ (16:9, 9:16, .srt)
+                                                                                 revisor-de-marca ──► revision.md ──► publicar
 ```
 
 ## Estado
@@ -41,4 +44,6 @@ brief.md ──► guionista ──► guion.md ──(aprobación)──► mot
 - [x] Agentes, flujo `/nuevo-video` y herramientas de control
 - [ ] Completar los datos pendientes del instituto (ver [CLAUDE.md](CLAUDE.md#datos-pendientes))
 - [ ] Logo en vector
-- [ ] Primer video piloto con material real
+- [x] Biblioteca de medios con catálogo y agente archivista
+- [x] Primer video piloto con material real: [RoboCup 2026](videos/2026-12-18_piloto-robocup-2026/) (borrador interno, con datos a confirmar)
+- [ ] Carpeta compartida de la biblioteca y música con licencia

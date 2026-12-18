@@ -20,7 +20,7 @@ const { chromium } = require("playwright");
 
 const RAIZ = path.resolve(__dirname, "..");
 const TIPOS = { ".html": "text/html", ".css": "text/css", ".js": "text/javascript", ".png": "image/png",
-  ".jpg": "image/jpeg", ".svg": "image/svg+xml", ".ttf": "font/ttf", ".woff2": "font/woff2", ".json": "application/json" };
+  ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp", ".svg": "image/svg+xml", ".ttf": "font/ttf", ".woff2": "font/woff2", ".json": "application/json" };
 const TAMANOS = { "16x9": [1920, 1080], "9x16": [1080, 1920], "1x1": [1080, 1080] };
 
 function leerArgs(argv) {
@@ -61,7 +61,7 @@ function servir() {
       : path.normalize(path.join(RAIZ, ruta));
     const permitido = ruta.startsWith("/__archivo/") ? p !== "" : p.startsWith(RAIZ);
     if (!permitido || !fs.existsSync(p) || fs.statSync(p).isDirectory()) { res.writeHead(404); return res.end(); }
-    res.writeHead(200, { "Content-Type": TIPOS[path.extname(p)] || "application/octet-stream" });
+    res.writeHead(200, { "Content-Type": TIPOS[path.extname(p).toLowerCase()] || "application/octet-stream" });
     fs.createReadStream(p).pipe(res);
   });
   return new Promise((r) => srv.listen(0, "127.0.0.1", () => r(srv)));
