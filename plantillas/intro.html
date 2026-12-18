@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Cortina de entrada · IITA</title>
+<!--
+  Cortina de entrada: el logo se arma cuadro por cuadro. Corta: 2,5–3 s.
+  Parámetros: lema (opcional, una línea), fondo=blanco (recomendado)|noche, formato, dur, salida.
+-->
+<link rel="stylesheet" href="base.css">
+<style>
+  body { background: var(--iita-blanco); --lema: var(--iita-gris); }
+  /* Fondo noche más oscuro que el azul del logo, para que el cuadro azul no se pierda. Preferir fondo blanco. */
+  body[data-fondo="noche"] { background: radial-gradient(circle at 50% 40%, #0f2550 0%, #081631 75%);
+                             --lema: rgba(255,255,255,.85); }
+
+  /* Proporciones del logo original x1.5: cuadro 211.5, separación 22.5, texto 382x135. */
+  .logo { position: absolute; left: 50%; top: 50%; width: 445px; transform: translate(-50%, -54%); }
+  .cuadros { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+  .cuadros img { width: 100%; display: block; }
+  .texto { display: block; width: 382px; margin: 52px auto 0; }
+  .lema { position: absolute; left: 0; right: 0; top: calc(50% + 370px); text-align: center;
+          font: 500 36px/1.3 var(--fuente-texto); color: var(--lema); letter-spacing: .01em; }
+
+  .f-9x16 .logo { top: 46%; }
+  .f-9x16 .lema { top: calc(46% + 380px); padding: 0 90px; }
+
+  /* Entrada: sentido horario desde arriba a la izquierda */
+  .cuadros img { animation: saltar .5s var(--curva-entrada) both; }
+  .cuadros img:nth-child(1) { animation-delay: .05s; }
+  .cuadros img:nth-child(2) { animation-delay: .15s; }
+  .cuadros img:nth-child(4) { animation-delay: .25s; }
+  .cuadros img:nth-child(3) { animation-delay: .35s; }
+  .texto { animation: revelar-arriba .6s var(--curva-entrada) .55s both; }
+  .lema  { animation: subir-entrar .6s var(--curva-entrada) .85s both; --desde: 20px; }
+
+  /* Salida */
+  @keyframes alejar { from { opacity: 1; transform: translate(-50%, -54%) scale(1); }
+                      to   { opacity: 0; transform: translate(-50%, -54%) scale(.96); } }
+  body:not(.sin-salida) .logo { animation: alejar .55s var(--curva-salida) var(--t-salida) forwards; }
+  body:not(.sin-salida) .lema { animation: subir-entrar .6s var(--curva-entrada) .85s both,
+                                           desaparecer .45s var(--curva-salida) var(--t-salida) forwards; }
+</style>
+</head>
+<body class="con-salida" data-dur="3">
+  <div class="logo">
+    <div class="cuadros">
+      <img src="../marca/logo/cuadros/azul.png" alt="">
+      <img src="../marca/logo/cuadros/verde.png" alt="">
+      <img src="../marca/logo/cuadros/naranja.png" alt="">
+      <img src="../marca/logo/cuadros/rojo.png" alt="">
+    </div>
+    <img class="texto" src="../marca/logo/texto/iita-azul.png" alt="IITA">
+  </div>
+  <div class="lema" data-param="lema" data-opcional></div>
+  <script>
+    if (new URLSearchParams(location.search).get("fondo") === "noche")
+      document.querySelector(".texto").src = "../marca/logo/texto/iita-blanco.png";
+  </script>
+  <script src="base.js"></script>
+</body>
+</html>

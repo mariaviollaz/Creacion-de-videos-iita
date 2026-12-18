@@ -1,0 +1,46 @@
+/* Tokens de marca IITA para video.
+   Colores medidos sobre el logo oficial. Si el instituto tiene un manual de marca
+   con códigos oficiales (Pantone/CMYK/HEX), reemplazar acá y en colores.json. */
+
+@font-face { font-family: "Montserrat"; font-weight: 600; src: url("fuentes/Montserrat-SemiBold.ttf") format("truetype"); }
+@font-face { font-family: "Montserrat"; font-weight: 700; src: url("fuentes/Montserrat-Bold.ttf") format("truetype"); }
+@font-face { font-family: "Montserrat"; font-weight: 800; src: url("fuentes/Montserrat-ExtraBold.ttf") format("truetype"); }
+@font-face { font-family: "Inter"; font-weight: 400; src: url("fuentes/Inter-Regular.ttf") format("truetype"); }
+@font-face { font-family: "Inter"; font-weight: 500; src: url("fuentes/Inter-Medium.ttf") format("truetype"); }
+@font-face { font-family: "Inter"; font-weight: 600; src: url("fuentes/Inter-SemiBold.ttf") format("truetype"); }
+@font-face { font-family: "Inter"; font-weight: 700; src: url("fuentes/Inter-Bold.ttf") format("truetype"); }
+
+:root {
+  /* Colores del logo */
+  --iita-azul: #1B4384;     /* principal: textos, fondos institucionales */
+  --iita-verde: #0AA736;
+  --iita-naranja: #F1A744;
+  --iita-rojo: #E82E31;
+
+  /* Neutros derivados */
+  --iita-noche: #0E2248;    /* fondo oscuro de placas, intros y cierres */
+  --iita-tinta: #14213D;    /* texto oscuro sobre fondos claros */
+  --iita-gris: #5B6576;     /* texto secundario: cargos, bajadas */
+  --iita-claro: #F4F6FA;    /* fondo claro alternativo */
+  --iita-blanco: #FFFFFF;
+
+  /* Tipografía */
+  --fuente-titulos: "Montserrat", "Arial", sans-serif;  /* 700–800 */
+  --fuente-texto: "Inter", "Arial", sans-serif;         /* 400–600 */
+
+  /* Movimiento: una sola curva para toda la marca */
+  --curva-entrada: cubic-bezier(0.22, 1, 0.36, 1);
+  --curva-salida: cubic-bezier(0.64, 0, 0.78, 0);
+}
+
+/* La franja de cuatro colores: firma visual derivada del logo. */
+.franja-iita {
+  display: flex;
+  height: var(--franja-alto, 10px);
+  width: var(--franja-ancho, 240px);
+}
+.franja-iita > span { flex: 1; }
+.franja-iita > span:nth-child(1) { background: var(--iita-azul); }
+.franja-iita > span:nth-child(2) { background: var(--iita-verde); }
+.franja-iita > span:nth-child(3) { background: var(--iita-naranja); }
+.franja-iita > span:nth-child(4) { background: var(--iita-rojo); }

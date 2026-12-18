@@ -1,0 +1,12 @@
+{
+  "name": "estudio-video-iita",
+  "private": true,
+  "description": "Plantillas de marca y herramientas para producir los videos del IITA con Claude Code",
+  "scripts": {
+    "instalar-navegador": "playwright install chromium",
+    "render": "node herramientas/render_plantilla.cjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.63.0"
+  }
+}

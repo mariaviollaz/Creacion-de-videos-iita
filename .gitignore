@@ -1,0 +1,19 @@
+# Material de video: se guarda en la carpeta compartida, no en git
+videos/*/crudo/
+videos/*/trabajo/
+videos/*/salida/
+ejemplos/*/salida/
+*.mp4
+*.mov
+*.mkv
+*.wav
+*.m4a
+*.mp3
+
+# Entornos y temporales
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+Thumbs.db

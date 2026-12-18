@@ -82,6 +82,8 @@ Las estrellas y fechas son del 18/12/2026. Todos tuvieron actividad en los últi
 
 ## Propuesta: cómo armar los agentes del instituto
 
+> **Estado:** esta propuesta ya está implementada en el repositorio. Ver el [README](../README.md) y [CLAUDE.md](../CLAUDE.md).
+
 Usar este repositorio como el "estudio" del instituto:
 
 ```

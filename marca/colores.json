@@ -1,0 +1,35 @@
+{
+  "fuente": "Medidos sobre el logo oficial (marca/logo/iita-logo-original.png). Reemplazar por los códigos del manual de marca si existe.",
+  "logo": {
+    "azul": "#1B4384",
+    "verde": "#0AA736",
+    "naranja": "#F1A744",
+    "rojo": "#E82E31"
+  },
+  "neutros": {
+    "noche": "#0E2248",
+    "tinta": "#14213D",
+    "gris": "#5B6576",
+    "claro": "#F4F6FA",
+    "blanco": "#FFFFFF"
+  },
+  "texto_sobre_fondo": {
+    "azul": "blanco",
+    "noche": "blanco",
+    "rojo": "blanco (solo textos grandes)",
+    "verde": "noche",
+    "naranja": "noche (nunca blanco: contraste 2:1)",
+    "blanco": "azul o tinta",
+    "claro": "azul o tinta"
+  },
+  "tipografia": {
+    "titulos": { "familia": "Montserrat", "pesos": [700, 800], "archivos": "marca/fuentes/Montserrat-*.ttf" },
+    "texto_y_subtitulos": { "familia": "Inter", "pesos": [400, 500, 600, 700], "archivos": "marca/fuentes/Inter-*.ttf" }
+  },
+  "formatos": {
+    "horizontal": { "uso": "YouTube, web, pantallas", "tamano": "1920x1080", "fps": 30 },
+    "vertical": { "uso": "Reels, TikTok, Shorts, historias", "tamano": "1080x1920", "fps": 30 },
+    "cuadrado": { "uso": "publicaciones del feed (opcional)", "tamano": "1080x1080", "fps": 30 }
+  },
+  "audio": { "loudness_lufs": -14, "true_peak_dbtp": -1.0, "musica_bajo_voz_db": -18 }
+}

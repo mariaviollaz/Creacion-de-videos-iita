@@ -1,0 +1,53 @@
+@import url("../marca/marca.css");
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  width: var(--ancho);
+  height: var(--alto);
+  overflow: hidden;
+  background: transparent;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+}
+
+body.f-16x9 { --ancho: 1920px; --alto: 1080px; }
+body.f-9x16 { --ancho: 1080px; --alto: 1920px; }
+body.f-1x1  { --ancho: 1080px; --alto: 1080px; }
+
+/* Todas las animaciones usan fill-mode both, para que cada cuadro sea determinista
+   cuando el renderizador fija el tiempo. */
+[class*="anim-"] { animation-fill-mode: both; }
+
+/* Salida: empieza 0.6 s antes del final. --dur la fija base.js. */
+.con-salida { --t-salida: calc(var(--dur) * 1s - 0.6s); }
+
+@keyframes subir-entrar {
+  from { opacity: 0; transform: translateY(var(--desde, 36px)); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes subir-salir {
+  from { opacity: 1; transform: none; }
+  to   { opacity: 0; transform: translateY(calc(var(--desde, 36px) * -0.5)); }
+}
+@keyframes aparecer { from { opacity: 0; } to { opacity: 1; } }
+@keyframes desaparecer { from { opacity: 1; } to { opacity: 0; } }
+@keyframes crecer-x { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes encoger-x { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+@keyframes saltar {
+  0%   { transform: scale(0); }
+  70%  { transform: scale(1.06); }
+  100% { transform: scale(1); }
+}
+@keyframes revelar-arriba {
+  from { clip-path: inset(100% 0 0 0); transform: translateY(20px); }
+  to   { clip-path: inset(0 0 0 0); transform: none; }
+}
+@keyframes revelar-derecha {
+  from { clip-path: inset(0 100% 0 0); }
+  to   { clip-path: inset(0 0 0 0); }
+}
+@keyframes ocultar-izquierda {
+  from { clip-path: inset(0 0 0 0); }
+  to   { clip-path: inset(0 100% 0 0); }
+}

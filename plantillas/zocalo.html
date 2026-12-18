@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Zócalo · IITA</title>
+<!--
+  Zócalo (lower third): nombre y cargo de quien habla. Fondo transparente:
+  renderizar con --alpha y superponer sobre el video.
+  Parámetros: nombre, cargo, formato 16x9|9x16, dur (recomendado 5–6 s), salida 1|0.
+-->
+<link rel="stylesheet" href="base.css">
+<style>
+  .zocalo { position: absolute; left: 120px; bottom: 200px; display: flex; align-items: stretch;
+            filter: drop-shadow(0 10px 28px rgba(8, 20, 45, .28)); }
+  .zocalo { --alto: 140px; }
+  .marca { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; width: var(--alto); height: var(--alto);
+           margin-right: 10px; flex: none; }
+  .marca span { display: block; }
+  .marca span:nth-child(1) { background: var(--iita-azul); }
+  .marca span:nth-child(2) { background: var(--iita-verde); }
+  .marca span:nth-child(3) { background: var(--iita-naranja); }
+  .marca span:nth-child(4) { background: var(--iita-rojo); }
+  .tarjeta { background: var(--iita-blanco); padding: 0 40px 2px 32px; display: flex; flex-direction: column;
+             justify-content: center; min-width: 420px; height: var(--alto); }
+  .nombre { font: 700 46px/1.12 var(--fuente-titulos); color: var(--iita-azul); white-space: nowrap; }
+  .cargo { font: 500 30px/1.3 var(--fuente-texto); color: var(--iita-gris); margin-top: 6px; white-space: nowrap; }
+
+  .f-9x16 .zocalo { left: 60px; bottom: 780px; }
+  .f-9x16 .nombre { font-size: 44px; }
+  .f-9x16 .cargo { font-size: 29px; }
+  .f-9x16 .zocalo { --alto: 134px; }
+  .f-9x16 .tarjeta { min-width: 0; padding: 0 34px 2px 28px; }
+
+  /* Entrada */
+  .marca span { animation: saltar .45s var(--curva-entrada) both; }
+  .marca span:nth-child(1) { animation-delay: .00s; }
+  .marca span:nth-child(2) { animation-delay: .07s; }
+  .marca span:nth-child(4) { animation-delay: .14s; }
+  .marca span:nth-child(3) { animation-delay: .21s; }
+  .tarjeta { animation: revelar-derecha .55s var(--curva-entrada) .22s both; }
+  .nombre  { animation: subir-entrar .55s var(--curva-entrada) .38s both; --desde: 18px; }
+  .cargo   { animation: subir-entrar .55s var(--curva-entrada) .48s both; --desde: 18px; }
+
+  /* Salida */
+  body:not(.sin-salida) .tarjeta {
+    animation: revelar-derecha .55s var(--curva-entrada) .22s both,
+               ocultar-izquierda .4s var(--curva-salida) var(--t-salida) forwards; }
+  body:not(.sin-salida) .marca { animation: desaparecer .3s var(--curva-salida) calc(var(--dur) * 1s - 0.3s) forwards; }
+</style>
+</head>
+<body class="con-salida" data-dur="5.5">
+  <div class="zocalo">
+    <div class="marca"><span></span><span></span><span></span><span></span></div>
+    <div class="tarjeta">
+      <div class="nombre" data-param="nombre">Nombre Apellido</div>
+      <div class="cargo" data-param="cargo" data-opcional>Cargo o función</div>
+    </div>
+  </div>
+  <script src="base.js"></script>
+</body>
+</html>

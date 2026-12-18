@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Placa de título · IITA</title>
+<!--
+  Placa de título: apertura de un tema, anuncio, dato destacado.
+  Parámetros:
+    etiqueta  texto corto en mayúsculas sobre el título (opcional)
+    titulo    hasta ~6 palabras
+    bajada    una idea, hasta ~14 palabras (opcional)
+    imagen    ruta a una foto (opcional): se muestra en mosaico de 4 cuadros, como el logo
+    fondo     noche (por defecto) | blanco
+    formato   16x9 | 9x16      dur  recomendado 4–5 s      salida  1 | 0
+-->
+<link rel="stylesheet" href="base.css">
+<style>
+  body { --texto: var(--iita-blanco); --texto-2: rgba(255,255,255,.84); --acento: var(--iita-naranja);
+         background: radial-gradient(circle at 80% 20%, #1d4a92 0%, var(--iita-noche) 64%); }
+  body[data-fondo="blanco"] { --texto: var(--iita-azul); --texto-2: var(--iita-gris); --acento: var(--iita-rojo);
+         background: var(--iita-blanco); }
+
+  .contenido { position: absolute; left: 150px; top: 50%; transform: translateY(-50%); max-width: 1180px; }
+  .etiqueta { font: 600 30px/1 var(--fuente-texto); letter-spacing: .18em; text-transform: uppercase;
+              color: var(--acento); margin-bottom: 34px; }
+  h1 { font: 800 104px/1.04 var(--fuente-titulos); color: var(--texto); letter-spacing: -.01em; text-wrap: balance; }
+  .franja-iita { --franja-ancho: 280px; --franja-alto: 12px; margin: 46px 0 40px; }
+  .franja-iita span { transform-origin: left; }
+  .bajada { font: 500 42px/1.35 var(--fuente-texto); color: var(--texto-2); max-width: 1000px; text-wrap: pretty; }
+  .logo { position: absolute; left: 150px; bottom: 84px; height: 118px; }
+
+  /* Mosaico de foto: 2x2 como el logo. --m lado total, --g separación. */
+  .mosaico { --m: 760px; --g: 22px; --t: calc((var(--m) - var(--g)) / 2);
+             position: absolute; width: var(--m); height: var(--m); right: 150px; top: calc(50% - var(--m) / 2); }
+  .mosaico .cuadro { position: absolute; width: var(--t); height: var(--t); overflow: hidden; }
+  .mosaico .cuadro img { position: absolute; width: var(--m); height: var(--m); object-fit: cover;
+                         transform-origin: 50% 50%; animation: acercar calc(var(--dur) * 1s) linear both; }
+  .mosaico .cuadro:nth-child(1) { left: 0; top: 0; }
+  .mosaico .cuadro:nth-child(2) { right: 0; top: 0; }
+  .mosaico .cuadro:nth-child(3) { left: 0; bottom: 0; }
+  .mosaico .cuadro:nth-child(4) { right: 0; bottom: 0; }
+  .mosaico .cuadro:nth-child(1) img { left: 0; top: 0; }
+  .mosaico .cuadro:nth-child(2) img { right: 0; top: 0; }
+  .mosaico .cuadro:nth-child(3) img { left: 0; bottom: 0; }
+  .mosaico .cuadro:nth-child(4) img { right: 0; bottom: 0; }
+  .mosaico .cuadro::after { content: ""; position: absolute; inset: 0; transform-origin: top;
+                            animation: destapar .55s var(--curva-entrada) both; }
+  .mosaico .cuadro:nth-child(1)::after { background: var(--iita-azul);    animation-delay: .45s; }
+  .mosaico .cuadro:nth-child(2)::after { background: var(--iita-verde);   animation-delay: .55s; }
+  .mosaico .cuadro:nth-child(3)::after { background: var(--iita-naranja); animation-delay: .65s; }
+  .mosaico .cuadro:nth-child(4)::after { background: var(--iita-rojo);    animation-delay: .75s; }
+  .mosaico .cuadro { animation: saltar .5s var(--curva-entrada) both; }
+  .mosaico .cuadro:nth-child(1) { animation-delay: .05s; }
+  .mosaico .cuadro:nth-child(2) { animation-delay: .12s; }
+  .mosaico .cuadro:nth-child(3) { animation-delay: .19s; }
+  .mosaico .cuadro:nth-child(4) { animation-delay: .26s; }
+  @keyframes destapar { from { transform: scaleY(1); } to { transform: scaleY(0); } }
+  @keyframes acercar { from { transform: scale(1.0); } to { transform: scale(1.07); } }
+
+  body.con-imagen .contenido { max-width: 760px; }
+  body.con-imagen h1 { font-size: 88px; }
+  body.con-imagen .bajada { font-size: 36px; }
+
+  /* Vertical */
+  .f-9x16 .contenido { left: 90px; right: 90px; top: 50%; max-width: none; }
+  .f-9x16 h1 { font-size: 98px; }
+  .f-9x16 .bajada { font-size: 42px; }
+  .f-9x16 .logo { left: 90px; top: 250px; bottom: auto; height: 150px; }
+  .f-9x16 .mosaico { --m: 700px; left: 190px; right: auto; top: 220px; }
+  body.f-9x16.con-imagen .contenido { top: 975px; transform: none; max-width: none; }
+  body.f-9x16.con-imagen h1 { font-size: 86px; }
+  body.f-9x16.con-imagen .logo { display: none; }
+  body.f-9x16.con-imagen .franja-iita { margin: 36px 0 30px; }
+
+  /* Entrada */
+  .etiqueta { animation: subir-entrar .6s var(--curva-entrada) .10s both; }
+  h1        { animation: subir-entrar .7s var(--curva-entrada) .20s both; --desde: 48px; }
+  .franja-iita span { animation: crecer-x .45s var(--curva-entrada) both; }
+  .franja-iita span:nth-child(1) { animation-delay: .35s; }
+  .franja-iita span:nth-child(2) { animation-delay: .43s; }
+  .franja-iita span:nth-child(3) { animation-delay: .51s; }
+  .franja-iita span:nth-child(4) { animation-delay: .59s; }
+  .bajada   { animation: subir-entrar .7s var(--curva-entrada) .50s both; }
+  .logo     { animation: aparecer .8s ease .70s both; }
+
+  /* Salida (se omite con salida=0) */
+  body:not(.sin-salida) .contenido { animation: desaparecer .5s var(--curva-salida) var(--t-salida) forwards; }
+  body:not(.sin-salida) .mosaico   { animation: desaparecer .5s var(--curva-salida) var(--t-salida) forwards; }
+  body:not(.sin-salida) .logo { animation: aparecer .8s ease .70s both, desaparecer .5s var(--curva-salida) var(--t-salida) forwards; }
+</style>
+</head>
+<body class="con-salida" data-dur="4.5">
+  <div class="mosaico">
+    <div class="cuadro"><img alt=""></div><div class="cuadro"><img alt=""></div>
+    <div class="cuadro"><img alt=""></div><div class="cuadro"><img alt=""></div>
+  </div>
+  <div class="contenido">
+    <div class="etiqueta" data-param="etiqueta" data-opcional>Instituto</div>
+    <h1 data-param="titulo">Título del video</h1>
+    <div class="franja-iita"><span></span><span></span><span></span><span></span></div>
+    <p class="bajada" data-param="bajada" data-opcional>Bajada con una idea clara, en una o dos líneas.</p>
+  </div>
+  <img class="logo" src="../marca/logo/iita-logo-negativo.png" alt="IITA">
+  <script>
+    // Antes de base.js: preparar imagen y logo para que base.js espere su carga.
+    (function () {
+      const q = new URLSearchParams(location.search);
+      const img = q.get("imagen");
+      if (img) {
+        document.body.classList.add("con-imagen");
+        document.querySelectorAll(".mosaico img").forEach((el) => (el.src = img));
+      } else {
+        document.querySelector(".mosaico").remove();
+      }
+      if (q.get("fondo") === "blanco")
+        document.querySelector(".logo").src = "../marca/logo/iita-logo-color.png";
+    })();
+  </script>
+  <script src="base.js"></script>
+</body>
+</html>

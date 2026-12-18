@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Transición · IITA</title>
+<!--
+  Barrido de cuatro colores entre dos escenas. Fondo transparente: renderizar con --alpha.
+  Dura 1 s. La pantalla queda cubierta entre 0,45 s y 0,50 s: hacer el corte en 0,475 s.
+  Parámetros: formato, dur (dejar en 1).
+-->
+<link rel="stylesheet" href="base.css">
+<style>
+  .paneles { position: absolute; inset: 0; display: flex; }
+  .paneles span { flex: 1; transform: translateY(101%);
+                  animation: cubrir .30s var(--curva-entrada) both, descubrir .30s var(--curva-salida) forwards; }
+  .f-9x16 .paneles { flex-direction: column; }
+  .f-9x16 .paneles span { transform: translateX(-101%); animation-name: cubrir-h, descubrir-h; }
+  .paneles span:nth-child(1) { background: var(--iita-azul);    animation-delay: .00s, .50s; }
+  .paneles span:nth-child(2) { background: var(--iita-verde);   animation-delay: .05s, .55s; }
+  .paneles span:nth-child(3) { background: var(--iita-naranja); animation-delay: .10s, .60s; }
+  .paneles span:nth-child(4) { background: var(--iita-rojo);    animation-delay: .15s, .65s; }
+  @keyframes cubrir    { from { transform: translateY(101%); } to { transform: translateY(0); } }
+  @keyframes descubrir { from { transform: translateY(0); } to { transform: translateY(-101%); } }
+  @keyframes cubrir-h    { from { transform: translateX(-101%); } to { transform: translateX(0); } }
+  @keyframes descubrir-h { from { transform: translateX(0); } to { transform: translateX(101%); } }
+</style>
+</head>
+<body data-dur="1">
+  <div class="paneles"><span></span><span></span><span></span><span></span></div>
+  <script src="base.js"></script>
+</body>
+</html>

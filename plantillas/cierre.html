@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Placa de cierre · IITA</title>
+<!--
+  Placa de cierre: logo + mensaje + dónde seguir al instituto. 4–5 s.
+  Parámetros: mensaje, redes (ej. "@cuenta"), web (ej. "sitio.edu.ar"), formato, dur, salida.
+  Completar redes y web con los datos reales (ver CLAUDE.md).
+-->
+<link rel="stylesheet" href="base.css">
+<style>
+  body { background: var(--iita-blanco); }
+  .logo { position: absolute; left: 250px; top: calc(50% - 229px); height: 440px; }
+  .linea { position: absolute; left: 700px; top: 50%; width: 3px; height: 320px; margin-top: -170px;
+           background: #E3E7EF; transform-origin: top; }
+  .texto { position: absolute; left: 780px; right: 150px; top: 50%; transform: translateY(-55%); }
+  .mensaje { font: 800 80px/1.08 var(--fuente-titulos); color: var(--iita-azul); text-wrap: balance; }
+  .franja-iita { --franja-ancho: 280px; --franja-alto: 12px; margin: 40px 0 38px; }
+  .franja-iita span { transform-origin: left; }
+  .redes { font: 600 42px/1.3 var(--fuente-texto); color: var(--iita-tinta); }
+  .web { font: 500 36px/1.3 var(--fuente-texto); color: var(--iita-gris); margin-top: 6px; }
+  .pie { position: absolute; left: 0; right: 0; bottom: 0; --franja-ancho: 100%; --franja-alto: 16px; }
+  .pie span { transform-origin: left; }
+
+  .f-9x16 .logo { left: 50%; top: 300px; height: 520px; transform: translateX(-50%); }
+  .f-9x16 .linea { display: none; }
+  .f-9x16 .texto { left: 90px; right: 90px; top: 960px; transform: none; text-align: center; }
+  .f-9x16 .mensaje { font-size: 76px; }
+  .f-9x16 .franja-iita:not(.pie) { margin: 40px auto 38px; }
+
+  .logo  { animation: subir-entrar .8s var(--curva-entrada) .05s both; --desde: 30px; }
+  .f-9x16 .logo { animation-name: aparecer; }
+  .linea { animation: crecer-y .6s var(--curva-entrada) .30s both; }
+  @keyframes crecer-y { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+  .mensaje { animation: subir-entrar .7s var(--curva-entrada) .35s both; }
+  .franja-iita:not(.pie) span { animation: crecer-x .45s var(--curva-entrada) both; }
+  .franja-iita:not(.pie) span:nth-child(1) { animation-delay: .55s; }
+  .franja-iita:not(.pie) span:nth-child(2) { animation-delay: .62s; }
+  .franja-iita:not(.pie) span:nth-child(3) { animation-delay: .69s; }
+  .franja-iita:not(.pie) span:nth-child(4) { animation-delay: .76s; }
+  .redes { animation: subir-entrar .6s var(--curva-entrada) .75s both; --desde: 20px; }
+  .web   { animation: subir-entrar .6s var(--curva-entrada) .85s both; --desde: 20px; }
+  .pie span { animation: crecer-x .5s var(--curva-entrada) both; }
+  .pie span:nth-child(1) { animation-delay: .10s; }
+  .pie span:nth-child(2) { animation-delay: .18s; }
+  .pie span:nth-child(3) { animation-delay: .26s; }
+  .pie span:nth-child(4) { animation-delay: .34s; }
+
+  /* El cierre termina el video: por defecto funde a blanco en los últimos 0,6 s. */
+  body:not(.sin-salida) .todo { animation: desaparecer .6s ease var(--t-salida) forwards; }
+</style>
+</head>
+<body class="con-salida" data-dur="4.5">
+  <div class="todo">
+    <img class="logo" src="../marca/logo/iita-logo-color.png" alt="IITA">
+    <div class="linea"></div>
+    <div class="texto">
+      <div class="mensaje" data-param="mensaje">Gracias por acompañarnos</div>
+      <div class="franja-iita"><span></span><span></span><span></span><span></span></div>
+      <div class="redes" data-param="redes" data-opcional></div>
+      <div class="web" data-param="web" data-opcional></div>
+    </div>
+    <div class="franja-iita pie"><span></span><span></span><span></span><span></span></div>
+  </div>
+  <script src="base.js"></script>
+</body>
+</html>
