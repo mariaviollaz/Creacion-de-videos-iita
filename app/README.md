@@ -32,7 +32,7 @@ Hace falta una clave de la API de Claude de la cuenta del instituto en Claude Co
 La clave va en una variable de entorno de la computadora o del servidor, **nunca** en un archivo del repositorio:
 
 ```bash
-GENERADOR=claude ANTHROPIC_API_KEY=… npm start
+GENERADOR=claude IITA_CLAVE_CLAUDE=… npm start
 ```
 
 Cada pedido hace de 1 a 3 llamadas (la primera y hasta 2 correcciones automáticas). La app muestra en el
@@ -77,7 +77,7 @@ npm run typecheck && npm test
 | Variable | Por defecto | Para qué |
 |---|---|---|
 | `GENERADOR` | `simulado` | `claude` para usar la API de Claude |
-| `ANTHROPIC_API_KEY` | — | Clave de la API (solo con `GENERADOR=claude`) |
+| `IITA_CLAVE_CLAUDE` | — | Clave de la API (solo con `GENERADOR=claude`). Sin ella se usa `ANTHROPIC_API_KEY` o la sesión de `ant auth login` |
 | `MODELO_CLAUDE` | el de `server/config.ts` | Modelo que arma las propuestas |
 | `PUERTO` | `3001` | Puerto del servidor |
 | `HOST` | `127.0.0.1` | Solo esta computadora. No exponer a la red hasta tener inicio de sesión (fase 2) |

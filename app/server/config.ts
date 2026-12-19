@@ -16,6 +16,12 @@ export interface Config {
   dirDatos: string;
   generador: TipoGenerador;
   modelo: string;
+  /**
+   * Clave de la API de Claude para la app. Si no está, el SDK usa ANTHROPIC_API_KEY o la sesión de
+   * `ant auth login`. Tiene nombre propio para que, en una sesión de Claude Code en la nube, la clave del
+   * instituto no se confunda con la de Claude Code mismo.
+   */
+  claveClaude: string | undefined;
   python: string;
   /** Dólares por millón de tokens, para estimar el costo de cada pedido. */
   precios: Precios;
@@ -36,6 +42,7 @@ export function leerConfig(env: NodeJS.ProcessEnv = process.env): Config {
     dirDatos: path.resolve(env.DIR_DATOS ?? path.join(RAIZ_REPO, "app", "datos")),
     generador,
     modelo: env.MODELO_CLAUDE ?? "claude-opus-5-5",
+    claveClaude: env.IITA_CLAVE_CLAUDE?.trim() || undefined,
     python: env.PYTHON ?? "python3",
     // Precios del modelo por defecto al escribir esto. Si cambian o se usa otro modelo,
     // ajustarlos con estas variables (dólares por millón de tokens).

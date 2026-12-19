@@ -10,13 +10,12 @@
 import fs from "node:fs";
 import path from "node:path";
 import { parseArgs } from "node:util";
-import Anthropic from "@anthropic-ai/sdk";
 import type { Propuesta } from "../compartido/esquemas.ts";
 import { Biblioteca, type EntradaCatalogo } from "../server/biblioteca.ts";
 import { leerConfig, RAIZ_REPO } from "../server/config.ts";
 import { acumular } from "../server/costo.ts";
 import { EstudioPython } from "../server/estudio.ts";
-import { GeneradorClaude } from "../server/generador/claude.ts";
+import { clienteClaude, GeneradorClaude } from "../server/generador/claude.ts";
 import { aMontaje } from "../server/generador/montaje.ts";
 import { GeneradorSimulado } from "../server/generador/simulado.ts";
 import type { Generador } from "../server/generador/tipos.ts";
@@ -49,7 +48,7 @@ const config = leerConfig();
 const biblioteca = new Biblioteca(RAIZ_REPO);
 const estudio = new EstudioPython(RAIZ_REPO, config.python);
 const generador: Generador =
-  config.generador === "claude" ? new GeneradorClaude({ raiz: RAIZ_REPO, modelo: config.modelo }) : new GeneradorSimulado();
+  config.generador === "claude" ? new GeneradorClaude({ raiz: RAIZ_REPO, modelo: config.modelo, clave: config.claveClaude }) : new GeneradorSimulado();
 const instituto = fs.readFileSync(path.join(RAIZ_REPO, "app/contexto/instituto.md"), "utf8");
 
 // Antes de gastar: si faltan archivos de la biblioteca el generador recibiría menos material y la evaluación
@@ -69,7 +68,7 @@ if (!opciones["sin-previas"]) {
 
 if (config.generador === "claude") {
   try {
-    await new Anthropic({ maxRetries: 1 }).models.retrieve(config.modelo);
+    await clienteClaude(config.claveClaude, { maxRetries: 1 }).models.retrieve(config.modelo);
   } catch (e) {
     salir(`No se pudo conectar con Claude: ${e instanceof Error ? e.message : String(e)}`, "Ver qué falta con: npm run probar-claude");
   }

@@ -3,7 +3,7 @@
 // Es un flujo controlado por código, no un agente: una llamada con salida estructurada
 // (el JSON tiene que cumplir el esquema Propuesta), el control automático de validar.ts y,
 // si encuentra problemas, hasta MAX_CORRECCIONES vueltas más en la misma conversación.
-import Anthropic from "@anthropic-ai/sdk";
+import Anthropic, { type ClientOptions } from "@anthropic-ai/sdk";
 import { betaZodOutputFormat } from "@anthropic-ai/sdk/helpers/beta/zod";
 import type { BetaMessageParam } from "@anthropic-ai/sdk/resources/beta/messages/messages";
 import { Propuesta } from "../../compartido/esquemas.ts";
@@ -23,8 +23,15 @@ const MAX_CORRECCIONES = 2;
 export interface OpcionesClaude {
   raiz: string;
   modelo: string;
-  /** Para las pruebas: un cliente falso. En la app se crea uno que lee la clave del entorno. */
+  /** Clave de IITA_CLAVE_CLAUDE (ver config.ts). Sin ella, el SDK busca sus credenciales habituales. */
+  clave?: string;
+  /** Para las pruebas: un cliente falso. */
   cliente?: Anthropic;
+}
+
+/** Cliente de la API: con la clave propia de la app si está, si no con las credenciales habituales del SDK. */
+export function clienteClaude(clave?: string, opciones: Omit<ClientOptions, "apiKey"> = {}): Anthropic {
+  return new Anthropic(clave ? { ...opciones, apiKey: clave } : opciones);
 }
 
 export class GeneradorClaude implements Generador {
@@ -34,7 +41,7 @@ export class GeneradorClaude implements Generador {
   private readonly sistema: string;
 
   constructor(op: OpcionesClaude) {
-    this.cliente = op.cliente ?? new Anthropic();
+    this.cliente = op.cliente ?? clienteClaude(op.clave);
     this.modelo = op.modelo;
     this.sistema = promptDeSistema(op.raiz);
   }

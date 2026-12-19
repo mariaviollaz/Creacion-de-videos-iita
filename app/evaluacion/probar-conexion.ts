@@ -1,5 +1,5 @@
-// Prueba la conexión con Claude antes de gastar: confirma que hay credenciales (la variable ANTHROPIC_API_KEY
-// o una sesión iniciada con `ant auth login`), que la API las acepta y que el modelo configurado está
+// Prueba la conexión con Claude antes de gastar: confirma que hay credenciales (la variable IITA_CLAVE_CLAUDE,
+// ANTHROPIC_API_KEY o una sesión iniciada con `ant auth login`), que la API las acepta y que el modelo configurado está
 // disponible para la cuenta. Consultar un modelo no genera texto ni cuesta nada.
 //
 //   npm run probar-claude                 gratis
@@ -8,7 +8,7 @@
 //
 // Nunca muestra la clave.
 import { parseArgs } from "node:util";
-import Anthropic, {
+import {
   APIConnectionError,
   APIError,
   AuthenticationError,
@@ -19,11 +19,12 @@ import Anthropic, {
 } from "@anthropic-ai/sdk";
 import { leerConfig } from "../server/config.ts";
 import { costoUSD } from "../server/costo.ts";
+import { clienteClaude } from "../server/generador/claude.ts";
 
 const { values: opciones } = parseArgs({ options: { mensaje: { type: "boolean", default: false } } });
 const config = leerConfig();
 
-const cliente = new Anthropic({ maxRetries: 1, timeout: 60_000 });
+const cliente = clienteClaude(config.claveClaude, { maxRetries: 1, timeout: 60_000 });
 
 try {
   const modelo = await cliente.models.retrieve(config.modelo);
@@ -60,9 +61,9 @@ function explicar(e: unknown): string[] {
   const detalle = e instanceof Error ? `Detalle: ${e.message}` : `Detalle: ${String(e)}`;
   if (e instanceof CredentialsError) {
     return [
-      "No hay credenciales: ni la variable ANTHROPIC_API_KEY ni una sesión iniciada con `ant auth login`.",
-      "En una sesión de Claude Code en la nube, la clave va en una variable del entorno y la toma recién una",
-      "sesión nueva. En una computadora, `ant auth login` o definir la variable antes de correr el comando.",
+      "No hay credenciales: ni la variable IITA_CLAVE_CLAUDE (o ANTHROPIC_API_KEY) ni una sesión de `ant auth login`.",
+      "En una sesión de Claude Code en la nube, la clave va en las variables del entorno como IITA_CLAVE_CLAUDE=…",
+      "y la toma recién una sesión nueva. En una computadora, `ant auth login` o definir la variable antes.",
     ];
   }
   if (e instanceof AuthenticationError) {

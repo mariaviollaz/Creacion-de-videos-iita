@@ -9,11 +9,15 @@ Todos los comandos se corren dentro de `app/`.
 
 ## 1. La clave
 
-Se crea en Claude Console, en la cuenta del instituto, **con un límite de gasto mensual**. Va en una variable
-de entorno llamada `ANTHROPIC_API_KEY`, nunca en un archivo del repositorio ni pegada en un chat:
+Se crea en Claude Console («En otro lugar: usa una clave de API»), en la cuenta del instituto, **con un límite
+de gasto mensual**. Va en una variable de entorno llamada `IITA_CLAVE_CLAUDE`, nunca en un archivo del
+repositorio ni pegada en un chat (si se pegó en un chat, revocarla en Claude Console y crear otra):
 
 - **Sesión de Claude Code en la nube:** en la configuración del entorno (`creacion-de-videos-iita` → Editar →
-  variables de entorno). La toman las sesiones que se abren después de guardarla.
+  variables de entorno), escrita como una línea completa con el nombre, el signo igual y la clave, sin espacios
+  ni comillas: `IITA_CLAVE_CLAUDE=sk-ant-…`. Solo la clave, sin el nombre, da error en la línea 1. La toman las
+  sesiones que se abren después de guardarla. Se usa este nombre y no `ANTHROPIC_API_KEY` para que Claude Code
+  no la tome como su propia clave.
 - **Computadora del instituto:** no hace falta crear una clave: `ant auth login` inicia sesión con la cuenta de
   Claude Console desde el navegador (la herramienta `ant` se instala aparte). Si no, definir la variable en la
   terminal antes de correr los comandos.

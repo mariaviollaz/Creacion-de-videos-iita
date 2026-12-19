@@ -33,7 +33,7 @@ export async function crearApp(piezas: PiezasApp): Promise<{ app: FastifyInstanc
   const generador =
     piezas.generador ??
     (config.generador === "claude"
-      ? new GeneradorClaude({ raiz: RAIZ_REPO, modelo: config.modelo })
+      ? new GeneradorClaude({ raiz: RAIZ_REPO, modelo: config.modelo, clave: config.claveClaude })
       : new GeneradorSimulado());
   const estudio = piezas.estudio ?? new EstudioPython(RAIZ_REPO, config.python);
   const flujo = new Flujo({ db, dirDatos: config.dirDatos, biblioteca, generador, estudio, precios: config.precios });
