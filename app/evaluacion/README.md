@@ -14,7 +14,9 @@ de entorno llamada `ANTHROPIC_API_KEY`, nunca en un archivo del repositorio ni p
 
 - **Sesión de Claude Code en la nube:** en la configuración del entorno (`creacion-de-videos-iita` → Editar →
   variables de entorno). La toman las sesiones que se abren después de guardarla.
-- **Computadora del instituto:** definirla en la terminal antes de correr los comandos.
+- **Computadora del instituto:** no hace falta crear una clave: `ant auth login` inicia sesión con la cuenta de
+  Claude Console desde el navegador (la herramienta `ant` se instala aparte). Si no, definir la variable en la
+  terminal antes de correr los comandos.
 
 ## 2. Probar la conexión (gratis)
 
@@ -22,7 +24,7 @@ de entorno llamada `ANTHROPIC_API_KEY`, nunca en un archivo del repositorio ni p
 npm run probar-claude
 ```
 
-Confirma que hay clave, que la API la acepta y que el modelo está disponible, sin generar nada. Para confirmar
+Confirma que hay credenciales, que la API las acepta y que el modelo está disponible, sin generar nada. Para confirmar
 también que la cuenta tiene crédito, `npm run probar-claude -- --mensaje` manda un mensaje mínimo (menos de un
 centavo de dólar). Si falla, el mensaje dice qué revisar. Si es un error de conexión detrás de un proxy, anteponer
 `NODE_USE_ENV_PROXY=1` al comando.

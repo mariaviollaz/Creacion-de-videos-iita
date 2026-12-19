@@ -10,6 +10,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { parseArgs } from "node:util";
+import Anthropic from "@anthropic-ai/sdk";
 import type { Propuesta } from "../compartido/esquemas.ts";
 import { Biblioteca, type EntradaCatalogo } from "../server/biblioteca.ts";
 import { leerConfig, RAIZ_REPO } from "../server/config.ts";
@@ -51,11 +52,9 @@ const generador: Generador =
   config.generador === "claude" ? new GeneradorClaude({ raiz: RAIZ_REPO, modelo: config.modelo }) : new GeneradorSimulado();
 const instituto = fs.readFileSync(path.join(RAIZ_REPO, "app/contexto/instituto.md"), "utf8");
 
-// Antes de gastar: sin clave no hay nada que probar, y si faltan archivos de la biblioteca el generador
-// recibiría menos material y la evaluación no se podría comparar con otras corridas.
-if (config.generador === "claude" && !process.env.ANTHROPIC_API_KEY?.trim()) {
-  salir("Falta la clave (ANTHROPIC_API_KEY). Ver evaluacion/README.md y probar con: npm run probar-claude");
-}
+// Antes de gastar: si faltan archivos de la biblioteca el generador recibiría menos material y la evaluación
+// no se podría comparar con otras corridas, y sin conexión con Claude no hay nada que probar (consultar el
+// modelo no cuesta nada).
 if (!opciones["sin-previas"]) {
   const faltan = [...biblioteca.entradas().values()].filter(
     (e) => !e.faltante && e.autorizacion !== "no" && !fs.existsSync(path.join(RAIZ_REPO, e.ruta)),
@@ -65,6 +64,14 @@ if (!opciones["sin-previas"]) {
       `Faltan ${faltan.length} archivo(s) de la biblioteca en disco (por ejemplo ${faltan[0]!.ruta}).`,
       "Traerlos de Google Drive (ver evaluacion/README.md) o correr con --sin-previas.",
     );
+  }
+}
+
+if (config.generador === "claude") {
+  try {
+    await new Anthropic({ maxRetries: 1 }).models.retrieve(config.modelo);
+  } catch (e) {
+    salir(`No se pudo conectar con Claude: ${e instanceof Error ? e.message : String(e)}`, "Ver qué falta con: npm run probar-claude");
   }
 }
 

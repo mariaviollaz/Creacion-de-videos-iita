@@ -1,5 +1,6 @@
-// Prueba la conexión con Claude antes de gastar: confirma que hay clave, que la API la acepta y que el
-// modelo configurado está disponible para la cuenta. Consultar un modelo no genera texto ni cuesta nada.
+// Prueba la conexión con Claude antes de gastar: confirma que hay credenciales (la variable ANTHROPIC_API_KEY
+// o una sesión iniciada con `ant auth login`), que la API las acepta y que el modelo configurado está
+// disponible para la cuenta. Consultar un modelo no genera texto ni cuesta nada.
 //
 //   npm run probar-claude                 gratis
 //   npm run probar-claude -- --mensaje    además manda un mensaje mínimo (menos de un centavo de dólar):
@@ -11,6 +12,7 @@ import Anthropic, {
   APIConnectionError,
   APIError,
   AuthenticationError,
+  CredentialsError,
   NotFoundError,
   PermissionDeniedError,
   RateLimitError,
@@ -21,19 +23,11 @@ import { costoUSD } from "../server/costo.ts";
 const { values: opciones } = parseArgs({ options: { mensaje: { type: "boolean", default: false } } });
 const config = leerConfig();
 
-if (!process.env.ANTHROPIC_API_KEY?.trim()) {
-  falla(
-    "No hay clave: la variable ANTHROPIC_API_KEY no está definida en esta terminal o sesión.",
-    "En una sesión de Claude Code en la nube, la variable se carga en la configuración del entorno y la toma",
-    "recién una sesión nueva. En una computadora, definirla antes de correr el comando.",
-  );
-}
-
 const cliente = new Anthropic({ maxRetries: 1, timeout: 60_000 });
 
 try {
   const modelo = await cliente.models.retrieve(config.modelo);
-  console.log(`✓ La API aceptó la clave. Modelo disponible: ${modelo.display_name} (${modelo.id}).`);
+  console.log(`✓ La API aceptó las credenciales. Modelo disponible: ${modelo.display_name} (${modelo.id}).`);
 
   if (opciones.mensaje) {
     const inicio = Date.now();
@@ -64,6 +58,13 @@ try {
 
 function explicar(e: unknown): string[] {
   const detalle = e instanceof Error ? `Detalle: ${e.message}` : `Detalle: ${String(e)}`;
+  if (e instanceof CredentialsError) {
+    return [
+      "No hay credenciales: ni la variable ANTHROPIC_API_KEY ni una sesión iniciada con `ant auth login`.",
+      "En una sesión de Claude Code en la nube, la clave va en una variable del entorno y la toma recién una",
+      "sesión nueva. En una computadora, `ant auth login` o definir la variable antes de correr el comando.",
+    ];
+  }
   if (e instanceof AuthenticationError) {
     return ["La API rechazó la clave (401): no es válida o fue revocada.", "Revisar que esté completa, sin espacios ni comillas, y que siga activa en Claude Console.", detalle];
   }
