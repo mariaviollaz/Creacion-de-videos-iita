@@ -1,0 +1,96 @@
+# Estudio IITA: app web para pedir videos
+
+Una persona del equipo cuenta qué quiere comunicar. La app arma una propuesta con fotos y videos de la
+biblioteca, muestra una previa (un cuadro por escena) y, cuando la persona la aprueba, renderiza el video
+en 9:16 y 16:9 con las plantillas de marca.
+
+Por qué está hecha así, el plan por fases y las decisiones pendientes: [`docs/app/diseno.md`](../docs/app/diseno.md).
+
+## Requisitos
+
+- Lo mismo que el estudio (FFmpeg, Python con numpy y Pillow, Playwright con Chromium): ver [`docs/instalacion.md`](../docs/instalacion.md).
+- **Node.js 22.18 o superior**: corre el TypeScript directo, sin compilar.
+
+```bash
+cd app
+npm install
+```
+
+## Usarla en la computadora
+
+```bash
+npm run build      # compila la interfaz (una vez, o después de cambiarla)
+npm start          # abre http://127.0.0.1:3001
+```
+
+Por defecto usa el **generador simulado**: arma propuestas de prueba sin llamar a Claude y sin costo. Sirve
+para probar todo el recorrido (pedido, previa, cambios, render, descarga). La app lo avisa con una franja amarilla.
+
+### Con Claude (fase 1)
+
+Hace falta una clave de la API de Claude de la cuenta del instituto en Claude Console, con un límite de gasto.
+La clave va en una variable de entorno de la computadora o del servidor, **nunca** en un archivo del repositorio:
+
+```bash
+GENERADOR=claude ANTHROPIC_API_KEY=… npm start
+```
+
+Cada pedido hace de 1 a 3 llamadas (la primera y hasta 2 correcciones automáticas). La app muestra el uso de
+tokens en el detalle de cada pedido.
+
+## Desarrollo
+
+Dos terminales:
+
+```bash
+npm run dev        # servidor en :3001, se reinicia al guardar
+```
+
+```bash
+npm run dev:web    # interfaz en http://localhost:5173, se recarga al guardar
+```
+
+Antes de subir cambios:
+
+```bash
+npm run typecheck && npm test
+```
+
+### Variables de entorno
+
+| Variable | Por defecto | Para qué |
+|---|---|---|
+| `GENERADOR` | `simulado` | `claude` para usar la API de Claude |
+| `ANTHROPIC_API_KEY` | — | Clave de la API (solo con `GENERADOR=claude`) |
+| `MODELO_CLAUDE` | el de `server/config.ts` | Modelo que arma las propuestas |
+| `PUERTO` | `3001` | Puerto del servidor |
+| `HOST` | `127.0.0.1` | Solo esta computadora. No exponer a la red hasta tener inicio de sesión (fase 2) |
+| `DIR_DATOS` | `app/datos` | Base de datos y archivos de cada pedido (no va a git) |
+| `PYTHON` | `python3` | En Windows puede ser `python` o `py` |
+
+## Cómo está organizada
+
+```
+app/
+├── compartido/esquemas.ts   Forma de los datos (pedido, propuesta). La usan la API, la interfaz y Claude
+├── contexto/instituto.md    Datos verificados del instituto. Lo único que el generador "sabe" del IITA
+├── server/
+│   ├── index.ts             Arranque: arma las piezas y escucha
+│   ├── rutas.ts             API HTTP
+│   ├── flujo.ts             Estados de un pedido y qué pasa en cada uno
+│   ├── cola.ts              Trabajos de a uno, guardados en la base (sobreviven a un reinicio)
+│   ├── estudio.ts           Llama a herramientas/montar.py y verificar_video.py
+│   ├── biblioteca.ts        Lee biblioteca/catalogo.json
+│   ├── pedidos.ts, db.ts    Base de datos SQLite
+│   └── generador/
+│       ├── claude.ts        Llamada a Claude con salida estructurada y corrección automática
+│       ├── simulado.ts      Propuestas de prueba, sin Claude
+│       ├── prompt.ts        Qué se le manda a Claude (manual de marca, plantillas, catálogo, pedido)
+│       ├── validar.ts       Reglas del manual escritas como código: archivos, duraciones, textos, autorizaciones
+│       └── montaje.ts       Propuesta → montaje.json de montar.py
+├── web/src/                 Interfaz (React)
+└── test/                    Pruebas (node --test)
+```
+
+Para agregar o corregir un dato del instituto (lema, redes, cursos), editar `contexto/instituto.md` con la
+fuente entre paréntesis. El generador no puede afirmar nada que no esté ahí o en el pedido.

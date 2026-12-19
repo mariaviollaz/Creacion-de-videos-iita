@@ -22,3 +22,8 @@ Thumbs.db
 # En git va solo el catálogo (catalogo.json y catalogo.md) y el README.
 biblioteca/medios/
 biblioteca/miniaturas/
+
+# App web: base de datos, pedidos y videos generados, e interfaz compilada.
+app/datos/
+app/web/dist/
+.env

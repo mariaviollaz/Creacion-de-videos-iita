@@ -1,0 +1,21 @@
+{
+  // Solo para revisar tipos (npm run typecheck). El servidor corre el .ts directo con Node
+  // (que borra los tipos al cargar) y la interfaz la compila Vite: no hay paso de compilación.
+  "compilerOptions": {
+    "target": "es2023",
+    "lib": ["es2023", "dom", "dom.iterable"],
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "allowImportingTsExtensions": true,
+    "noEmit": true,
+    "erasableSyntaxOnly": true,
+    "verbatimModuleSyntax": true,
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "noFallthroughCasesInSwitch": true,
+    "skipLibCheck": true,
+    "jsx": "react-jsx",
+    "types": ["node"]
+  },
+  "include": ["server", "compartido", "web/src", "test", "vite.config.ts"]
+}

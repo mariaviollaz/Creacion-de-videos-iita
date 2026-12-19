@@ -1,0 +1,38 @@
+// Configuración de la app. Todo lo que cambia entre la computadora de desarrollo y el servidor
+// se lee de variables de entorno (nunca se escriben claves en el código).
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const aqui = path.dirname(fileURLToPath(import.meta.url));
+export const RAIZ_REPO = path.resolve(aqui, "../..");
+
+export type TipoGenerador = "claude" | "simulado";
+
+export interface Config {
+  puerto: number;
+  host: string;
+  dirDatos: string;
+  generador: TipoGenerador;
+  modelo: string;
+  python: string;
+  /** Archivos de la interfaz ya compilada (npm run build). */
+  dirWeb: string;
+}
+
+export function leerConfig(env: NodeJS.ProcessEnv = process.env): Config {
+  const generador = (env.GENERADOR ?? "simulado") as TipoGenerador;
+  if (generador !== "claude" && generador !== "simulado") {
+    throw new Error(`GENERADOR debe ser "claude" o "simulado", no "${generador}"`);
+  }
+  return {
+    puerto: Number(env.PUERTO ?? 3001),
+    // Por defecto solo escucha en esta computadora: hasta tener inicio de sesión (fase 2)
+    // la app no tiene que quedar expuesta a la red.
+    host: env.HOST ?? "127.0.0.1",
+    dirDatos: path.resolve(env.DIR_DATOS ?? path.join(RAIZ_REPO, "app", "datos")),
+    generador,
+    modelo: env.MODELO_CLAUDE ?? "claude-opus-5-5",
+    python: env.PYTHON ?? "python3",
+    dirWeb: path.join(RAIZ_REPO, "app", "web", "dist"),
+  };
+}

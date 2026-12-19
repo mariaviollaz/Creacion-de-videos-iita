@@ -52,6 +52,9 @@ TARJETA_Y = {"9x16": 840, "1x1": 400}   # debe coincidir con plantillas/escena.h
 TARJETA_ALTO = 608
 FPS = 30
 CORTE_TRANSICION = 0.475                 # ver plantillas/transicion.html
+# Pico real objetivo de la música. El manual pide como máximo -1 dBTP en el video final, y la
+# codificación AAC sube los picos hasta ~0,7 dB: con -1,5 algunos videos salían en -0,7.
+TP_OBJETIVO = -2.0
 
 
 def correr(cmd, **kw):
@@ -92,7 +95,9 @@ def filtro_clip(ancho, alto, video, con_velocidad=True):
     zoom = float(video.get("zoom", 1))
     px, py = (float(v.strip().rstrip("%")) / 100 for v in video.get("enfoque", "50% 50%").split())
     zw, zh = int(round(ancho * zoom / 2) * 2), int(round(alto * zoom / 2) * 2)
-    vel = f"setpts=PTS/{velocidad}," if velocidad != 1 else ""
+    # PTS-STARTPTS: después de -ss el primer cuadro del clip no queda en 0 (p. ej. 0,017 s) y el
+    # overlay sacaba el primer cuadro sin el clip (en la previa, la tarjeta quedaba vacía).
+    vel = f"setpts=(PTS-STARTPTS)/{velocidad}," if velocidad != 1 else "setpts=PTS-STARTPTS,"
     return (f"{vel}scale={zw}:{zh}:force_original_aspect_ratio=increase:flags=lanczos,"
             f"crop={ancho}:{alto}:(iw-{ancho})*{px}:(ih-{alto})*{py},fps={FPS},setsar=1")
 
@@ -159,7 +164,7 @@ def armar_escena(esc, formato, carpeta, previa):
 
 def medir_lufs(wav):
     r = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(wav), "-af",
-                        "loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json", "-f", "null", "-"],
+                        f"loudnorm=I=-14:TP={TP_OBJETIVO}:LRA=11:print_format=json", "-f", "null", "-"],
                        capture_output=True, text=True)
     txt = r.stderr
     return json.loads(txt[txt.rindex("{"): txt.rindex("}") + 1])
@@ -200,7 +205,7 @@ def preparar_musica(montaje, total, carpeta):
             f"afade=t=out:st={salida_fade}:d=1.8", "-ar", "48000", "-ac", "2", str(tmp)])
     med = medir_lufs(tmp)
     correr(["ffmpeg", "-y", "-loglevel", "error", "-i", str(tmp), "-af",
-            "loudnorm=I=-14:TP=-1.5:LRA=11:linear=true:"
+            f"loudnorm=I=-14:TP={TP_OBJETIVO}:LRA=11:linear=true:"
             f"measured_I={med['input_i']}:measured_TP={med['input_tp']}:measured_LRA={med['input_lra']}:"
             f"measured_thresh={med['input_thresh']}:offset={med['target_offset']}",
             "-ar", "48000", str(wav)])

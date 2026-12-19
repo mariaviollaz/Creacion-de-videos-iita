@@ -1,0 +1,158 @@
+# Estudio IITA (app web): documento de diseño
+
+| | |
+|---|---|
+| Estado | v0.2: fase 0 terminada. Para revisar con la dirección y con Cecilia |
+| Fecha | 2026-12-19 |
+| Alcance | Primera versión (MVP) de una app web para pedir videos promocionales |
+
+Este documento explica **qué** vamos a construir, **para quién**, **cómo** y **en qué orden**. Se actualiza cada vez que tomamos una decisión importante (sección 9).
+
+## 1. Problema y objetivo
+
+Hoy los videos del instituto los hace a mano una persona (Cecilia), y lleva mucho tiempo. En el repositorio ya existe un «estudio» que arma videos con la identidad del IITA a partir de fotos y videos (plantillas, `montar.py`, agentes de Claude), pero para usarlo hay que manejar Claude Code y la terminal.
+
+**Objetivo:** que cualquier persona autorizada del IITA pueda pedir un video promocional desde el navegador, revisar una vista previa y descargar el video terminado, **sin conocimientos técnicos**.
+
+**Cómo medimos el éxito (en el piloto con Cecilia):**
+- Un reel de 30 s listo en menos de 20 minutos desde el pedido hasta la descarga (hoy, horas).
+- Al menos 7 de cada 10 pedidos aprobados con 0 o 1 ronda de cambios.
+- Ningún video con datos inventados o con personas sin autorización (control obligatorio antes de aprobar).
+
+## 2. Usuarios y casos de uso
+
+| Usuario | Qué necesita |
+|---|---|
+| Cecilia (productora) | Pedir reels e historias seguido, ajustar textos, descargar en vertical y horizontal |
+| Dirección / coordinación | Pedir un video puntual y aprobarlo |
+| Administración de la app | Dar acceso a personas, ver costos, cargar material en la biblioteca |
+
+Casos de uso del MVP:
+1. **Pedir un video**: describir qué se quiere comunicar, para quién, datos obligatorios, formatos y duración; opcionalmente, de qué evento sacar el material.
+2. **Revisar la propuesta**: ver la vista previa (un cuadro por escena), los textos, el material elegido y los **datos a confirmar**.
+3. **Pedir cambios** con un comentario («cambiá la foto del final», «más corto») o **aprobar**.
+4. **Descargar** los videos terminados, con el control técnico y un texto sugerido para la publicación.
+5. **Ver la biblioteca**: qué fotos y videos hay, qué se ve y si tienen autorización de imagen.
+
+Fuera del MVP (más adelante): publicar directo en redes, editar el video cuadro por cuadro, locución con voz, subtítulos de entrevistas, aplicación para celular.
+
+## 3. Requisitos no funcionales
+
+- **Privacidad**: hay imágenes de estudiantes, incluidos menores. Acceso solo con cuenta de Google autorizada; los videos y fotos no son públicos; la app no usa material con autorización «no» y avisa cuando hay «pendiente».
+- **Veracidad**: el generador no puede inventar fechas, cifras, nombres ni premios. Lo que no está en el pedido o en los datos del instituto va a «datos a confirmar».
+- **Marca**: todo sale de las plantillas y del manual de marca del repositorio (una sola fuente de verdad).
+- **Costo**: predecible y bajo; se registra el consumo de Claude por pedido.
+- **Mantenimiento**: tecnologías comunes, pocas piezas, documentación en español, pruebas automáticas.
+
+## 4. Arquitectura
+
+### 4.1 Decisión principal: flujo controlado, no agente libre
+
+El trabajo creativo (elegir material, escribir textos, decidir encuadres) lo hace Claude. Todo lo demás (renderizar, controlar, guardar) es código determinista que ya existe en el repositorio. Por eso la app es un **flujo de pasos controlado por nuestro código**, con llamadas puntuales a Claude que devuelven **datos estructurados y validados**, y no un agente que decide por su cuenta qué comandos correr.
+
+Ventajas: costo y tiempo predecibles, resultados reproducibles, más fácil de probar y de explicar, y la persona aprueba en un punto claro. La alternativa (Claude Managed Agents, con agentes alojados por Anthropic) queda registrada en la sección 9 por si más adelante hace falta más autonomía.
+
+### 4.2 Componentes
+
+```
+ Navegador (React)                     Servidor (Node.js + TypeScript)                     Repositorio del estudio
+┌─────────────────┐   HTTPS/JSON   ┌───────────────────────────────────────┐   procesos   ┌───────────────────────┐
+│ Pedidos         │ ─────────────► │ API (Fastify)                         │ ───────────► │ herramientas/montar.py │
+│ Nuevo pedido    │                │ Cola de trabajos (1 a la vez)         │              │ plantillas/ marca/     │
+│ Vista previa    │ ◄───────────── │ Generador ──► API de Claude           │              │ biblioteca/catalogo    │
+│ Biblioteca      │   sondeo 3 s   │ Base de datos SQLite                  │              └───────────────────────┘
+└─────────────────┘                │ Archivos: datos/pedidos/<id>/         │
+                                   └───────────────────────────────────────┘
+```
+
+- **Interfaz web** (React + Vite): 4 pantallas (lista de pedidos, nuevo pedido, detalle con vista previa y descarga, biblioteca).
+- **API** (Fastify): valida cada entrada con esquemas (Zod) y nunca ejecuta texto del usuario como comando.
+- **Cola de trabajos**: tabla en la base de datos; un trabajador procesa un trabajo por vez porque renderizar usa toda la CPU. Si el servidor se reinicia, los trabajos pendientes se retoman.
+- **Generador**: arma el contexto (pedido + catálogo + reglas de marca + parámetros de las plantillas, leídos de los propios archivos) y le pide a Claude una propuesta en JSON con esquema estricto. Después **valida** (archivos que existen, duraciones, largo de textos, autorizaciones) y, si hay errores, le devuelve la lista a Claude para que corrija (máximo 2 vueltas).
+- **Render**: llama a `herramientas/montar.py`, el mismo que usan los agentes; primero `--previa` y, al aprobar, el render completo con control técnico.
+- **Base de datos**: SQLite (un archivo). Alcanza de sobra para pocos usuarios y simplifica respaldos.
+
+### 4.3 Estados de un pedido
+
+```
+nuevo ─► generando ─► previa_lista ─► renderizando ─► listo
+                 ▲          │ pedir cambios
+                 └──────────┘
+cualquier paso ─► error (con mensaje y botón para reintentar)
+```
+
+### 4.4 Stack
+
+| Pieza | Elección | Por qué |
+|---|---|---|
+| Lenguaje | TypeScript sobre Node.js 22 | El renderizador ya es Node; un solo lenguaje para servidor e interfaz. Node 22 ejecuta TypeScript sin compilar |
+| Servidor | Fastify 5 | Rápido, con validación y registros incluidos |
+| Interfaz | React 19 + Vite | Lo más usado: fácil conseguir ayuda y documentación |
+| Validación | Zod 4 | El mismo esquema valida la API y la respuesta de Claude |
+| Base de datos | SQLite (better-sqlite3) | Sin servidor aparte; respaldo = copiar un archivo |
+| IA | API de Claude (modelo de la familia Opus), salidas estructuradas | Mejor calidad para textos y criterio visual; el esquema garantiza JSON válido |
+| Pruebas | `node --test` | Incluido en Node, sin dependencias extra |
+| Despliegue | Imagen Docker | Corre igual en la computadora de desarrollo y en el servidor |
+
+## 5. Datos
+
+- `pedidos`: id, título, estado, pedido (JSON del formulario), propuesta (JSON de Claude), montaje (JSON para `montar.py`), problemas de validación, historial de comentarios, uso de tokens, error, fechas.
+- `trabajos`: id, pedido, tipo (`generar`, que incluye las previas, o `renderizar`), estado, intentos, error, fechas.
+- Archivos de cada pedido en `datos/pedidos/<id>/`: `montaje.json`, `trabajo/` (intermedios, vistas previas) y `salida/` (videos finales).
+- La biblioteca sigue siendo `biblioteca/catalogo.json` + `biblioteca/medios/` (ver `biblioteca/README.md`).
+
+## 6. Seguridad y privacidad
+
+- Inicio de sesión con Google y lista de correos autorizados (fase 2). Mientras tanto, la app solo escucha en la propia computadora (`127.0.0.1`).
+- Claves (API de Claude, Google) en variables de entorno del servidor, **nunca** en git ni en el navegador.
+- El generador le envía a Claude **solo texto**: el pedido, el catálogo (descripciones, sin datos internos), el manual y los datos del instituto. No envía fotos. Mandar miniaturas para que elija mejor los encuadres es una mejora posible, a decidir (con cuentas de API comerciales Anthropic no entrena modelos con esos datos; verificar las condiciones vigentes al contratar).
+- Material con autorización «no»: el generador no lo recibe. «Pendiente»: se puede usar en borradores y la app lo muestra como advertencia que hay que resolver antes de publicar.
+- Registro de quién pidió y quién aprobó cada video.
+
+## 7. Costos (a medir en la fase 1)
+
+- **API de Claude**: se paga por uso. Cada pedido hace de 1 a 3 llamadas; el costo exacto lo medimos con 5 pedidos de prueba y lo mostramos en la app.
+- **Servidor**: un servidor chico con 2 a 4 núcleos y disco para videos. Costo mensual fijo; lo comparamos con precios reales cuando elijamos proveedor.
+- **Tiempo de render** (medido en la fase 0, 4 núcleos): la propuesta con previas tarda 6–8 s sin contar a Claude; el render de un reel de 30 s en los dos formatos, unos 3,5 minutos.
+
+## 8. Plan por fases
+
+Cada fase termina con algo que funciona y se puede mostrar. Trabajamos en una rama por fase y la integramos con un pull request revisado.
+
+| Fase | Qué incluye | Terminado cuando |
+|---|---|---|
+| **0. Esqueleto** ✅ terminada | Diseño, estructura del proyecto, base de datos, cola, generador simulado, render con `montar.py`, interfaz mínima, pruebas | Un pedido recorre todos los estados en la computadora de desarrollo y produce un MP4 |
+| **1. Generador real** (próxima) | El código ya está escrito y probado con un cliente falso (`app/server/generador/claude.ts`). Falta: clave de la API, 5 pedidos de prueba con criterios de calidad, ajuste del prompt, medición de costo y tiempo | 4 de 5 pedidos de prueba aprobables sin tocar el código; costo por pedido conocido |
+| **2. Cuentas y Drive** | Inicio de sesión con Google, lista de autorizados, biblioteca leída desde Drive, descripción automática de material nuevo, videos finales a Drive | Cecilia entra con su cuenta y usa material subido a Drive ese día |
+| **3. Puesta en producción** | Imagen Docker, servidor, dominio con HTTPS, respaldos diarios, monitoreo y alertas | La app funciona en internet, con respaldo probado |
+| **4. Piloto y mejoras** | Dos semanas de uso real con Cecilia; editar textos en la interfaz, música con licencia, nuevas plantillas | Se cumplen los indicadores de la sección 1 |
+
+### 8.1 Resultado de la fase 0
+
+- Un pedido recorre todos los estados (nuevo → generando → previa_lista → renderizando → listo), con pedido de cambios, error y reintento, y produce los MP4 en los dos formatos con el control técnico aprobado (−14,1 LUFS, −1,5 dBTP).
+- 26 pruebas automáticas (`npm test`): reglas de validación, traducción al formato de `montar.py`, API de punta a punta con un estudio falso, y el bucle de corrección del generador de Claude con un cliente falso (no gasta).
+- Al probar con material real aparecieron dos errores del estudio que también afectaban a los agentes, y quedaron corregidos en `herramientas/montar.py`:
+  - en las escenas con video en «tarjeta», la previa salía sin el clip y el video final perdía el primer cuadro;
+  - la música podía terminar con un pico de −0,7 dBTP después de codificar en AAC (el manual pide −1 como máximo). Ahora apunta a −2 dBTP.
+
+## 9. Decisiones (registro)
+
+| # | Decisión | Estado |
+|---|---|---|
+| D1 | Flujo controlado con llamadas a Claude con salida estructurada, en vez de un agente autónomo (Managed Agents) | Tomada (sección 4.1). Revisar si en la fase 4 hace falta más autonomía |
+| D2 | TypeScript + Fastify + React + SQLite, todo en este mismo repositorio (`app/`), reutilizando `herramientas/` y `plantillas/` | Tomada |
+| D3 | Dónde se aloja: un servidor propio (VPS o máquina virtual en Google Cloud) con Docker, o un servicio administrado | **Pendiente**: recomendación, un servidor chico con Docker |
+| D4 | Cuenta de la API de Claude (Claude Console) del instituto, con límite de gasto mensual | **Pendiente**: la crea la dirección |
+| D5 | Google: ¿el IITA tiene Google Workspace (dominio propio, unidades compartidas)? Cambia cómo la app lee y guarda en Drive | **Pendiente** |
+| D6 | Quiénes tienen acceso en el MVP | **Pendiente**: propuesta, la dirección y Cecilia |
+| D7 | Trato en los textos (vos, tú o usted) y lema oficial | **Pendiente** (ver `CLAUDE.md`) |
+
+## 10. Riesgos
+
+| Riesgo | Mitigación |
+|---|---|
+| Claude propone textos con datos no confirmados | Instrucciones estrictas, campo obligatorio «datos a confirmar», validación y aprobación humana |
+| Material de baja calidad (copias de WhatsApp) | El catálogo marca la calidad; la guía de la biblioteca pide originales |
+| Drive limita lo que una cuenta de servicio puede guardar en cuentas personales de Gmail | Validarlo al principio de la fase 2 (D5); plan B: descargar desde la app |
+| Render lento con varios pedidos a la vez | Cola de a uno con aviso de espera; servidor con más núcleos si hace falta |
+| Costos de API inesperados | Límite de gasto en la consola, registro de tokens por pedido |

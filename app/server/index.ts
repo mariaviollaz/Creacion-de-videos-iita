@@ -1,0 +1,83 @@
+// Punto de entrada del servidor: arma la app con sus dependencias y la pone a escuchar.
+//   npm run dev     servidor + interfaz con recarga automática (desarrollo)
+//   npm start       servidor sirviendo la interfaz compilada (npm run build)
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import fastifyStatic from "@fastify/static";
+import Fastify, { type FastifyInstance } from "fastify";
+import { Biblioteca } from "./biblioteca.ts";
+import { leerConfig, RAIZ_REPO, type Config } from "./config.ts";
+import { abrirBase, type BaseDeDatos } from "./db.ts";
+import { EstudioPython, type Estudio } from "./estudio.ts";
+import { Flujo } from "./flujo.ts";
+import { GeneradorClaude } from "./generador/claude.ts";
+import { GeneradorSimulado } from "./generador/simulado.ts";
+import type { Generador } from "./generador/tipos.ts";
+import { registrarRutas } from "./rutas.ts";
+
+export interface PiezasApp {
+  config: Config;
+  db?: BaseDeDatos;
+  generador?: Generador;
+  estudio?: Estudio;
+  biblioteca?: Biblioteca;
+  registrar?: boolean;
+}
+
+/** Arma la app. Las pruebas pasan sus propias piezas (base en memoria, estudio falso). */
+export async function crearApp(piezas: PiezasApp): Promise<{ app: FastifyInstance; flujo: Flujo }> {
+  const { config } = piezas;
+  const db = piezas.db ?? abrirBase(config.dirDatos);
+  const biblioteca = piezas.biblioteca ?? new Biblioteca(RAIZ_REPO);
+  const generador =
+    piezas.generador ??
+    (config.generador === "claude"
+      ? new GeneradorClaude({ raiz: RAIZ_REPO, modelo: config.modelo })
+      : new GeneradorSimulado());
+  const estudio = piezas.estudio ?? new EstudioPython(RAIZ_REPO, config.python);
+  const flujo = new Flujo({ db, dirDatos: config.dirDatos, biblioteca, generador, estudio });
+
+  const app = Fastify({ logger: piezas.registrar === false ? false : { level: "info" } });
+  app.addHook("onSend", async (_req, reply) => {
+    reply.header("x-content-type-options", "nosniff");
+    reply.header("referrer-policy", "same-origin");
+  });
+
+  // Logos y fuentes de la marca, para la interfaz.
+  await app.register(fastifyStatic, { root: path.join(RAIZ_REPO, "marca"), prefix: "/marca/", decorateReply: true });
+  // La interfaz compilada, si existe (en desarrollo la sirve Vite).
+  if (fs.existsSync(config.dirWeb)) {
+    await app.register(fastifyStatic, { root: config.dirWeb, prefix: "/", decorateReply: false, wildcard: false });
+  }
+
+  registrarRutas(app, flujo, biblioteca, generador.nombre);
+  app.addHook("onClose", async () => {
+    flujo.cola.detener();
+    estudio.cancelar?.();
+    db.close();
+  });
+  // Si quedaron trabajos de una ejecución anterior, se retoman.
+  flujo.cola.despertar();
+  return { app, flujo };
+}
+
+async function principal(): Promise<void> {
+  const config = leerConfig();
+  const { app } = await crearApp({ config });
+  for (const senal of ["SIGINT", "SIGTERM"] as const) {
+    process.once(senal, () => {
+      app.log.info("Cerrando. Si había un trabajo en curso, se retoma al volver a arrancar.");
+      void app.close().then(() => process.exit(0));
+    });
+  }
+  await app.listen({ port: config.puerto, host: config.host });
+  app.log.info(`Estudio IITA en http://${config.host}:${config.puerto} (generador: ${config.generador})`);
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  principal().catch((e) => {
+    console.error(e);
+    process.exit(1);
+  });
+}

@@ -25,6 +25,7 @@ Sistema para producir los videos institucionales del IITA con agentes de Claude:
 | [`.claude/skills/nuevo-video/`](.claude/skills/nuevo-video/SKILL.md) | El flujo completo que coordina a los agentes |
 | [`videos/`](videos/) | Una carpeta por video (brief, guion, revisión). Los archivos de video no van a git |
 | [`ejemplos/`](ejemplos/) | Pieza de muestra que usa todas las plantillas; sirve de receta de referencia |
+| [`app/`](app/README.md) | **App web** para pedir videos sin usar la terminal ([diseño y plan](docs/app/diseno.md)). En desarrollo: fase 0 terminada |
 | [`docs/`](docs/) | Instalación e [investigación de herramientas](docs/investigacion-agentes-video.md) |
 
 ## Los agentes

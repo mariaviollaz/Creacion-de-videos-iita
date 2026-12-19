@@ -32,6 +32,7 @@ El orden es (archivista, si el video usa la biblioteca) → guionista → (aprob
 | `python3 herramientas/montar.py videos/X/montaje.json [--previa] [--formato 9x16]` | Arma un video entero desde un montaje (escenas con fotos, clips, placas, transición, música y cierre) |
 | `python3 -I herramientas/catalogar.py escanear \| buscar \| resumen` | Catálogo de la [biblioteca de medios](biblioteca/README.md) |
 | `python3 herramientas/musica_provisoria.py --out m.wav --dur 32` | Música provisoria sin derechos para borradores (no para publicar) |
+| `cd app && npm start` | App web para pedir videos (ver [`app/README.md`](app/README.md)). Sus datos del instituto están en `app/contexto/instituto.md`: si se confirma un dato pendiente, actualizarlo también ahí |
 
 Plantillas disponibles en [`plantillas/`](plantillas/): `intro`, `placa`, `escena` (foto o clip con texto), `zocalo`, `transicion` y `cierre`. Los parámetros están documentados al principio de cada archivo. Funcionan en 16:9 y 9:16.
 

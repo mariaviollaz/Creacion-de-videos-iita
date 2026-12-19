@@ -1,0 +1,37 @@
+// Contrato común de los generadores de propuestas (Claude o simulado).
+import type { PedidoEntrada, Propuesta } from "../../compartido/esquemas.ts";
+import type { EntradaCatalogo } from "../biblioteca.ts";
+
+export interface ContextoGeneracion {
+  pedido: PedidoEntrada;
+  /** Material que se puede usar (ya filtrado: existe y no tiene autorización "no"). */
+  material: EntradaCatalogo[];
+  /** Propuesta anterior y pedidos de cambio, cuando la persona pide cambios. */
+  propuestaAnterior: Propuesta | null;
+  comentarios: string[];
+}
+
+/** Revisa una propuesta y devuelve los errores que obligan a corregirla. */
+export type Validador = (p: Propuesta) => { errores: string[]; advertencias: string[] };
+
+export interface Uso {
+  entrada: number;
+  salida: number;
+  cache_leida: number;
+  llamadas: number;
+}
+
+export interface ResultadoGeneracion {
+  propuesta: Propuesta;
+  /** Errores que siguieron después de las vueltas de corrección (vacío si quedó bien). */
+  errores: string[];
+  advertencias: string[];
+  uso: Uso;
+}
+
+export interface Generador {
+  readonly nombre: "claude" | "simulado";
+  generar(ctx: ContextoGeneracion, validar: Validador): Promise<ResultadoGeneracion>;
+}
+
+export class RechazoDelModelo extends Error {}
