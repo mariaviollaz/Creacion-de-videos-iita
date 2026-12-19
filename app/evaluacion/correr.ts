@@ -4,6 +4,8 @@
 //   GENERADOR=claude npm run evaluar         con Claude (gasta: ver el costo en el informe)
 //   npm run evaluar -- --casos 1,3           solo algunos casos (por el número o el id)
 //   npm run evaluar -- --sin-previas         sin armar las previas (no necesita FFmpeg ni la biblioteca)
+//   npm run evaluar -- --previas-de <dir>    arma las previas de una evaluación corrida con --sin-previas en
+//                                            otra máquina, y rehace su informe (no llama a Claude)
 //
 // El informe queda en app/datos/evaluaciones/<fecha>-<generador>/informe.md, con las previas de cada
 // caso y una lista para que una persona marque si cada propuesta es aprobable.
@@ -41,6 +43,7 @@ const { values: opciones } = parseArgs({
     casos: { type: "string" },
     "sin-previas": { type: "boolean", default: false },
     salida: { type: "string" },
+    "previas-de": { type: "string" },
   },
 });
 
@@ -66,7 +69,7 @@ if (!opciones["sin-previas"]) {
   }
 }
 
-if (config.generador === "claude") {
+if (config.generador === "claude" && !opciones["previas-de"]) {
   try {
     await clienteClaude(config.claveClaude, { maxRetries: 1 }).models.retrieve(config.modelo);
   } catch (e) {
@@ -77,6 +80,11 @@ if (config.generador === "claude") {
 function salir(...lineas: string[]): never {
   console.error(lineas.join("\n"));
   process.exit(1);
+}
+
+if (opciones["previas-de"]) {
+  await armarPreviasDe(path.resolve(opciones["previas-de"]));
+  process.exit(0);
 }
 
 const elegidos = opciones.casos
@@ -100,7 +108,7 @@ for (const caso of elegidos) {
   );
 }
 fs.writeFileSync(path.join(dirSalida, "resultados.json"), JSON.stringify(resultados, null, 2));
-fs.writeFileSync(path.join(dirSalida, "informe.md"), informe(resultados));
+fs.writeFileSync(path.join(dirSalida, "informe.md"), informe(resultados, generador.nombre));
 console.log(`\nInforme: ${path.join(dirSalida, "informe.md")}`);
 
 async function correrCaso(caso: Caso): Promise<Resultado> {
@@ -141,6 +149,36 @@ async function correrCaso(caso: Caso): Promise<Resultado> {
   return r;
 }
 
+/**
+ * Arma las previas de una evaluación corrida con --sin-previas en otra máquina (por ejemplo, una donde la API de
+ * Claude funciona pero no está la biblioteca) y rehace el informe. Usa el mismo material que vio el generador:
+ * el control de arriba ya confirmó que están todos los archivos.
+ */
+async function armarPreviasDe(dir: string): Promise<void> {
+  const archivo = path.join(dir, "resultados.json");
+  if (!fs.existsSync(archivo)) salir(`No está ${archivo}`);
+  const rs = JSON.parse(fs.readFileSync(archivo, "utf8")) as Resultado[];
+  console.log(`Armando previas de ${rs.length} caso(s) en ${dir}`);
+  for (const r of rs) {
+    r.caso = CASOS.find((c) => c.id === r.caso.id) ?? r.caso;
+    if (r.falla || !r.propuesta || r.errores.length > 0) continue;
+    process.stdout.write(`- ${r.caso.nombre}… `);
+    const material = biblioteca.utilizables(r.caso.pedido.eventos);
+    const montaje = path.join(dir, r.caso.id, "montaje.json");
+    fs.mkdirSync(path.dirname(montaje), { recursive: true });
+    fs.writeFileSync(montaje, JSON.stringify(aMontaje(r.propuesta, r.caso.pedido, r.caso.id, material), null, 2));
+    try {
+      r.previas = (await estudio.previa(montaje, r.caso.pedido.formatos)).map((p) => path.relative(dir, p));
+      console.log("listas");
+    } catch (e) {
+      console.log(`FALLÓ: ${e instanceof Error ? e.message : String(e)}`);
+    }
+  }
+  fs.writeFileSync(archivo, JSON.stringify(rs, null, 2));
+  fs.writeFileSync(path.join(dir, "informe.md"), informe(rs, rs[0]?.uso.generador ?? generador.nombre));
+  console.log(`\nInforme: ${path.join(dir, "informe.md")}`);
+}
+
 /** Todo lo que el generador podía usar como fuente de datos. */
 function fuentes(caso: Caso, material: EntradaCatalogo[]): string[] {
   const p = caso.pedido;
@@ -150,17 +188,17 @@ function fuentes(caso: Caso, material: EntradaCatalogo[]): string[] {
   ];
 }
 
-function informe(rs: Resultado[]): string {
+function informe(rs: Resultado[], nombreGenerador: string): string {
   const total = rs.reduce((s, r) => s + (r.uso.costo_usd ?? 0), 0);
   const segundos = rs.reduce((s, r) => s + (r.uso.segundos ?? 0), 0);
   const usd = (n: number) => `US$ ${n.toFixed(3).replace(".", ",")}`;
   const l: string[] = [
-    `# Evaluación del generador (${generador.nombre})`,
+    `# Evaluación del generador (${nombreGenerador})`,
     "",
     `Fecha: ${new Date().toLocaleString("es-AR")}.`,
     "",
     "> Los datos de los pedidos de prueba son ficticios. Estas propuestas y sus previas **no se publican**.",
-    ...(generador.nombre === "simulado"
+    ...(nombreGenerador === "simulado"
       ? ["> **Generador simulado:** esto prueba el circuito de evaluación, no la calidad de Claude."]
       : []),
     "",

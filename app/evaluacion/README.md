@@ -23,8 +23,9 @@ repositorio ni pegada en un chat (si se pegó en un chat, revocarla en Claude Co
   terminal antes de correr los comandos.
 
 **Importante:** en las sesiones de Claude Code en la nube con red limitada, la API de Claude rechaza las claves
-con «Access restricted by network policy» (403), aunque la clave esté bien. En ese caso la evaluación se corre
-en una computadora.
+con «Access restricted by network policy» (403), aunque la clave esté bien. El entorno `creacion-de-videos-iita`
+tiene por eso la red sin restricción, y el cambio vale para las sesiones que empiezan después: una sesión que ya
+estaba abierta sigue rechazada hasta que se reemplaza su máquina.
 
 ## 2. Probar la conexión (gratis)
 
@@ -61,6 +62,14 @@ solo algunos: `-- --casos 1,3`.
 El informe queda en `datos/evaluaciones/<fecha>-claude/informe.md`, con la propuesta, los chequeos y las previas
 de cada caso.
 
+**En dos partes**, cuando la máquina que llega a la API no tiene la biblioteca (una sesión nueva en la nube):
+
+1. Donde funciona la API: `GENERADOR=claude npm run evaluar -- --sin-previas --salida evaluacion/corridas/<fecha>-<nombre>`,
+   y subir esa carpeta a git (son solo textos: propuestas, chequeos, costo y tiempo).
+2. Donde está la biblioteca: copiar la carpeta a `datos/evaluaciones/` y correr
+   `npm run evaluar -- --previas-de datos/evaluaciones/<fecha>-<nombre>`. Arma las previas y rehace el informe sin
+   llamar a Claude.
+
 ## 5. Revisar y anotar
 
 1. Mirar las previas de cada caso y responder las preguntas del informe. Marcar «Aprobable» solo si se
@@ -68,4 +77,5 @@ de cada caso.
 2. Si una propuesta falla por algo que se repite, corregir el prompt (`server/generador/prompt.ts`) o las reglas
    (`server/generador/validar.ts`) y volver a correr esos casos.
 3. Anotar el resultado (aprobables, costo y tiempo por pedido, qué se corrigió) en la sección 8.2 de
-   `docs/app/diseno.md`. El informe y las previas no van a git.
+   `docs/app/diseno.md`. Las previas no van a git; los resultados en texto de una corrida pueden quedar en
+   `evaluacion/corridas/` para comparar con las siguientes.
