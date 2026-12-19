@@ -50,10 +50,14 @@ export class Biblioteca {
     return this.cache.entradas;
   }
 
-  /** Material que el generador puede usar: existe en disco y no tiene autorización "no". */
-  utilizables(eventos: string[] = []): EntradaCatalogo[] {
+  /**
+   * Material que el generador puede usar: existe en disco y no tiene autorización "no".
+   * Con exigirArchivos = false alcanza con el catálogo (para evaluar sin la biblioteca descargada).
+   */
+  utilizables(eventos: string[] = [], exigirArchivos = true): EntradaCatalogo[] {
     const todas = [...this.entradas().values()].filter(
-      (e) => !e.faltante && e.autorizacion !== "no" && fs.existsSync(path.join(this.raiz, e.ruta)),
+      (e) =>
+        !e.faltante && e.autorizacion !== "no" && (!exigirArchivos || fs.existsSync(path.join(this.raiz, e.ruta))),
     );
     if (eventos.length === 0) return todas;
     const elegidas = todas.filter((e) => eventos.includes(e.evento));

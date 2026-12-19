@@ -92,6 +92,21 @@ export interface Verificacion {
   detalle: Record<string, unknown>;
 }
 
+/** Uso de Claude acumulado en un pedido (todas las vueltas de propuesta y de cambios). */
+export interface UsoPedido {
+  generador?: string;
+  llamadas?: number;
+  /** Tokens de entrada sin caché, de salida (incluye el razonamiento), y de caché leídos y escritos. */
+  entrada?: number;
+  salida?: number;
+  cache_leida?: number;
+  cache_escrita?: number;
+  /** Segundos esperando al generador. */
+  segundos?: number;
+  /** Estimación con los precios de config.ts. */
+  costo_usd?: number;
+}
+
 export interface PedidoVista {
   id: string;
   titulo: string;
@@ -104,7 +119,7 @@ export interface PedidoVista {
   previas: Archivo[];
   videos: Archivo[];
   verificacion: Verificacion[];
-  uso: { entrada?: number; salida?: number; cache_leida?: number; llamadas?: number; generador?: string };
+  uso: UsoPedido;
   error: string | null;
   posicion_en_cola: number | null;
   creado: string;

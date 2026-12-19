@@ -10,6 +10,7 @@ import { Propuesta } from "../../compartido/esquemas.ts";
 import { mensajeDeCorreccion, mensajeDelPedido, promptDeSistema } from "./prompt.ts";
 import {
   RechazoDelModelo,
+  USO_CERO,
   type ContextoGeneracion,
   type Generador,
   type ResultadoGeneracion,
@@ -40,7 +41,7 @@ export class GeneradorClaude implements Generador {
 
   async generar(ctx: ContextoGeneracion, validar: Validador): Promise<ResultadoGeneracion> {
     const mensajes: BetaMessageParam[] = [{ role: "user", content: mensajeDelPedido(ctx) }];
-    const uso: Uso = { entrada: 0, salida: 0, cache_leida: 0, llamadas: 0 };
+    const uso: Uso = { ...USO_CERO };
     let resultado: Omit<ResultadoGeneracion, "uso"> | null = null;
 
     for (let vuelta = 0; vuelta <= MAX_CORRECCIONES; vuelta++) {
@@ -61,7 +62,8 @@ export class GeneradorClaude implements Generador {
         .finalMessage();
 
       uso.llamadas++;
-      uso.entrada += respuesta.usage.input_tokens + (respuesta.usage.cache_creation_input_tokens ?? 0);
+      uso.entrada += respuesta.usage.input_tokens;
+      uso.cache_escrita += respuesta.usage.cache_creation_input_tokens ?? 0;
       uso.cache_leida += respuesta.usage.cache_read_input_tokens ?? 0;
       uso.salida += respuesta.usage.output_tokens;
 

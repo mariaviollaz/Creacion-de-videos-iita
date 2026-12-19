@@ -1,5 +1,5 @@
 // Guardado de pedidos en la base. Solo lee y escribe filas: las reglas están en flujo.ts.
-import type { EstadoPedido, PedidoEntrada, Propuesta, Verificacion } from "../compartido/esquemas.ts";
+import type { EstadoPedido, PedidoEntrada, Propuesta, UsoPedido, Verificacion } from "../compartido/esquemas.ts";
 import type { BaseDeDatos } from "./db.ts";
 import type { Montaje } from "./generador/montaje.ts";
 
@@ -14,7 +14,7 @@ export interface Pedido {
   advertencias: string[];
   comentarios: { fecha: string; texto: string }[];
   verificacion: Verificacion[];
-  uso: { entrada?: number; salida?: number; cache_leida?: number; llamadas?: number; generador?: string };
+  uso: UsoPedido;
   error: string | null;
   creado: string;
   actualizado: string;

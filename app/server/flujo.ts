@@ -13,6 +13,7 @@ import path from "node:path";
 import type { CambiosEntrada, EstadoPedido, PedidoEntrada, PedidoVista } from "../compartido/esquemas.ts";
 import type { Biblioteca } from "./biblioteca.ts";
 import { Cola, type TipoTrabajo } from "./cola.ts";
+import { acumular, type Precios } from "./costo.ts";
 import type { BaseDeDatos } from "./db.ts";
 import type { Estudio } from "./estudio.ts";
 import { aMontaje } from "./generador/montaje.ts";
@@ -34,6 +35,7 @@ export interface Dependencias {
   biblioteca: Biblioteca;
   generador: Generador;
   estudio: Estudio;
+  precios: Precios;
 }
 
 export class Flujo {
@@ -136,6 +138,7 @@ export class Flujo {
     if (material.length === 0) throw new Error("La biblioteca no tiene material disponible para armar un video.");
 
     const cambios = p.comentarios.map((c) => c.texto);
+    const inicio = performance.now();
     const r = await this.d.generador.generar(
       {
         pedido: p.pedido,
@@ -145,13 +148,8 @@ export class Flujo {
       },
       (propuesta) => validarPropuesta(propuesta, p.pedido, material),
     );
-    const uso = {
-      generador: this.d.generador.nombre,
-      entrada: (p.uso.entrada ?? 0) + r.uso.entrada,
-      salida: (p.uso.salida ?? 0) + r.uso.salida,
-      cache_leida: (p.uso.cache_leida ?? 0) + r.uso.cache_leida,
-      llamadas: (p.uso.llamadas ?? 0) + r.uso.llamadas,
-    };
+    const segundos = (performance.now() - inicio) / 1000;
+    const uso = acumular(p.uso, { ...r.uso, segundos }, this.d.generador.nombre, this.d.precios);
 
     if (r.errores.length > 0) {
       this.repo.actualizar(id, {

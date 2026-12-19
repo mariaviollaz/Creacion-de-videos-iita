@@ -18,8 +18,11 @@ export interface Uso {
   entrada: number;
   salida: number;
   cache_leida: number;
+  cache_escrita: number;
   llamadas: number;
 }
+
+export const USO_CERO: Uso = { entrada: 0, salida: 0, cache_leida: 0, cache_escrita: 0, llamadas: 0 };
 
 export interface ResultadoGeneracion {
   propuesta: Propuesta;

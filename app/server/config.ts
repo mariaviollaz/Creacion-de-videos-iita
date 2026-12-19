@@ -6,6 +6,8 @@ import { fileURLToPath } from "node:url";
 const aqui = path.dirname(fileURLToPath(import.meta.url));
 export const RAIZ_REPO = path.resolve(aqui, "../..");
 
+import type { Precios } from "./costo.ts";
+
 export type TipoGenerador = "claude" | "simulado";
 
 export interface Config {
@@ -15,6 +17,8 @@ export interface Config {
   generador: TipoGenerador;
   modelo: string;
   python: string;
+  /** Dólares por millón de tokens, para estimar el costo de cada pedido. */
+  precios: Precios;
   /** Archivos de la interfaz ya compilada (npm run build). */
   dirWeb: string;
 }
@@ -33,6 +37,21 @@ export function leerConfig(env: NodeJS.ProcessEnv = process.env): Config {
     generador,
     modelo: env.MODELO_CLAUDE ?? "claude-opus-5-5",
     python: env.PYTHON ?? "python3",
+    // Precios del modelo por defecto al escribir esto. Si cambian o se usa otro modelo,
+    // ajustarlos con estas variables (dólares por millón de tokens).
+    precios: {
+      entrada: numero(env.PRECIO_ENTRADA, 4),
+      salida: numero(env.PRECIO_SALIDA, 20),
+      cache_leida: numero(env.PRECIO_CACHE_LEIDA, 0.2),
+      cache_escrita: numero(env.PRECIO_CACHE_ESCRITA, 5),
+    },
     dirWeb: path.join(RAIZ_REPO, "app", "web", "dist"),
   };
+}
+
+function numero(valor: string | undefined, porDefecto: number): number {
+  if (valor === undefined || valor === "") return porDefecto;
+  const n = Number(valor);
+  if (!Number.isFinite(n) || n < 0) throw new Error(`Valor inválido: "${valor}" (se esperaba un número)`);
+  return n;
 }

@@ -73,8 +73,9 @@ export function Pedido({ id }: { id: string }) {
         </dl>
         {(p.uso.llamadas ?? 0) > 0 && (
           <p className="secundario pequeno">
-            Uso de Claude: {p.uso.llamadas} llamada(s), {(p.uso.entrada ?? 0).toLocaleString("es-AR")} tokens de entrada
-            ({(p.uso.cache_leida ?? 0).toLocaleString("es-AR")} desde caché), {(p.uso.salida ?? 0).toLocaleString("es-AR")} de salida.
+            Claude: {p.uso.llamadas} llamada(s) en {p.uso.segundos ?? "?"} s · costo estimado{" "}
+            <strong>US$ {(p.uso.costo_usd ?? 0).toLocaleString("es-AR", { minimumFractionDigits: 2, maximumFractionDigits: 3 })}</strong>
+            {" "}({miles(p.uso.entrada)} tokens de entrada, {miles(p.uso.cache_leida)} desde caché, {miles(p.uso.salida)} de salida).
           </p>
         )}
       </details>
@@ -304,6 +305,10 @@ function Textos({ e }: { e: EscenaPropuesta }) {
       {e.mensaje && <strong>{e.mensaje}</strong>}
     </div>
   );
+}
+
+function miles(n?: number): string {
+  return (n ?? 0).toLocaleString("es-AR");
 }
 
 function formatoTiempo(s: number): string {

@@ -3,7 +3,7 @@
 // sin gastar en la API. Sus textos son de prueba y lo avisa en "datos_a_confirmar".
 import type { EscenaPropuesta, Propuesta } from "../../compartido/esquemas.ts";
 import type { EntradaCatalogo } from "../biblioteca.ts";
-import type { ContextoGeneracion, Generador, ResultadoGeneracion, Validador } from "./tipos.ts";
+import { USO_CERO, type ContextoGeneracion, type Generador, type ResultadoGeneracion, type Validador } from "./tipos.ts";
 
 const SIN_AJUSTES = { posicion: null, enfoque: null } as const;
 
@@ -13,7 +13,7 @@ export class GeneradorSimulado implements Generador {
   async generar(ctx: ContextoGeneracion, validar: Validador): Promise<ResultadoGeneracion> {
     const propuesta = proponer(ctx);
     const { errores, advertencias } = validar(propuesta);
-    return { propuesta, errores, advertencias, uso: { entrada: 0, salida: 0, cache_leida: 0, llamadas: 0 } };
+    return { propuesta, errores, advertencias, uso: { ...USO_CERO } };
   }
 }
 

@@ -36,7 +36,7 @@ export async function crearApp(piezas: PiezasApp): Promise<{ app: FastifyInstanc
       ? new GeneradorClaude({ raiz: RAIZ_REPO, modelo: config.modelo })
       : new GeneradorSimulado());
   const estudio = piezas.estudio ?? new EstudioPython(RAIZ_REPO, config.python);
-  const flujo = new Flujo({ db, dirDatos: config.dirDatos, biblioteca, generador, estudio });
+  const flujo = new Flujo({ db, dirDatos: config.dirDatos, biblioteca, generador, estudio, precios: config.precios });
 
   const app = Fastify({ logger: piezas.registrar === false ? false : { level: "info" } });
   app.addHook("onSend", async (_req, reply) => {

@@ -122,7 +122,7 @@ Cada fase termina con algo que funciona y se puede mostrar. Trabajamos en una ra
 | Fase | Qué incluye | Terminado cuando |
 |---|---|---|
 | **0. Esqueleto** ✅ terminada | Diseño, estructura del proyecto, base de datos, cola, generador simulado, render con `montar.py`, interfaz mínima, pruebas | Un pedido recorre todos los estados en la computadora de desarrollo y produce un MP4 |
-| **1. Generador real** (próxima) | El código ya está escrito y probado con un cliente falso (`app/server/generador/claude.ts`). Falta: clave de la API, 5 pedidos de prueba con criterios de calidad, ajuste del prompt, medición de costo y tiempo | 4 de 5 pedidos de prueba aprobables sin tocar el código; costo por pedido conocido |
+| **1. Generador real** (en curso) | Hecho: generador con un cliente falso, 5 pedidos de prueba con chequeos automáticos (`app/evaluacion/`), costo por pedido en la app. Falta: correr la evaluación con la clave de la API, revisar las previas, ajustar el prompt y medir costo y tiempo reales | 4 de 5 pedidos de prueba aprobables sin tocar el código; costo por pedido conocido |
 | **2. Cuentas y Drive** | Inicio de sesión con Google, lista de autorizados, biblioteca leída desde Drive, descripción automática de material nuevo, videos finales a Drive | Cecilia entra con su cuenta y usa material subido a Drive ese día |
 | **3. Puesta en producción** | Imagen Docker, servidor, dominio con HTTPS, respaldos diarios, monitoreo y alertas | La app funciona en internet, con respaldo probado |
 | **4. Piloto y mejoras** | Dos semanas de uso real con Cecilia; editar textos en la interfaz, música con licencia, nuevas plantillas | Se cumplen los indicadores de la sección 1 |
@@ -135,6 +135,24 @@ Cada fase termina con algo que funciona y se puede mostrar. Trabajamos en una ra
   - en las escenas con video en «tarjeta», la previa salía sin el clip y el video final perdía el primer cuadro;
   - la música podía terminar con un pico de −0,7 dBTP después de codificar en AAC (el manual pide −1 como máximo). Ahora apunta a −2 dBTP.
 
+### 8.2 Fase 1: cómo se evalúa el generador
+
+`npm run evaluar` corre los 5 pedidos de prueba de `app/evaluacion/casos.ts` y escribe un informe con las previas:
+
+| Caso | Qué prueba |
+|---|---|
+| 1. Inscripciones con todos los datos | Copia los datos del pedido tal cual, sin agregar otros |
+| 2. Inscripciones sin fechas | No inventa fechas y las pide en «datos a confirmar» |
+| 3. Logro: la RoboCup 2026 | Elige y ordena material de un evento en los dos formatos, sin exagerar el logro |
+| 4. Institucional para la web | Usa solo los datos verificados del instituto, 45 s en 16:9 |
+| 5. Pedido de cambios | Aplica lo que se pide y mantiene lo demás |
+
+Los datos de esos pedidos son ficticios y los videos de prueba no se publican.
+
+- **Chequeos automáticos**: pasa el control de validación, duración, ningún número, fecha ni día en pantalla que no esté en una fuente (pedido, datos del instituto o catálogo), y lo esperado de cada caso.
+- **Revisión de una persona**: mira las previas y responde 5 preguntas por caso; la última es si lo aprobaría tal cual o con un solo cambio. **Meta: 4 de 5 aprobables.**
+- **Costo y tiempo**: el informe suma tokens y dólares por caso. Los precios están en `server/config.ts` y se pueden cambiar con variables de entorno.
+
 ## 9. Decisiones (registro)
 
 | # | Decisión | Estado |
@@ -142,7 +160,7 @@ Cada fase termina con algo que funciona y se puede mostrar. Trabajamos en una ra
 | D1 | Flujo controlado con llamadas a Claude con salida estructurada, en vez de un agente autónomo (Managed Agents) | Tomada (sección 4.1). Revisar si en la fase 4 hace falta más autonomía |
 | D2 | TypeScript + Fastify + React + SQLite, todo en este mismo repositorio (`app/`), reutilizando `herramientas/` y `plantillas/` | Tomada |
 | D3 | Dónde se aloja: un servidor propio (VPS o máquina virtual en Google Cloud) con Docker, o un servicio administrado | **Pendiente**: recomendación, un servidor chico con Docker |
-| D4 | Cuenta de la API de Claude (Claude Console) del instituto, con límite de gasto mensual | **Pendiente**: la crea la dirección |
+| D4 | Cuenta de la API de Claude (Claude Console) del instituto, con límite de gasto mensual. **Dónde corre la clave:** en las sesiones de Claude Code en la nube no se puede guardar como secreto protegido (no se admite para los servidores de Anthropic), y como variable de entorno puede ser rechazada con red limitada. Lo más firme es usarla en la computadora o el servidor donde corra la app | **Pendiente**: la crea la dirección; decidir dónde se corre la evaluación de la fase 1 |
 | D5 | Google: ¿el IITA tiene Google Workspace (dominio propio, unidades compartidas)? Cambia cómo la app lee y guarda en Drive | **Pendiente** |
 | D6 | Quiénes tienen acceso en el MVP | **Pendiente**: propuesta, la dirección y Cecilia |
 | D7 | Trato en los textos (vos, tú o usted) y lema oficial | **Pendiente** (ver `CLAUDE.md`) |
