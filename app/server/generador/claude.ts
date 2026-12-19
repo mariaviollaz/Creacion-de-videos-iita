@@ -49,6 +49,7 @@ export class GeneradorClaude implements Generador {
   async generar(ctx: ContextoGeneracion, validar: Validador): Promise<ResultadoGeneracion> {
     const mensajes: BetaMessageParam[] = [{ role: "user", content: mensajeDelPedido(ctx) }];
     const uso: Uso = { ...USO_CERO };
+    const correcciones: string[][] = [];
     let resultado: Omit<ResultadoGeneracion, "uso"> | null = null;
 
     for (let vuelta = 0; vuelta <= MAX_CORRECCIONES; vuelta++) {
@@ -85,8 +86,9 @@ export class GeneradorClaude implements Generador {
 
       const { errores, advertencias } = validar(propuesta);
       resultado = { propuesta, errores, advertencias };
-      if (errores.length === 0) break;
+      if (errores.length === 0 || vuelta === MAX_CORRECCIONES) break;
 
+      correcciones.push(errores);
       // Se devuelve la respuesta completa (con su razonamiento) y se piden las correcciones.
       mensajes.push(
         { role: "assistant", content: respuesta.content },
@@ -94,6 +96,6 @@ export class GeneradorClaude implements Generador {
       );
     }
 
-    return { ...resultado!, uso };
+    return { ...resultado!, correcciones, uso };
   }
 }

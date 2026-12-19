@@ -29,6 +29,8 @@ export interface ResultadoGeneracion {
   /** Errores que siguieron después de las vueltas de corrección (vacío si quedó bien). */
   errores: string[];
   advertencias: string[];
+  /** Errores de cada vuelta que hubo que corregir: muestran qué reglas del prompt no se cumplen a la primera. */
+  correcciones?: string[][];
   uso: Uso;
 }
 

@@ -111,7 +111,7 @@ cualquier paso ─► error (con mensaje y botón para reintentar)
 
 ## 7. Costos (a medir en la fase 1)
 
-- **API de Claude**: se paga por uso. Cada pedido hace de 1 a 3 llamadas; el costo exacto lo medimos con 5 pedidos de prueba y lo mostramos en la app.
+- **API de Claude**: se paga por uso. Cada pedido hace de 1 a 3 llamadas. **Medido (sección 8.3): unos US$ 0,23 por pedido**, de US$ 0,19 a 0,28; con 40 pedidos al mes, menos de US$ 10. La app muestra el costo de cada pedido.
 - **Servidor**: un servidor chico con 2 a 4 núcleos y disco para videos. Costo mensual fijo; lo comparamos con precios reales cuando elijamos proveedor.
 - **Tiempo de render** (medido en la fase 0, 4 núcleos): la propuesta con previas tarda 6–8 s sin contar a Claude; el render de un reel de 30 s en los dos formatos, unos 3,5 minutos.
 
@@ -122,7 +122,7 @@ Cada fase termina con algo que funciona y se puede mostrar. Trabajamos en una ra
 | Fase | Qué incluye | Terminado cuando |
 |---|---|---|
 | **0. Esqueleto** ✅ terminada | Diseño, estructura del proyecto, base de datos, cola, generador simulado, render con `montar.py`, interfaz mínima, pruebas | Un pedido recorre todos los estados en la computadora de desarrollo y produce un MP4 |
-| **1. Generador real** (en curso) | Hecho: generador con un cliente falso, 5 pedidos de prueba con chequeos automáticos (`app/evaluacion/`), costo por pedido en la app. Falta: correr la evaluación con la clave de la API, revisar las previas, ajustar el prompt y medir costo y tiempo reales | 4 de 5 pedidos de prueba aprobables sin tocar el código; costo por pedido conocido |
+| **1. Generador real** (en curso) | Hecho: generador, 5 pedidos de prueba con chequeos automáticos (`app/evaluacion/`), costo por pedido en la app, primera corrida con Claude (sección 8.3): 5 de 5 pasan los chequeos, costo y tiempo medidos. Falta: que una persona marque cuáles aprobaría, y una segunda corrida con los ajustes del prompt | 4 de 5 pedidos de prueba aprobables sin tocar el código; costo por pedido conocido |
 | **2. Cuentas y Drive** | Inicio de sesión con Google, lista de autorizados, biblioteca leída desde Drive, descripción automática de material nuevo, videos finales a Drive | Cecilia entra con su cuenta y usa material subido a Drive ese día |
 | **3. Puesta en producción** | Imagen Docker, servidor, dominio con HTTPS, respaldos diarios, monitoreo y alertas | La app funciona en internet, con respaldo probado |
 | **4. Piloto y mejoras** | Dos semanas de uso real con Cecilia; editar textos en la interfaz, música con licencia, nuevas plantillas | Se cumplen los indicadores de la sección 1 |
@@ -153,6 +153,41 @@ Los datos de esos pedidos son ficticios y los videos de prueba no se publican.
 - **Revisión de una persona**: mira las previas y responde 5 preguntas por caso; la última es si lo aprobaría tal cual o con un solo cambio. **Meta: 4 de 5 aprobables.**
 - **Costo y tiempo**: el informe suma tokens y dólares por caso. Los precios están en `server/config.ts` y se pueden cambiar con variables de entorno.
 
+### 8.3 Fase 1: primera corrida con Claude (19/12/2026)
+
+Resultados en texto: `app/evaluacion/corridas/2026-12-19-claude-1/`. Las previas se armaron aparte, con la biblioteca
+(`npm run evaluar -- --previas-de`), porque la máquina que llegaba a la API no tenía las fotos.
+
+| Caso | Chequeos | Llamadas | Tiempo | Costo |
+|---|---|---|---|---|
+| 1. Inscripciones con todos los datos | 5/5 | 2 | 96 s | US$ 0,27 |
+| 2. Inscripciones sin fechas | 5/5 | 2 | 58 s | US$ 0,19 |
+| 3. Logro: la RoboCup 2026 | 5/5 | 2 | 80 s | US$ 0,23 |
+| 4. Institucional para la web | 4/4 | 1 | 70 s | US$ 0,19 |
+| 5. Pedido de cambios | 4/4 | 2 | 85 s | US$ 0,28 |
+
+**Total US$ 1,15; promedio US$ 0,23 y 78 s por pedido** (más unos 6–8 s de previas).
+
+Lo que se vio al revisar las previas:
+
+- **Datos:** no inventó ninguno. Copió los del pedido (caso 1), no puso fechas cuando no las había y las pidió (caso 2),
+  no afirmó ningún puesto en la RoboCup y anotó como pregunta el reconocimiento de la premiación. Todo lo que está en
+  pantalla sale del pedido, de `contexto/instituto.md` o del catálogo. Lo más estirado: «viajaron a representar al
+  país» (caso 4), una inferencia razonable pero no escrita en ninguna fuente.
+- **Criterio:** cada propuesta trae una lista útil de «datos a confirmar»: autorizaciones de imagen, el lema, el trato
+  (vos), redes, y avisos propios como que la foto de «grupos chicos» es de un taller en Corea y no de una clase.
+- **Imagen:** las previas se ven de marca y prolijas en los dos formatos. Con 16 archivos en la biblioteca se repiten
+  las mismas fotos en casi todos los videos, y la biblioteca no tiene tomas de clases en Salta: es lo que más limita
+  el resultado, más que el generador.
+- **A corregir:** demasiado texto por escena (14 avisos de tiempo de lectura en los 5 casos); un «100 %» que se cortaba
+  en dos líneas; 4 de 5 casos necesitaron una vuelta de corrección automática (más costo y tiempo), sin registro del
+  motivo.
+
+Ajustes hechos después de esta corrida (sin volver a llamar a Claude): el prompt pide como mucho 3 palabras por
+segundo en cada escena; los números ya no se separan de su unidad al cortar la línea (`sinCortes` en
+`montaje.ts`); y el informe registra qué tuvo que corregirse en cada vuelta. La segunda corrida mide si bajan los
+avisos de lectura y las correcciones.
+
 ## 9. Decisiones (registro)
 
 | # | Decisión | Estado |
@@ -160,7 +195,7 @@ Los datos de esos pedidos son ficticios y los videos de prueba no se publican.
 | D1 | Flujo controlado con llamadas a Claude con salida estructurada, en vez de un agente autónomo (Managed Agents) | Tomada (sección 4.1). Revisar si en la fase 4 hace falta más autonomía |
 | D2 | TypeScript + Fastify + React + SQLite, todo en este mismo repositorio (`app/`), reutilizando `herramientas/` y `plantillas/` | Tomada |
 | D3 | Dónde se aloja: un servidor propio (VPS o máquina virtual en Google Cloud) con Docker, o un servicio administrado | **Pendiente**: recomendación, un servidor chico con Docker |
-| D4 | Cuenta de la API de Claude (Claude Console) del instituto, con límite de gasto mensual. **Dónde corre la clave:** en las sesiones de Claude Code en la nube no se puede guardar como secreto protegido (no se admite para los servidores de Anthropic), y como variable de entorno puede ser rechazada con red limitada. Lo más firme es usarla en la computadora o el servidor donde corra la app | **Pendiente**: la crea la dirección; decidir dónde se corre la evaluación de la fase 1 |
+| D4 | Cuenta de la API de Claude (Claude Console) del instituto, con límite de gasto mensual. **Dónde corre la clave:** en las sesiones de Claude Code en la nube no se puede guardar como secreto protegido (no se admite para los servidores de Anthropic), y como variable de entorno puede ser rechazada con red limitada. Lo más firme es usarla en la computadora o el servidor donde corra la app | **En curso**: hay una clave con límite de gasto, guardada como `IITA_CLAVE_CLAUDE` en el entorno de Claude Code `creacion-de-videos-iita`, con la red sin restricción (con red limitada la API la rechaza). Funciona en las sesiones nuevas de ese entorno. Para producción, decidir con D3 |
 | D5 | Google: ¿el IITA tiene Google Workspace (dominio propio, unidades compartidas)? Cambia cómo la app lee y guarda en Drive | **Pendiente** |
 | D6 | Quiénes tienen acceso en el MVP | **Pendiente**: propuesta, la dirección y Cecilia |
 | D7 | Trato en los textos (vos, tú o usted) y lema oficial | **Pendiente** (ver `CLAUDE.md`) |

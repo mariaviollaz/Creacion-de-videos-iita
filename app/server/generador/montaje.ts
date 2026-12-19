@@ -41,10 +41,10 @@ export function aMontaje(
     const id = `${String(i + 1).padStart(2, "0")}-${e.plantilla}`;
     const m = e.archivo ? porRuta.get(e.archivo) : undefined;
     const params = limpiar({
-      etiqueta: e.etiqueta,
-      titulo: e.titulo,
-      bajada: e.bajada,
-      mensaje: e.mensaje,
+      etiqueta: sinCortes(e.etiqueta),
+      titulo: sinCortes(e.titulo),
+      bajada: sinCortes(e.bajada),
+      mensaje: sinCortes(e.mensaje),
       encuadre: e.plantilla === "escena" ? e.encuadre : null,
       movimiento: e.plantilla === "escena" && m?.tipo === "foto" ? e.movimiento : null,
       fondo: e.plantilla === "placa" ? e.fondo : null,
@@ -74,6 +74,11 @@ export function aMontaje(
     escenas,
     transiciones: t !== null && escenas[t - 1] ? [{ despues_de: escenas[t - 1]!.id }] : [],
   };
+}
+
+/** Un número no se separa de su unidad al cortar la línea («100 %», «21 h», «12 años»). */
+export function sinCortes(texto: string | null): string | null {
+  return texto && texto.replace(/(\d) (?=(%|h|hs|años|meses|semanas|horas|min)(?![\p{L}\p{N}]))/gu, "$1\u00A0");
 }
 
 function limpiar(o: Record<string, string | null | undefined>): Record<string, string> {

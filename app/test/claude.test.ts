@@ -47,6 +47,8 @@ describe("GeneradorClaude", () => {
     assert.deepEqual(r.errores, []);
     assert.equal(r.uso.llamadas, 2);
     assert.equal(r.uso.cache_leida, 1600);
+    assert.equal(r.correcciones?.length, 1);
+    assert.match(r.correcciones![0]!.join(" "), /no está entre el material/);
 
     // Segunda llamada: pedido + respuesta anterior + lista de errores.
     const segunda = llamadas[1]!;
@@ -67,6 +69,7 @@ describe("GeneradorClaude", () => {
     const r = await new GeneradorClaude({ raiz: RAIZ_REPO, modelo: "m", cliente }).generar(ctx, validar);
     assert.equal(r.uso.llamadas, 3);
     assert.ok(r.errores.length > 0);
+    assert.equal(r.correcciones?.length, 2, "dos vueltas corregidas; los errores de la tercera quedan en errores");
   });
 
   it("si Claude declina, lo informa sin reintentar", async () => {

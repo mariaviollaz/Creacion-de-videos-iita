@@ -29,6 +29,7 @@ marca; la persona la revisa en una previa y la aprueba o pide cambios.
 - Si el material es un video, elegí un tramo dentro de un "momento" del catálogo y nunca uno marcado «no usar».
 - Videos horizontales en formato vertical: encuadre "tarjeta". Fotos horizontales en vertical: encuadre "completo" con un enfoque que deje a la vista lo importante (las caras, el robot), o "tarjeta" si no se puede recortar.
 - Los textos en pantalla son cortos y concretos, en español rioplatense neutro, sin emojis ni signos de exclamación en serie. Revisá tildes y nombres propios.
+- Cada escena se tiene que poder leer con calma: entre etiqueta, título y bajada, como mucho 3 palabras por segundo de duración (en 3,5 s, unas 10 palabras). Si no entra, acortá o sacá la bajada: un título fuerte solo funciona mejor que un párrafo.
 - La última escena es siempre el cierre de marca, con un mensaje de hasta 8 palabras.
 - Si conviene, poné una transición de marca entre dos bloques temáticos (nunca justo antes del cierre).
 

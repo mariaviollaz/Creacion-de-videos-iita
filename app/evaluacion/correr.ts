@@ -32,6 +32,8 @@ interface Resultado {
   anteriores: Propuesta[];
   errores: string[];
   advertencias: string[];
+  /** Errores que Claude tuvo que corregir, por vuelta. */
+  correcciones?: string[][];
   chequeos: Chequeo[];
   previas: string[];
   uso: ReturnType<typeof acumular>;
@@ -115,7 +117,7 @@ async function correrCaso(caso: Caso): Promise<Resultado> {
   const material = biblioteca.utilizables(caso.pedido.eventos, !opciones["sin-previas"]);
   const validar = (p: Propuesta) => validarPropuesta(p, caso.pedido, material);
   const r: Resultado = {
-    caso, propuesta: null, anteriores: [], errores: [], advertencias: [], chequeos: [], previas: [],
+    caso, propuesta: null, anteriores: [], errores: [], advertencias: [], correcciones: [], chequeos: [], previas: [],
     uso: acumular({}, { entrada: 0, salida: 0, cache_leida: 0, cache_escrita: 0, llamadas: 0, segundos: 0 }, generador.nombre, config.precios),
   };
   try {
@@ -132,6 +134,7 @@ async function correrCaso(caso: Caso): Promise<Resultado> {
       );
       r.uso = acumular(r.uso, { ...g.uso, segundos: (performance.now() - inicio) / 1000 }, generador.nombre, config.precios);
       Object.assign(r, { propuesta: g.propuesta, errores: g.errores, advertencias: g.advertencias });
+      r.correcciones = [...(r.correcciones ?? []), ...(g.correcciones ?? [])];
     }
     r.chequeos = chequear(r.propuesta!, caso.pedido, r.errores, fuentes(caso, material), caso.esperado);
 
@@ -234,6 +237,10 @@ function informe(rs: Resultado[], nombreGenerador: string): string {
     l.push("", `**Texto para la publicación:** ${p.texto_publicacion.replaceAll("\n", " ")}`);
     if (p.datos_a_confirmar.length) l.push("", "**Datos a confirmar:**", ...p.datos_a_confirmar.map((d) => `- ${d}`));
     if (r.advertencias.length) l.push("", "**Advertencias:**", ...r.advertencias.map((d) => `- ${d}`));
+    if (r.correcciones?.length) {
+      l.push("", "**Corregido automáticamente** (lo que no salió bien a la primera; sirve para ajustar el prompt):");
+      r.correcciones.forEach((errs, i) => l.push(`- Vuelta ${i + 1}: ${errs.join(" · ")}`));
+    }
     l.push("", "**Chequeos automáticos:**", ...r.chequeos.map((c) => `- ${c.ok ? "✅" : "❌"} ${c.nombre}${c.detalle ? ` (${c.detalle})` : ""}`));
     if (r.previas.length) l.push("", "**Previas:**", "", ...r.previas.map((v) => `![${path.basename(v)}](${v})`));
     l.push("", "**Revisión (la completa una persona):**", ...[...(r.caso.revisar ?? []), ...REVISION_COMUN].map((q) => `- [ ] ${q}`));

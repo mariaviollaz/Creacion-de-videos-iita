@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { aMontaje } from "../server/generador/montaje.ts";
+import { aMontaje, sinCortes } from "../server/generador/montaje.ts";
 import { MATERIAL, PEDIDO, propuestaValida, VIDEO } from "./ayudas.ts";
 
 describe("aMontaje", () => {
@@ -41,5 +41,15 @@ describe("aMontaje", () => {
     const p = propuestaValida();
     p.transicion_despues_de_escena = null;
     assert.deepEqual(aMontaje(p, PEDIDO, "x", MATERIAL).transiciones, []);
+  });
+});
+
+describe("sinCortes", () => {
+  it("une el número con su unidad y no toca lo demás", () => {
+    assert.equal(sinCortes("Cursos 100 % prácticos"), "Cursos 100\u00A0% prácticos");
+    assert.equal(sinCortes("Lunes de 18 a 21 h."), "Lunes de 18 a 21\u00A0h.");
+    assert.equal(sinCortes("Desde 12 años, 3 meses"), "Desde 12\u00A0años, 3\u00A0meses");
+    assert.equal(sinCortes("lunes 1 de marzo, 3 hermanos"), "lunes 1 de marzo, 3 hermanos");
+    assert.equal(sinCortes(null), null);
   });
 });
