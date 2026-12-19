@@ -69,6 +69,14 @@ function explicar(e: unknown): string[] {
   if (e instanceof AuthenticationError) {
     return ["La API rechazó la clave (401): no es válida o fue revocada.", "Revisar que esté completa, sin espacios ni comillas, y que siga activa en Claude Console.", detalle];
   }
+  if (e instanceof PermissionDeniedError && /network policy/i.test(e.message)) {
+    return [
+      "La clave está bien, pero la API no acepta llamadas desde esta red (403, restricción de red).",
+      "Pasa en las sesiones de Claude Code en la nube con red limitada: correr la app o la evaluación en una",
+      "computadora (ver evaluacion/README.md).",
+      detalle,
+    ];
+  }
   if (e instanceof PermissionDeniedError) {
     return ["La clave es válida pero no tiene permiso para esta operación (403).", "Revisar los permisos de la clave y de la organización en Claude Console.", detalle];
   }

@@ -22,6 +22,10 @@ repositorio ni pegada en un chat (si se pegó en un chat, revocarla en Claude Co
   Claude Console desde el navegador (la herramienta `ant` se instala aparte). Si no, definir la variable en la
   terminal antes de correr los comandos.
 
+**Importante:** en las sesiones de Claude Code en la nube con red limitada, la API de Claude rechaza las claves
+con «Access restricted by network policy» (403), aunque la clave esté bien. En ese caso la evaluación se corre
+en una computadora.
+
 ## 2. Probar la conexión (gratis)
 
 ```bash
