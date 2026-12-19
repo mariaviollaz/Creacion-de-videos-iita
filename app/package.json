@@ -30,6 +30,7 @@
     "start": "node server/index.ts",
     "typecheck": "tsc -p tsconfig.json",
     "test": "node --test \"test/**/*.test.ts\"",
-    "evaluar": "node evaluacion/correr.ts"
+    "evaluar": "node evaluacion/correr.ts",
+    "probar-claude": "node evaluacion/probar-conexion.ts"
   }
 }

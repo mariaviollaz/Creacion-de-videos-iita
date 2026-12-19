@@ -51,6 +51,28 @@ const generador: Generador =
   config.generador === "claude" ? new GeneradorClaude({ raiz: RAIZ_REPO, modelo: config.modelo }) : new GeneradorSimulado();
 const instituto = fs.readFileSync(path.join(RAIZ_REPO, "app/contexto/instituto.md"), "utf8");
 
+// Antes de gastar: sin clave no hay nada que probar, y si faltan archivos de la biblioteca el generador
+// recibiría menos material y la evaluación no se podría comparar con otras corridas.
+if (config.generador === "claude" && !process.env.ANTHROPIC_API_KEY?.trim()) {
+  salir("Falta la clave (ANTHROPIC_API_KEY). Ver evaluacion/README.md y probar con: npm run probar-claude");
+}
+if (!opciones["sin-previas"]) {
+  const faltan = [...biblioteca.entradas().values()].filter(
+    (e) => !e.faltante && e.autorizacion !== "no" && !fs.existsSync(path.join(RAIZ_REPO, e.ruta)),
+  );
+  if (faltan.length > 0) {
+    salir(
+      `Faltan ${faltan.length} archivo(s) de la biblioteca en disco (por ejemplo ${faltan[0]!.ruta}).`,
+      "Traerlos de Google Drive (ver evaluacion/README.md) o correr con --sin-previas.",
+    );
+  }
+}
+
+function salir(...lineas: string[]): never {
+  console.error(lineas.join("\n"));
+  process.exit(1);
+}
+
 const elegidos = opciones.casos
   ? CASOS.filter((c) => opciones.casos!.split(",").some((x) => c.id === x || c.id.startsWith(`${x}-`)))
   : CASOS;

@@ -1,0 +1,61 @@
+# Evaluación del generador
+
+Cinco pedidos de prueba ([`casos.ts`](casos.ts)) que se le hacen al generador para saber si sus propuestas
+alcanzan antes de que el equipo use la app. Los chequeos automáticos están en [`chequeos.ts`](chequeos.ts).
+La decisión final (¿es aprobable?) la toma una persona mirando las previas. Método y meta (4 de 5
+aprobables): [`docs/app/diseno.md`](../../docs/app/diseno.md#82-fase-1-cómo-se-evalúa-el-generador).
+
+Todos los comandos se corren dentro de `app/`.
+
+## 1. La clave
+
+Se crea en Claude Console, en la cuenta del instituto, **con un límite de gasto mensual**. Va en una variable
+de entorno llamada `ANTHROPIC_API_KEY`, nunca en un archivo del repositorio ni pegada en un chat:
+
+- **Sesión de Claude Code en la nube:** en la configuración del entorno (`creacion-de-videos-iita` → Editar →
+  variables de entorno). La toman las sesiones que se abren después de guardarla.
+- **Computadora del instituto:** definirla en la terminal antes de correr los comandos.
+
+## 2. Probar la conexión (gratis)
+
+```bash
+npm run probar-claude
+```
+
+Confirma que hay clave, que la API la acepta y que el modelo está disponible, sin generar nada. Para confirmar
+también que la cuenta tiene crédito, `npm run probar-claude -- --mensaje` manda un mensaje mínimo (menos de un
+centavo de dólar). Si falla, el mensaje dice qué revisar. Si es un error de conexión detrás de un proxy, anteponer
+`NODE_USE_ENV_PROXY=1` al comando.
+
+## 3. La biblioteca
+
+Las previas se arman con las fotos y videos de `biblioteca/medios/`, que no están en git. En una sesión nueva en
+la nube esa carpeta está vacía: pedirle a Claude *«traé de Drive los archivos del catálogo que falten»*. Los baja
+con el conector de Google Drive de la carpeta «IITA – Biblioteca de medios», usando el `drive_id` de cada entrada de
+`biblioteca/catalogo.json`. El conector baja archivos de hasta 10 MB: si alguno no entra, Claude avisa cuál copiar
+a mano. En una computadora con Google Drive para computadora, ya están sincronizados.
+
+Si faltan archivos, `npm run evaluar` se detiene antes de gastar y avisa. Para evaluar solo las propuestas, sin
+previas, alcanza con el catálogo: agregar `-- --sin-previas`.
+
+## 4. Correr la evaluación
+
+```bash
+GENERADOR=claude npm run evaluar
+```
+
+Corre los 5 casos de a uno (el último incluye un pedido de cambios). Cada caso tarda unos minutos; en total cuesta
+unos pocos dólares (la estimación es de 1 a 3). El costo y el tiempo de cada caso quedan en el informe. Para correr
+solo algunos: `-- --casos 1,3`.
+
+El informe queda en `datos/evaluaciones/<fecha>-claude/informe.md`, con la propuesta, los chequeos y las previas
+de cada caso.
+
+## 5. Revisar y anotar
+
+1. Mirar las previas de cada caso y responder las preguntas del informe. Marcar «Aprobable» solo si se
+   publicaría con cambios menores.
+2. Si una propuesta falla por algo que se repite, corregir el prompt (`server/generador/prompt.ts`) o las reglas
+   (`server/generador/validar.ts`) y volver a correr esos casos.
+3. Anotar el resultado (aprobables, costo y tiempo por pedido, qué se corrigió) en la sección 8.2 de
+   `docs/app/diseno.md`. El informe y las previas no van a git.

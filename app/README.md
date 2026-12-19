@@ -38,8 +38,8 @@ GENERADOR=claude ANTHROPIC_API_KEY=… npm start
 Cada pedido hace de 1 a 3 llamadas (la primera y hasta 2 correcciones automáticas). La app muestra en el
 detalle de cada pedido las llamadas, el tiempo y el costo estimado en dólares.
 
-Detrás de un proxy (por ejemplo, en una sesión de Claude Code en la nube), Node necesita
-`NODE_USE_ENV_PROXY=1` para que las llamadas a la API pasen por él.
+Antes de usarla, `npm run probar-claude` confirma que la clave funciona sin gastar nada. Si da error de conexión
+detrás de un proxy, anteponer `NODE_USE_ENV_PROXY=1` al comando.
 
 ## Evaluar el generador
 
@@ -49,7 +49,8 @@ GENERADOR=claude npm run evaluar      # con Claude: 5 pedidos de prueba, cuesta 
 ```
 
 Opciones: `-- --casos 1,3` para correr algunos casos, `-- --sin-previas` para no armar previas (no necesita
-FFmpeg ni la biblioteca descargada, solo el catálogo). El informe queda en
+FFmpeg ni la biblioteca descargada, solo el catálogo). Paso a paso, con la clave y la biblioteca:
+[`evaluacion/README.md`](evaluacion/README.md). El informe queda en
 `datos/evaluaciones/<fecha>-<generador>/informe.md`. Qué se prueba y cómo se decide si el resultado alcanza:
 [`docs/app/diseno.md`](../docs/app/diseno.md#82-fase-1-cómo-se-evalúa-el-generador).
 
@@ -105,7 +106,7 @@ app/
 │       ├── prompt.ts        Qué se le manda a Claude (manual de marca, plantillas, catálogo, pedido)
 │       ├── validar.ts       Reglas del manual escritas como código: archivos, duraciones, textos, autorizaciones
 │       └── montaje.ts       Propuesta → montaje.json de montar.py
-├── evaluacion/              Pedidos de prueba, chequeos automáticos y el script `npm run evaluar`
+├── evaluacion/              Pedidos de prueba, chequeos, `npm run evaluar` y `npm run probar-claude`
 ├── web/src/                 Interfaz (React)
 └── test/                    Pruebas (node --test)
 ```
