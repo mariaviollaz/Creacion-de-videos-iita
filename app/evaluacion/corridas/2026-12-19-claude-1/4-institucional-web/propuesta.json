@@ -1,0 +1,238 @@
+{
+  "titulo_de_trabajo": "Qué es el IITA y cómo se aprende (web 16:9)",
+  "idea": "En el IITA se aprende haciendo: cursos prácticos, en grupos chicos, con robots y tecnología de verdad.",
+  "escenas": [
+    {
+      "plantilla": "escena",
+      "duracion": 5,
+      "archivo": "biblioteca/medios/2026-07_robocup-2026-corea/GOPR0790.JPG",
+      "desde": null,
+      "encuadre": "completo",
+      "movimiento": "acercar",
+      "fondo": null,
+      "etiqueta": "Salta · Argentina",
+      "titulo": "Así se aprende en el IITA",
+      "bajada": "Instituto de Innovación y Tecnología Aplicada, de la Fundación Innovar.",
+      "mensaje": null,
+      "ajustes_9x16": {
+        "posicion": null,
+        "enfoque": null
+      },
+      "ajustes_16x9": {
+        "posicion": "arriba",
+        "enfoque": "30% 58%"
+      },
+      "por_que": "Gancho con robots en cancha y una integrante en acción; el texto va arriba para no tapar los robots."
+    },
+    {
+      "plantilla": "escena",
+      "duracion": 4,
+      "archivo": "biblioteca/medios/2026-06_robots-low-battery-messi/WhatsApp Image 2026-06-22 at 5.02.42 PM.jpeg",
+      "desde": null,
+      "encuadre": "completo",
+      "movimiento": "acercar",
+      "fondo": null,
+      "etiqueta": "Hecho por estudiantes",
+      "titulo": "Robots y placas propias",
+      "bajada": "Diseñados por los estudiantes, con la IA como herramienta.",
+      "mensaje": null,
+      "ajustes_9x16": {
+        "posicion": null,
+        "enfoque": null
+      },
+      "ajustes_16x9": {
+        "posicion": "abajo",
+        "enfoque": "50% 40%"
+      },
+      "por_que": "Primer plano de estudiantes con sus robots: muestra el resultado concreto de aprender haciendo."
+    },
+    {
+      "plantilla": "placa",
+      "duracion": 5,
+      "archivo": null,
+      "desde": null,
+      "encuadre": null,
+      "movimiento": null,
+      "fondo": "noche",
+      "etiqueta": "Cursos",
+      "titulo": "100 % prácticos",
+      "bajada": "Tres meses, sin requisitos previos. Una clase semanal de tres horas.",
+      "mensaje": null,
+      "ajustes_9x16": {
+        "posicion": null,
+        "enfoque": null
+      },
+      "ajustes_16x9": {
+        "posicion": null,
+        "enfoque": null
+      },
+      "por_que": "Resume en una placa los datos verificados del formato de los cursos."
+    },
+    {
+      "plantilla": "escena",
+      "duracion": 4,
+      "archivo": "biblioteca/medios/2026-07_robocup-2026-corea/20260706_151437.jpg",
+      "desde": null,
+      "encuadre": "completo",
+      "movimiento": "derecha",
+      "fondo": null,
+      "etiqueta": "Grupos chicos",
+      "titulo": "Acompañamiento cercano",
+      "bajada": "Tres docentes cada 16 estudiantes.",
+      "mensaje": null,
+      "ajustes_9x16": {
+        "posicion": null,
+        "enfoque": null
+      },
+      "ajustes_16x9": {
+        "posicion": "abajo",
+        "enfoque": null
+      },
+      "por_que": "Foto grupal con robots que transmite trabajo en equipo para acompañar el dato de docentes por estudiante."
+    },
+    {
+      "plantilla": "escena",
+      "duracion": 4,
+      "archivo": "biblioteca/medios/2026-07_robocup-2026-corea/VID-20260703-WA0056.mp4",
+      "desde": 70,
+      "encuadre": "completo",
+      "movimiento": "quieto",
+      "fondo": null,
+      "etiqueta": "Rescue Line",
+      "titulo": "Tecnología de verdad",
+      "bajada": "Un robot autónomo resuelve la pista de rescate.",
+      "mensaje": null,
+      "ajustes_9x16": {
+        "posicion": null,
+        "enfoque": null
+      },
+      "ajustes_16x9": {
+        "posicion": "arriba",
+        "enfoque": null
+      },
+      "por_que": "Único material en movimiento: el robot centrado en el piso alto (tramo 70–74 s) muestra tecnología funcionando."
+    },
+    {
+      "plantilla": "placa",
+      "duracion": 5,
+      "archivo": null,
+      "desde": null,
+      "encuadre": null,
+      "movimiento": null,
+      "fondo": "blanco",
+      "etiqueta": "Áreas",
+      "titulo": "Seis áreas para elegir",
+      "bajada": "Inteligencia artificial, programación, marketing digital, robótica, videojuegos e impresión 3D.",
+      "mensaje": null,
+      "ajustes_9x16": {
+        "posicion": null,
+        "enfoque": null
+      },
+      "ajustes_16x9": {
+        "posicion": null,
+        "enfoque": null
+      },
+      "por_que": "Presenta la oferta completa antes de pasar al bloque de logros; fondo blanco para variar respecto de la otra placa."
+    },
+    {
+      "plantilla": "escena",
+      "duracion": 4.5,
+      "archivo": "biblioteca/medios/2026-07_robocup-2026-corea/GOPR0775.JPG",
+      "desde": null,
+      "encuadre": "completo",
+      "movimiento": "acercar",
+      "fondo": null,
+      "etiqueta": "RoboCup 2026",
+      "titulo": "Del taller a la competencia",
+      "bajada": "El equipo IITA Low Battery Messi compitió en Incheon, Corea del Sur.",
+      "mensaje": null,
+      "ajustes_9x16": {
+        "posicion": null,
+        "enfoque": null
+      },
+      "ajustes_16x9": {
+        "posicion": "arriba",
+        "enfoque": "51% 69%"
+      },
+      "por_que": "Partido en el salón de competencia: prueba visual de que lo aprendido llega a nivel internacional; texto arriba para no tapar el robot."
+    },
+    {
+      "plantilla": "escena",
+      "duracion": 4.5,
+      "archivo": "biblioteca/medios/2026-07_robocup-2026-corea/20260710_115831.jpg",
+      "desde": null,
+      "encuadre": "completo",
+      "movimiento": "alejar",
+      "fondo": null,
+      "etiqueta": "Roboliga 2025",
+      "titulo": "Campeones nacionales",
+      "bajada": "Ganaron la 1.ª RoboCupJunior Soccer Argentina y viajaron a representar al país.",
+      "mensaje": null,
+      "ajustes_9x16": {
+        "posicion": null,
+        "enfoque": null
+      },
+      "ajustes_16x9": {
+        "posicion": "abajo",
+        "enfoque": null
+      },
+      "por_que": "Foto institucional de la delegación en la Embajada, acorde a un logro verificado."
+    },
+    {
+      "plantilla": "escena",
+      "duracion": 3.5,
+      "archivo": "biblioteca/medios/2026-07_robocup-2026-corea/20260706_160413.jpg",
+      "desde": null,
+      "encuadre": "completo",
+      "movimiento": "izquierda",
+      "fondo": null,
+      "etiqueta": null,
+      "titulo": "Aprender sin dejar de explorar",
+      "bajada": null,
+      "mensaje": null,
+      "ajustes_9x16": {
+        "posicion": null,
+        "enfoque": null
+      },
+      "ajustes_16x9": {
+        "posicion": "abajo",
+        "enfoque": null
+      },
+      "por_que": "Grupo con robots humanoides como imagen final de cierre de bloque, con un texto corto que no afirma datos."
+    },
+    {
+      "plantilla": "cierre",
+      "duracion": 5,
+      "archivo": null,
+      "desde": null,
+      "encuadre": null,
+      "movimiento": null,
+      "fondo": null,
+      "etiqueta": null,
+      "titulo": null,
+      "bajada": null,
+      "mensaje": "Una nueva forma de aprender",
+      "ajustes_9x16": {
+        "posicion": null,
+        "enfoque": null
+      },
+      "ajustes_16x9": {
+        "posicion": null,
+        "enfoque": null
+      },
+      "por_que": "Cierre de marca con el lema candidato."
+    }
+  ],
+  "transicion_despues_de_escena": 6,
+  "datos_a_confirmar": [
+    "Autorización de imagen de todas las personas que aparecen (la delegación puede incluir menores).",
+    "Que los estudiantes de la foto de junio 2026 sean integrantes del equipo Low Battery Messi.",
+    "Que el robot del video de Rescue Line sea del IITA.",
+    "Lema: confirmar «Una nueva forma de aprender» para el cierre.",
+    "Redes y sitio web para la placa de cierre (hoy quedan vacíos).",
+    "No hay fotos ni videos de clases en el instituto en Salta: para un video de presentación conviene sumar tomas de aulas y talleres en uso; hoy todo el material es del viaje a Corea.",
+    "La escena «Grupos chicos» usa una foto de un taller en Corea, no de un curso del IITA: confirmar que se acepta o reemplazar por una foto de clase.",
+    "Confirmar que se puede resumir las áreas como «Seis áreas» con la lista abreviada (sin «automatización», «animación» ni «modelado»)."
+  ],
+  "texto_publicacion": "El IITA, de la Fundación Innovar (Salta), forma con cursos 100 % prácticos, en grupos chicos y sin requisitos previos.\nRobótica, programación, inteligencia artificial, videojuegos, marketing digital e impresión 3D: se aprende haciendo, del taller a RoboCup 2026."
+}

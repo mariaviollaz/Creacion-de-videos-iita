@@ -1,0 +1,170 @@
+{
+  "titulo_de_trabajo": "2027-03_inscripciones-robotica_reel",
+  "idea": "En el curso de robótica del IITA se aprende armando robots de verdad, como los que compitieron en la RoboCup 2026.",
+  "escenas": [
+    {
+      "plantilla": "escena",
+      "duracion": 3.5,
+      "archivo": "biblioteca/medios/2026-07_robocup-2026-corea/GOPR0790.JPG",
+      "desde": null,
+      "encuadre": "completo",
+      "movimiento": "acercar",
+      "fondo": null,
+      "etiqueta": null,
+      "titulo": "Robots de verdad",
+      "bajada": null,
+      "mensaje": null,
+      "ajustes_9x16": {
+        "posicion": "abajo",
+        "enfoque": "30% 58%"
+      },
+      "ajustes_16x9": {
+        "posicion": null,
+        "enfoque": null
+      },
+      "por_que": "Gancho con robots en plena cancha y una integrante del equipo en acción; el enfoque del catálogo deja los robots a la vista en vertical."
+    },
+    {
+      "plantilla": "escena",
+      "duracion": 4,
+      "archivo": "biblioteca/medios/2026-06_robots-low-battery-messi/WhatsApp Image 2026-06-22 at 5.02.42 PM.jpeg",
+      "desde": null,
+      "encuadre": "completo",
+      "movimiento": "acercar",
+      "fondo": null,
+      "etiqueta": "LOW BATTERY MESSI",
+      "titulo": "Diseñados por los estudiantes",
+      "bajada": "Robots y placas electrónicas propias, con la IA como herramienta.",
+      "mensaje": null,
+      "ajustes_9x16": {
+        "posicion": "abajo",
+        "enfoque": null
+      },
+      "ajustes_16x9": {
+        "posicion": null,
+        "enfoque": null
+      },
+      "por_que": "Foto vertical de calidad con estudiantes sosteniendo los robots: muestra que los arman ellos mismos, el corazón del mensaje."
+    },
+    {
+      "plantilla": "escena",
+      "duracion": 4,
+      "archivo": "biblioteca/medios/2026-07_robocup-2026-corea/GOPR0775.JPG",
+      "desde": null,
+      "encuadre": "completo",
+      "movimiento": "acercar",
+      "fondo": null,
+      "etiqueta": "INCHEON, COREA",
+      "titulo": "Del aula a la RoboCup 2026",
+      "bajada": "Campeones nacionales de la 1.ª RoboCupJunior Soccer Argentina.",
+      "mensaje": null,
+      "ajustes_9x16": {
+        "posicion": "arriba",
+        "enfoque": "51% 69%"
+      },
+      "ajustes_16x9": {
+        "posicion": null,
+        "enfoque": "51% 69%"
+      },
+      "por_que": "Plano general de la competencia con el robot al centro; el texto va arriba para no taparlo y suma el logro verificado."
+    },
+    {
+      "plantilla": "escena",
+      "duracion": 3.5,
+      "archivo": "biblioteca/medios/2026-07_robocup-2026-corea/VID-20260703-WA0056.mp4",
+      "desde": 70,
+      "encuadre": "tarjeta",
+      "movimiento": "quieto",
+      "fondo": null,
+      "etiqueta": null,
+      "titulo": "También en Rescue Line",
+      "bajada": "El IITA compitió además en RoboCupJunior Rescue Line.",
+      "mensaje": null,
+      "ajustes_9x16": {
+        "posicion": null,
+        "enfoque": null
+      },
+      "ajustes_16x9": {
+        "posicion": null,
+        "enfoque": null
+      },
+      "por_que": "Único video con robot en movimiento (tramo 70-82 s, robot centrado); en tarjeta porque es horizontal y de baja calidad."
+    },
+    {
+      "plantilla": "placa",
+      "duracion": 5,
+      "archivo": null,
+      "desde": null,
+      "encuadre": null,
+      "movimiento": null,
+      "fondo": "noche",
+      "etiqueta": "CURSO DE ROBÓTICA",
+      "titulo": "Inscripciones abiertas",
+      "bajada": "Inicio: lunes 1 de marzo de 2027. Lunes de 18 a 21 h.",
+      "mensaje": null,
+      "ajustes_9x16": {
+        "posicion": null,
+        "enfoque": null
+      },
+      "ajustes_16x9": {
+        "posicion": null,
+        "enfoque": null
+      },
+      "por_que": "Abre el bloque del curso con el anuncio y los datos exactos del pedido, con tiempo suficiente para leerlos."
+    },
+    {
+      "plantilla": "escena",
+      "duracion": 4.5,
+      "archivo": "biblioteca/medios/2026-07_robocup-2026-corea/20260706_151437.jpg",
+      "desde": null,
+      "encuadre": "tarjeta",
+      "movimiento": "acercar",
+      "fondo": null,
+      "etiqueta": "DESDE 12 AÑOS",
+      "titulo": "Sin requisitos previos",
+      "bajada": "3 meses, 100 % práctico. Consultas por mensaje directo.",
+      "mensaje": null,
+      "ajustes_9x16": {
+        "posicion": null,
+        "enfoque": null
+      },
+      "ajustes_16x9": {
+        "posicion": null,
+        "enfoque": null
+      },
+      "por_que": "Foto de taller con robots y estudiantes que acompaña los datos del curso; en tarjeta porque es grupal horizontal y no conviene recortarla."
+    },
+    {
+      "plantilla": "cierre",
+      "duracion": 5,
+      "archivo": null,
+      "desde": null,
+      "encuadre": null,
+      "movimiento": null,
+      "fondo": null,
+      "etiqueta": null,
+      "titulo": null,
+      "bajada": null,
+      "mensaje": "Aprender robótica armando robots de verdad",
+      "ajustes_9x16": {
+        "posicion": null,
+        "enfoque": null
+      },
+      "ajustes_16x9": {
+        "posicion": null,
+        "enfoque": null
+      },
+      "por_que": "Cierre de marca que retoma la idea central del pedido."
+    }
+  ],
+  "transicion_despues_de_escena": 4,
+  "datos_a_confirmar": [
+    "Autorización de imagen de todas las personas que aparecen (estudiantes que pueden ser menores) en GOPR0790, GOPR0775, la foto de WhatsApp de 2026-06 y 20260706_151437.",
+    "Que las dos personas de la foto «WhatsApp Image 2026-06-22 at 5.02.42 PM.jpeg» sean integrantes del equipo Low Battery Messi.",
+    "Que el robot del video VID-20260703-WA0056.mp4 sea del equipo de Rescue Line del IITA.",
+    "Si se puede usar la foto del taller con robots humanoides Booster en Corea para ilustrar el curso, aunque no muestra la cursada en Salta.",
+    "Cuenta de redes a la que se envían las consultas por mensaje directo, y redes y web para el cierre (sin confirmar, no se escribieron).",
+    "Que en el curso de robótica los estudiantes efectivamente armen robots (se tomó del pedido)."
+  ],
+  "texto_publicacion": "Abrimos inscripciones para el curso de robótica del IITA: se aprende armando robots de verdad, como los que llevamos a la RoboCup 2026.\nInicio: lunes 1 de marzo de 2027. Cursada: lunes de 18 a 21 h. Desde 12 años.\nConsultas por mensaje directo."
+}

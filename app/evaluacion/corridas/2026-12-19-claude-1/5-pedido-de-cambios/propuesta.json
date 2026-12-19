@@ -1,0 +1,105 @@
+{
+  "titulo_de_trabajo": "Reel Low Battery Messi en RoboCup 2026",
+  "idea": "Los robots que diseñaron los estudiantes del IITA compitieron en la RoboCup 2026, en Corea del Sur, y cualquiera puede empezar a aprender robótica en el instituto.",
+  "escenas": [
+    {
+      "plantilla": "escena",
+      "duracion": 3.5,
+      "archivo": "biblioteca/medios/2026-07_robocup-2026-corea/GOPR0790.JPG",
+      "desde": null,
+      "encuadre": "completo",
+      "movimiento": "acercar",
+      "fondo": null,
+      "etiqueta": "ROBOCUP 2026",
+      "titulo": "Low Battery Messi en Corea",
+      "bajada": null,
+      "mensaje": null,
+      "ajustes_9x16": {
+        "posicion": "arriba",
+        "enfoque": "30% 58%"
+      },
+      "ajustes_16x9": {
+        "posicion": null,
+        "enfoque": null
+      },
+      "por_que": "Gancho con la cancha de competencia, los robots y la pelota en juego; el enfoque deja los robots a la vista y el texto va arriba para no taparlos."
+    },
+    {
+      "plantilla": "escena",
+      "duracion": 3.5,
+      "archivo": "biblioteca/medios/2026-06_robots-low-battery-messi/WhatsApp Image 2026-06-22 at 5.02.42 PM.jpeg",
+      "desde": null,
+      "encuadre": "completo",
+      "movimiento": "acercar",
+      "fondo": null,
+      "etiqueta": "CAMPEONES NACIONALES",
+      "titulo": "Diseñados por los estudiantes",
+      "bajada": "Robots y placas propias, con IA.",
+      "mensaje": null,
+      "ajustes_9x16": {
+        "posicion": "abajo",
+        "enfoque": null
+      },
+      "ajustes_16x9": {
+        "posicion": null,
+        "enfoque": null
+      },
+      "por_que": "Foto vertical con los robots en primer plano en manos de estudiantes: muestra que son propios y suma el dato verificado del título nacional, que antes tenía escena aparte."
+    },
+    {
+      "plantilla": "escena",
+      "duracion": 3.5,
+      "archivo": "biblioteca/medios/2026-07_robocup-2026-corea/GOPR0775.JPG",
+      "desde": null,
+      "encuadre": "completo",
+      "movimiento": "izquierda",
+      "fondo": null,
+      "etiqueta": null,
+      "titulo": "Sumate a los cursos de robótica",
+      "bajada": "100 % prácticos y sin requisitos previos.",
+      "mensaje": null,
+      "ajustes_9x16": {
+        "posicion": "arriba",
+        "enfoque": "51% 69%"
+      },
+      "ajustes_16x9": {
+        "posicion": null,
+        "enfoque": null
+      },
+      "por_que": "Como se pidió, la escena antes del cierre invita a los cursos de robótica, sobre una foto del robot en plena cancha con integrantes alrededor y datos verificados de los cursos."
+    },
+    {
+      "plantilla": "cierre",
+      "duracion": 4.5,
+      "archivo": null,
+      "desde": null,
+      "encuadre": null,
+      "movimiento": null,
+      "fondo": null,
+      "etiqueta": null,
+      "titulo": null,
+      "bajada": null,
+      "mensaje": "Una nueva forma de aprender",
+      "ajustes_9x16": {
+        "posicion": null,
+        "enfoque": null
+      },
+      "ajustes_16x9": {
+        "posicion": null,
+        "enfoque": null
+      },
+      "por_que": "Cierre de marca obligatorio con el lema candidato."
+    }
+  ],
+  "transicion_despues_de_escena": null,
+  "datos_a_confirmar": [
+    "Autorización de imagen de las personas que aparecen en las tres fotos (puede haber menores).",
+    "Que las dos personas de la foto con los robots (WhatsApp Image 2026-06-22) sean integrantes del equipo Low Battery Messi.",
+    "El llamado «Sumate» usa vos: confirmar el trato del instituto.",
+    "Si se quiere sumar fecha de inicio o de inscripción de los cursos de robótica, hay que pasarla (no está en los datos).",
+    "El lema «Una nueva forma de aprender» del cierre está sin confirmar.",
+    "Redes y sitio web para la placa de cierre.",
+    "No se usó la foto de la premiación porque no se sabe qué reconocimiento recibió el equipo: si se confirma, podría sumarse."
+  ],
+  "texto_publicacion": "El equipo IITA Low Battery Messi llevó sus robots a la RoboCup 2026, en Incheon, Corea del Sur, como campeones nacionales de la 1.ª RoboCupJunior Soccer Argentina. Robots y placas electrónicas diseñados por los estudiantes. Los cursos de robótica del IITA son 100 % prácticos y sin requisitos previos."
+}

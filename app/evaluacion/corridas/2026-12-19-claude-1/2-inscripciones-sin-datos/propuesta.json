@@ -1,0 +1,104 @@
+{
+  "titulo_de_trabajo": "Reel inscripciones 2027 · todos los cursos",
+  "idea": "Se vienen las inscripciones 2027: cursos prácticos, sin requisitos previos, en seis áreas.",
+  "escenas": [
+    {
+      "plantilla": "escena",
+      "duracion": 3.5,
+      "archivo": "biblioteca/medios/2026-07_robocup-2026-corea/GOPR0790.JPG",
+      "desde": null,
+      "encuadre": "completo",
+      "movimiento": "acercar",
+      "fondo": null,
+      "etiqueta": "INSCRIPCIONES 2027",
+      "titulo": "Cursos 100 % prácticos",
+      "bajada": null,
+      "mensaje": null,
+      "ajustes_9x16": {
+        "posicion": "abajo",
+        "enfoque": "30% 58%"
+      },
+      "ajustes_16x9": {
+        "posicion": null,
+        "enfoque": null
+      },
+      "por_que": "Gancho con robots en plena competencia; el enfoque 30 % 58 % del catálogo deja los robots a la vista en vertical."
+    },
+    {
+      "plantilla": "escena",
+      "duracion": 3.5,
+      "archivo": "biblioteca/medios/2026-06_robots-low-battery-messi/WhatsApp Image 2026-06-22 at 5.02.42 PM.jpeg",
+      "desde": null,
+      "encuadre": "completo",
+      "movimiento": "acercar",
+      "fondo": null,
+      "etiqueta": "SEIS ÁREAS",
+      "titulo": "Robótica, IA, programación y más",
+      "bajada": null,
+      "mensaje": null,
+      "ajustes_9x16": {
+        "posicion": "abajo",
+        "enfoque": null
+      },
+      "ajustes_16x9": {
+        "posicion": null,
+        "enfoque": null
+      },
+      "por_que": "Foto vertical y destacada de estudiantes con sus robots: muestra el resultado de aprender haciendo y llena la pantalla sin recorte."
+    },
+    {
+      "plantilla": "placa",
+      "duracion": 4,
+      "archivo": null,
+      "desde": null,
+      "encuadre": null,
+      "movimiento": null,
+      "fondo": "noche",
+      "etiqueta": "CURSOS TRIMESTRALES",
+      "titulo": "Sin requisitos previos",
+      "bajada": "Una clase semanal de 3 horas.",
+      "mensaje": null,
+      "ajustes_9x16": {
+        "posicion": null,
+        "enfoque": null
+      },
+      "ajustes_16x9": {
+        "posicion": null,
+        "enfoque": null
+      },
+      "por_que": "Resume los datos verificados de la oferta (3 meses, sin requisitos, 3 horas semanales) que bajan la barrera para consultar."
+    },
+    {
+      "plantilla": "cierre",
+      "duracion": 4,
+      "archivo": null,
+      "desde": null,
+      "encuadre": null,
+      "movimiento": null,
+      "fondo": null,
+      "etiqueta": null,
+      "titulo": null,
+      "bajada": null,
+      "mensaje": "Consultá por los cursos 2027",
+      "ajustes_9x16": {
+        "posicion": null,
+        "enfoque": null
+      },
+      "ajustes_16x9": {
+        "posicion": null,
+        "enfoque": null
+      },
+      "por_que": "Cierre de marca con un llamado a la acción directo, alineado con el objetivo de conseguir consultas."
+    }
+  ],
+  "transicion_despues_de_escena": null,
+  "datos_a_confirmar": [
+    "Fecha de apertura de las inscripciones 2027 (no se muestra en pantalla; se dice solo «se vienen»).",
+    "Canal para consultar (redes, web, WhatsApp o mail): el cierre no muestra redes ni web porque no están confirmadas.",
+    "Trato: el cierre usa vos («Consultá»). Confirmar si el instituto usa vos, tú o usted.",
+    "Autorización de imagen de las personas de GOPR0790.JPG (integrante del equipo a la derecha; puede haber menores).",
+    "Autorización de imagen y confirmación de que los dos estudiantes de la foto de WhatsApp (2026-06-22) son del equipo Low Battery Messi.",
+    "Si las fechas, horarios, precios, cupos o edades de 2027 ya están definidos, se pueden agregar en una versión más larga."
+  ],
+  "texto_publicacion": "Se vienen las inscripciones 2027 en el IITA. Cursos de 3 meses, 100 % prácticos y sin requisitos previos: robótica, IA y automatización, programación, marketing digital con IA, videojuegos y animación, y modelado e impresión 3D. Consultá por los cursos 2027 [canal de consulta a confirmar]."
+}
