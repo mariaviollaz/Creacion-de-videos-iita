@@ -1,0 +1,169 @@
+{
+  "titulo_de_trabajo": "RoboCup 2026: nuestros robots en Corea del Sur",
+  "idea": "Estudiantes del IITA llevaron robots diseñados por ellos a la RoboCup 2026 en Incheon, Corea del Sur.",
+  "escenas": [
+    {
+      "plantilla": "escena",
+      "duracion": 4,
+      "archivo": "biblioteca/medios/2026-07_robocup-2026-corea/GOPR0790.JPG",
+      "desde": null,
+      "encuadre": "completo",
+      "movimiento": "acercar",
+      "fondo": null,
+      "etiqueta": "ROBOCUP 2026",
+      "titulo": "De Salta a Corea del Sur",
+      "bajada": null,
+      "mensaje": null,
+      "ajustes_9x16": {
+        "posicion": "arriba",
+        "enfoque": "30% 58%"
+      },
+      "ajustes_16x9": {
+        "posicion": null,
+        "enfoque": null
+      },
+      "por_que": "Gancho con la cancha en plena competencia, robots, pelota y una integrante en acción; el texto va arriba para no tapar los robots."
+    },
+    {
+      "plantilla": "escena",
+      "duracion": 4,
+      "archivo": "biblioteca/medios/2026-07_robocup-2026-corea/GOPR0775.JPG",
+      "desde": null,
+      "encuadre": "completo",
+      "movimiento": "acercar",
+      "fondo": null,
+      "etiqueta": "DISEÑO PROPIO",
+      "titulo": "Robots y placas diseñados por estudiantes",
+      "bajada": null,
+      "mensaje": null,
+      "ajustes_9x16": {
+        "posicion": "arriba",
+        "enfoque": "51% 69%"
+      },
+      "ajustes_16x9": {
+        "posicion": null,
+        "enfoque": null
+      },
+      "por_que": "Plano del robot en el centro de la cancha para contar el dato central: los robots y las placas son propios."
+    },
+    {
+      "plantilla": "placa",
+      "duracion": 4,
+      "archivo": null,
+      "desde": null,
+      "encuadre": null,
+      "movimiento": null,
+      "fondo": "noche",
+      "etiqueta": "LOW BATTERY MESSI",
+      "titulo": "Llegaron como campeones nacionales",
+      "bajada": "1.ª RoboCupJunior Soccer Argentina",
+      "mensaje": null,
+      "ajustes_9x16": {
+        "posicion": null,
+        "enfoque": null
+      },
+      "ajustes_16x9": {
+        "posicion": null,
+        "enfoque": null
+      },
+      "por_que": "Única placa del video, para el dato verificado que da contexto al viaje: el título nacional de la Roboliga 2025."
+    },
+    {
+      "plantilla": "escena",
+      "duracion": 4,
+      "archivo": "biblioteca/medios/2026-07_robocup-2026-corea/VID-20260703-WA0056.mp4",
+      "desde": 71,
+      "encuadre": "tarjeta",
+      "movimiento": "quieto",
+      "fondo": null,
+      "etiqueta": "ROBOCUPJUNIOR",
+      "titulo": "Otro equipo, en Rescue Line",
+      "bajada": null,
+      "mensaje": null,
+      "ajustes_9x16": {
+        "posicion": null,
+        "enfoque": null
+      },
+      "ajustes_16x9": {
+        "posicion": null,
+        "enfoque": null
+      },
+      "por_que": "Único material en movimiento: el robot recorre la pista de rescate (tramo 71–75 s, dentro del momento usable); en tarjeta por ser horizontal y de baja calidad."
+    },
+    {
+      "plantilla": "escena",
+      "duracion": 4,
+      "archivo": "biblioteca/medios/2026-07_robocup-2026-corea/20260706_151437.jpg",
+      "desde": null,
+      "encuadre": "tarjeta",
+      "movimiento": "alejar",
+      "fondo": null,
+      "etiqueta": "EN COREA",
+      "titulo": "Taller con robots humanoides",
+      "bajada": null,
+      "mensaje": null,
+      "ajustes_9x16": {
+        "posicion": null,
+        "enfoque": null
+      },
+      "ajustes_16x9": {
+        "posicion": null,
+        "enfoque": null
+      },
+      "por_que": "Foto destacada que abre el bloque de la experiencia: la delegación con los humanoides Booster; en tarjeta para no recortar al grupo."
+    },
+    {
+      "plantilla": "escena",
+      "duracion": 4,
+      "archivo": "biblioteca/medios/2026-07_robocup-2026-corea/20260710_115831.jpg",
+      "desde": null,
+      "encuadre": "tarjeta",
+      "movimiento": "acercar",
+      "fondo": null,
+      "etiqueta": "SEÚL",
+      "titulo": "La delegación, en la Embajada Argentina",
+      "bajada": null,
+      "mensaje": null,
+      "ajustes_9x16": {
+        "posicion": null,
+        "enfoque": null
+      },
+      "ajustes_16x9": {
+        "posicion": null,
+        "enfoque": null
+      },
+      "por_que": "Foto institucional destacada que cierra el relato con la delegación completa; en tarjeta para que entre todo el grupo."
+    },
+    {
+      "plantilla": "cierre",
+      "duracion": 5,
+      "archivo": null,
+      "desde": null,
+      "encuadre": null,
+      "movimiento": null,
+      "fondo": null,
+      "etiqueta": null,
+      "titulo": null,
+      "bajada": null,
+      "mensaje": "Una nueva forma de aprender",
+      "ajustes_9x16": {
+        "posicion": null,
+        "enfoque": null
+      },
+      "ajustes_16x9": {
+        "posicion": null,
+        "enfoque": null
+      },
+      "por_que": "Cierre de marca con el lema candidato, que resume el aprendizaje práctico detrás del viaje."
+    }
+  ],
+  "transicion_despues_de_escena": 4,
+  "datos_a_confirmar": [
+    "Autorización de imagen de todas las personas que aparecen (la delegación incluye estudiantes que pueden ser menores).",
+    "Que el robot del video de Rescue Line (VID-20260703-WA0056.mp4) sea del equipo del IITA; si no, reemplazar esa escena.",
+    "Lema «Una nueva forma de aprender» para el cierre.",
+    "Redes y sitio web para la placa de cierre.",
+    "Qué reconocimiento recibió Low Battery Messi en la premiación (foto IMG-20260705-WA0049.jpg): si se confirma, se puede sumar una escena con esa foto."
+  ],
+  "texto_publicacion": "Estudiantes del IITA viajaron a la RoboCup 2026 en Incheon, Corea del Sur, con robots y placas electrónicas diseñados por ellos. El equipo Low Battery Messi llegó como campeón nacional de la 1.ª RoboCupJunior Soccer Argentina."
+}

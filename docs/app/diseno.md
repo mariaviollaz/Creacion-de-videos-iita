@@ -111,7 +111,7 @@ cualquier paso ─► error (con mensaje y botón para reintentar)
 
 ## 7. Costos (a medir en la fase 1)
 
-- **API de Claude**: se paga por uso. Cada pedido hace de 1 a 3 llamadas. **Medido (sección 8.3): unos US$ 0,23 por pedido**, de US$ 0,19 a 0,28; con 40 pedidos al mes, menos de US$ 10. La app muestra el costo de cada pedido.
+- **API de Claude**: se paga por uso. Cada pedido hace de 1 a 3 llamadas. **Medido (secciones 8.3 y 8.4): unos US$ 0,20 por pedido**, de US$ 0,13 a 0,28; con 40 pedidos al mes, menos de US$ 10. La app muestra el costo de cada pedido.
 - **Servidor**: un servidor chico con 2 a 4 núcleos y disco para videos. Costo mensual fijo; lo comparamos con precios reales cuando elijamos proveedor.
 - **Tiempo de render** (medido en la fase 0, 4 núcleos): la propuesta con previas tarda 6–8 s sin contar a Claude; el render de un reel de 30 s en los dos formatos, unos 3,5 minutos.
 
@@ -122,7 +122,7 @@ Cada fase termina con algo que funciona y se puede mostrar. Trabajamos en una ra
 | Fase | Qué incluye | Terminado cuando |
 |---|---|---|
 | **0. Esqueleto** ✅ terminada | Diseño, estructura del proyecto, base de datos, cola, generador simulado, render con `montar.py`, interfaz mínima, pruebas | Un pedido recorre todos los estados en la computadora de desarrollo y produce un MP4 |
-| **1. Generador real** (en curso) | Hecho: generador, 5 pedidos de prueba con chequeos automáticos (`app/evaluacion/`), costo por pedido en la app, primera corrida con Claude (sección 8.3): 5 de 5 pasan los chequeos, costo y tiempo medidos. Falta: que una persona marque cuáles aprobaría, y una segunda corrida con los ajustes del prompt | 4 de 5 pedidos de prueba aprobables sin tocar el código; costo por pedido conocido |
+| **1. Generador real** (en curso) | Hecho: generador, 5 pedidos de prueba con chequeos automáticos (`app/evaluacion/`), costo por pedido en la app, dos corridas con Claude (secciones 8.3 y 8.4): 5 de 5 pasan los chequeos, sin correcciones en la segunda, US$ 0,19 y 46 s por pedido. Falta: que una persona marque cuáles aprobaría | 4 de 5 pedidos de prueba aprobables sin tocar el código; costo por pedido conocido |
 | **2. Cuentas y Drive** | Inicio de sesión con Google, lista de autorizados, biblioteca leída desde Drive, descripción automática de material nuevo, videos finales a Drive | Cecilia entra con su cuenta y usa material subido a Drive ese día |
 | **3. Puesta en producción** | Imagen Docker, servidor, dominio con HTTPS, respaldos diarios, monitoreo y alertas | La app funciona en internet, con respaldo probado |
 | **4. Piloto y mejoras** | Dos semanas de uso real con Cecilia; editar textos en la interfaz, música con licencia, nuevas plantillas | Se cumplen los indicadores de la sección 1 |
@@ -179,7 +179,7 @@ Lo que se vio al revisar las previas:
 - **Imagen:** las previas se ven de marca y prolijas en los dos formatos. Con 16 archivos en la biblioteca se repiten
   las mismas fotos en casi todos los videos, y la biblioteca no tiene tomas de clases en Salta: es lo que más limita
   el resultado, más que el generador.
-- **A corregir:** demasiado texto por escena (14 avisos de tiempo de lectura en los 5 casos); un «100 %» que se cortaba
+- **A corregir:** demasiado texto por escena (11 avisos de tiempo de lectura en los 5 casos); un «100 %» que se cortaba
   en dos líneas; 4 de 5 casos necesitaron una vuelta de corrección automática (más costo y tiempo), sin registro del
   motivo.
 
@@ -187,6 +187,31 @@ Ajustes hechos después de esta corrida (sin volver a llamar a Claude): el promp
 segundo en cada escena; los números ya no se separan de su unidad al cortar la línea (`sinCortes` en
 `montaje.ts`); y el informe registra qué tuvo que corregirse en cada vuelta. La segunda corrida mide si bajan los
 avisos de lectura y las correcciones.
+
+### 8.4 Fase 1: segunda corrida, con los ajustes (20/12/2026)
+
+Resultados en texto: `app/evaluacion/corridas/2026-12-20-claude-2/`. Esta vez la API funcionó directo en la
+sesión que tiene la biblioteca, así que salió en un solo paso, con previas.
+
+| | 1.ª corrida | 2.ª corrida |
+|---|---|---|
+| Pasan los chequeos automáticos | 5 de 5 | 5 de 5 |
+| Necesitaron una corrección automática | 4 de 5 | 0 de 5 |
+| Avisos de tiempo de lectura | 11 | 0 |
+| Costo total / por pedido | US$ 1,15 / 0,23 | **US$ 0,96 / 0,19** |
+| Tiempo de Claude por pedido | 78 s | **46 s** |
+
+(El caso 5 hace dos llamadas porque incluye un pedido de cambios; no es una corrección.)
+
+Las previas quedaron más limpias: un título fuerte por escena y bajadas cortas. Todos los datos en pantalla tienen
+fuente, y ya no aparece la inferencia «representar al país». Lo que queda depende de la biblioteca, no del
+generador: el video institucional (caso 4) ilustra «grupos chicos» y «tres meses, una vez por semana» con fotos de
+la RoboCup, porque no hay tomas de clases en Salta (el propio generador lo pide en «datos a confirmar»), y las mismas
+4 o 5 fotos abren casi todos los videos.
+
+**Falta para cerrar la fase 1:** que una persona del instituto mire las previas y marque cuáles aprobaría (meta: 4
+de 5). Los pendientes que se repiten en todas las propuestas (autorizaciones de imagen, lema, trato, redes y web)
+son datos del instituto, no fallas del generador.
 
 ## 9. Decisiones (registro)
 

@@ -1,0 +1,105 @@
+{
+  "titulo_de_trabajo": "Reel inscripciones 2027",
+  "idea": "Se vienen las inscripciones 2027: cursos prácticos de tecnología en el IITA, y ya se puede consultar.",
+  "escenas": [
+    {
+      "plantilla": "escena",
+      "duracion": 3.5,
+      "archivo": "biblioteca/medios/2026-07_robocup-2026-corea/GOPR0790.JPG",
+      "desde": null,
+      "encuadre": "completo",
+      "movimiento": "acercar",
+      "fondo": null,
+      "etiqueta": "PRÓXIMAMENTE",
+      "titulo": "Inscripciones 2027",
+      "bajada": null,
+      "mensaje": null,
+      "ajustes_9x16": {
+        "posicion": "arriba",
+        "enfoque": "30% 58%"
+      },
+      "ajustes_16x9": {
+        "posicion": "abajo",
+        "enfoque": null
+      },
+      "por_que": "Gancho con robots en plena cancha y una integrante en acción. El texto va arriba en vertical para no tapar los robots."
+    },
+    {
+      "plantilla": "escena",
+      "duracion": 3.5,
+      "archivo": "biblioteca/medios/2026-06_robots-low-battery-messi/WhatsApp Image 2026-06-22 at 5.02.42 PM.jpeg",
+      "desde": null,
+      "encuadre": "completo",
+      "movimiento": "alejar",
+      "fondo": null,
+      "etiqueta": "CURSOS",
+      "titulo": "100 % prácticos",
+      "bajada": "Sin requisitos previos",
+      "mensaje": null,
+      "ajustes_9x16": {
+        "posicion": "abajo",
+        "enfoque": null
+      },
+      "ajustes_16x9": {
+        "posicion": "abajo",
+        "enfoque": "50% 35%"
+      },
+      "por_que": "Foto vertical destacada de estudiantes con robots hechos por ellos. Acompaña bien el dato verificado de que los cursos son prácticos y sin requisitos."
+    },
+    {
+      "plantilla": "escena",
+      "duracion": 4,
+      "archivo": "biblioteca/medios/2026-07_robocup-2026-corea/VID-20260703-WA0056.mp4",
+      "desde": 72,
+      "encuadre": "tarjeta",
+      "movimiento": "quieto",
+      "fondo": null,
+      "etiqueta": null,
+      "titulo": "Robótica, IA, programación y más",
+      "bajada": "Tres meses, una vez por semana",
+      "mensaje": null,
+      "ajustes_9x16": {
+        "posicion": null,
+        "enfoque": null
+      },
+      "ajustes_16x9": {
+        "posicion": null,
+        "enfoque": null
+      },
+      "por_que": "Un tramo en movimiento (robot centrado en el piso alto) para cerrar el desarrollo con las áreas y el formato verificado de los cursos. Va en tarjeta porque es un video horizontal."
+    },
+    {
+      "plantilla": "cierre",
+      "duracion": 4,
+      "archivo": null,
+      "desde": null,
+      "encuadre": null,
+      "movimiento": null,
+      "fondo": null,
+      "etiqueta": null,
+      "titulo": null,
+      "bajada": null,
+      "mensaje": "Consultas abiertas para los cursos 2027",
+      "ajustes_9x16": {
+        "posicion": null,
+        "enfoque": null
+      },
+      "ajustes_16x9": {
+        "posicion": null,
+        "enfoque": null
+      },
+      "por_que": "Cierre de marca con el llamado a consultar, que es el objetivo del pedido, sin dirigirse a la persona."
+    }
+  ],
+  "transicion_despues_de_escena": null,
+  "datos_a_confirmar": [
+    "Autorización de imagen de las personas que aparecen en GOPR0790.JPG y en la foto de los robots Low Battery Messi (pueden ser menores).",
+    "Confirmar que las personas de la foto de los robots (WhatsApp Image 2026-06-22) sean integrantes del equipo Low Battery Messi.",
+    "Confirmar que el robot de Rescue Line del video VID-20260703-WA0056.mp4 sea del IITA.",
+    "¿Por qué canal se consulta (WhatsApp, redes, web, presencial)? Hay que completar redes y web en el cierre.",
+    "¿Hay fecha de apertura de inscripciones 2027 para mostrarla? No se puso ninguna en pantalla.",
+    "¿Se puede afirmar «Consultas abiertas» desde ya, o todavía no se reciben consultas?",
+    "Confirmar el trato con el público: el texto de la publicación usa vos («Escribinos»)."
+  ],
+  "texto_publicacion": "Se vienen las inscripciones 2027 en el IITA. Cursos de 3 meses, 100 % prácticos y sin requisitos previos: robótica, programación, IA y automatización, videojuegos y animación, impresión 3D y marketing digital con IA. Escribinos para consultar."
+}

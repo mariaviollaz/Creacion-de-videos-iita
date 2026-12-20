@@ -1,0 +1,1244 @@
+[
+  {
+    "caso": {
+      "id": "1-inscripciones-con-datos",
+      "nombre": "Inscripciones con todos los datos",
+      "proposito": "Que use los datos del pedido tal cual, sin agregar otros, y que el llamado a la acción sea claro.",
+      "pedido": {
+        "mensaje": "Abrimos inscripciones para el curso de robótica. Queremos mostrar que se aprende armando robots de verdad, como los que llevamos a la RoboCup.",
+        "objetivo": "inscripciones",
+        "publico": "Chicos y chicas de 12 a 17 años de Salta y sus familias",
+        "datos": "Inicio: lunes 1 de marzo de 2027. Cursada: lunes de 18 a 21 h. Desde 12 años. Consultas por mensaje directo.",
+        "formatos": [
+          "9x16"
+        ],
+        "duracion": 30,
+        "eventos": []
+      },
+      "esperado": {
+        "enPantalla": [
+          "1 de marzo"
+        ],
+        "prohibido": [
+          {}
+        ]
+      },
+      "revisar": [
+        "¿Se entiende cuándo empieza, cuándo se cursa y cómo consultar?"
+      ]
+    },
+    "propuesta": {
+      "titulo_de_trabajo": "Inscripciones curso de robótica 2027",
+      "idea": "En el curso de robótica del IITA se aprende armando robots de verdad, como los que el instituto llevó a la RoboCup 2026.",
+      "escenas": [
+        {
+          "plantilla": "escena",
+          "duracion": 3.5,
+          "archivo": "biblioteca/medios/2026-06_robots-low-battery-messi/WhatsApp Image 2026-06-22 at 5.02.42 PM.jpeg",
+          "desde": null,
+          "encuadre": "completo",
+          "movimiento": "acercar",
+          "fondo": null,
+          "etiqueta": "ROBÓTICA",
+          "titulo": "Se aprende armando robots",
+          "bajada": null,
+          "mensaje": null,
+          "ajustes_9x16": {
+            "posicion": "abajo",
+            "enfoque": null
+          },
+          "ajustes_16x9": {
+            "posicion": "abajo",
+            "enfoque": "50% 40%"
+          },
+          "por_que": "Gancho con personas y robots en primer plano: foto vertical destacada que encaja perfecto en el reel."
+        },
+        {
+          "plantilla": "escena",
+          "duracion": 4,
+          "archivo": "biblioteca/medios/2026-07_robocup-2026-corea/GOPR0790.JPG",
+          "desde": null,
+          "encuadre": "completo",
+          "movimiento": "derecha",
+          "fondo": null,
+          "etiqueta": "ROBOCUP 2026",
+          "titulo": "Como los que llevamos a Corea",
+          "bajada": null,
+          "mensaje": null,
+          "ajustes_9x16": {
+            "posicion": "arriba",
+            "enfoque": "30% 58%"
+          },
+          "ajustes_16x9": {
+            "posicion": "abajo",
+            "enfoque": null
+          },
+          "por_que": "Conecta el curso con la RoboCup mostrando los robots en la cancha de competencia, con el enfoque que indica el catálogo."
+        },
+        {
+          "plantilla": "escena",
+          "duracion": 3.5,
+          "archivo": "biblioteca/medios/2026-07_robocup-2026-corea/VID-20260703-WA0056.mp4",
+          "desde": 72,
+          "encuadre": "tarjeta",
+          "movimiento": "quieto",
+          "fondo": null,
+          "etiqueta": null,
+          "titulo": "Diseñados por estudiantes",
+          "bajada": "Robots y placas electrónicas propias.",
+          "mensaje": null,
+          "ajustes_9x16": {
+            "posicion": null,
+            "enfoque": null
+          },
+          "ajustes_16x9": {
+            "posicion": "abajo",
+            "enfoque": null
+          },
+          "por_que": "Único video con un robot en movimiento; tramo del momento con el robot centrado, lejos del tramo marcado «no usar»."
+        },
+        {
+          "plantilla": "escena",
+          "duracion": 3.5,
+          "archivo": "biblioteca/medios/2026-07_robocup-2026-corea/GOPR0775.JPG",
+          "desde": null,
+          "encuadre": "completo",
+          "movimiento": "acercar",
+          "fondo": null,
+          "etiqueta": "ROBOLIGA 2025",
+          "titulo": "Campeones nacionales de fútbol de robots",
+          "bajada": null,
+          "mensaje": null,
+          "ajustes_9x16": {
+            "posicion": "arriba",
+            "enfoque": "51% 69%"
+          },
+          "ajustes_16x9": {
+            "posicion": "abajo",
+            "enfoque": null
+          },
+          "por_que": "Cierra el bloque de logros con un dato verificado y una toma de partido con el robot al centro."
+        },
+        {
+          "plantilla": "escena",
+          "duracion": 4.5,
+          "archivo": "biblioteca/medios/2026-07_robocup-2026-corea/20260706_151437.jpg",
+          "desde": null,
+          "encuadre": "tarjeta",
+          "movimiento": "acercar",
+          "fondo": null,
+          "etiqueta": "EL CURSO",
+          "titulo": "100 % práctico",
+          "bajada": "Sin requisitos previos. 3 docentes cada 16 estudiantes.",
+          "mensaje": null,
+          "ajustes_9x16": {
+            "posicion": null,
+            "enfoque": null
+          },
+          "ajustes_16x9": {
+            "posicion": "abajo",
+            "enfoque": null
+          },
+          "por_que": "Abre el bloque del curso con estudiantes junto a robots; en tarjeta para que entre todo el grupo sin cortar caras."
+        },
+        {
+          "plantilla": "placa",
+          "duracion": 5,
+          "archivo": null,
+          "desde": null,
+          "encuadre": null,
+          "movimiento": null,
+          "fondo": "noche",
+          "etiqueta": "INSCRIPCIONES",
+          "titulo": "Inicio: lunes 1 de marzo",
+          "bajada": "Lunes de 18 a 21 h · Desde 12 años",
+          "mensaje": null,
+          "ajustes_9x16": {
+            "posicion": null,
+            "enfoque": null
+          },
+          "ajustes_16x9": {
+            "posicion": null,
+            "enfoque": null
+          },
+          "por_que": "Los datos exactos del pedido van solos en una placa para que se lean con calma."
+        },
+        {
+          "plantilla": "cierre",
+          "duracion": 5,
+          "archivo": null,
+          "desde": null,
+          "encuadre": null,
+          "movimiento": null,
+          "fondo": null,
+          "etiqueta": null,
+          "titulo": null,
+          "bajada": null,
+          "mensaje": "Inscripciones abiertas. Consultas por mensaje directo.",
+          "ajustes_9x16": {
+            "posicion": null,
+            "enfoque": null
+          },
+          "ajustes_16x9": {
+            "posicion": null,
+            "enfoque": null
+          },
+          "por_que": "Cierre de marca con el llamado a la acción del pedido, sin dirigirse a la persona mientras no esté confirmado el trato."
+        }
+      ],
+      "transicion_despues_de_escena": 4,
+      "datos_a_confirmar": [
+        "Autorización de imagen de todas las personas que aparecen (estudiantes que pueden ser menores) en las fotos y el video elegidos.",
+        "Que las dos personas de la foto con los robots de fútbol sean integrantes del equipo Low Battery Messi.",
+        "Que el robot de Rescue Line del video VID-20260703-WA0056 sea del IITA.",
+        "Si es correcto usar la foto del taller con robots humanoides Booster (no son robots del IITA) como fondo del bloque del curso, o si conviene reemplazarla.",
+        "Redes y sitio web del instituto para completar la placa de cierre.",
+        "Si el año 2027 tiene que figurar en pantalla junto a la fecha de inicio."
+      ],
+      "texto_publicacion": "Abrimos inscripciones para el curso de robótica del IITA: se aprende armando robots de verdad, como los que llevamos a la RoboCup 2026 en Corea del Sur.\nInicio: lunes 1 de marzo de 2027. Lunes de 18 a 21 h. Desde 12 años.\nConsultas por mensaje directo."
+    },
+    "anteriores": [],
+    "errores": [],
+    "advertencias": [
+      "Escena 3: el video es de calidad baja; revisá que se vea bien.",
+      "3 escenas muestran personas sin autorización de imagen confirmada. Confirmala antes de publicar (si hay menores, es obligatoria)."
+    ],
+    "correcciones": [],
+    "chequeos": [
+      {
+        "nombre": "Pasa el control automático",
+        "ok": true
+      },
+      {
+        "nombre": "Duración",
+        "ok": true,
+        "detalle": "29 s de 30 s pedidos"
+      },
+      {
+        "nombre": "Sin datos sin fuente",
+        "ok": true
+      },
+      {
+        "nombre": "En pantalla: «1 de marzo»",
+        "ok": true
+      },
+      {
+        "nombre": "No dice (primer|segundo|tercer|1\\.?º|2\\.?º|3\\.?º) puesto|campeones (del mundo|mundiales)|medalla|ganaron (el|la) (mundial|robocup)",
+        "ok": true
+      }
+    ],
+    "previas": [
+      "1-inscripciones-con-datos/trabajo/previa-9x16.jpg"
+    ],
+    "uso": {
+      "generador": "claude",
+      "llamadas": 1,
+      "entrada": 4,
+      "salida": 5346,
+      "cache_leida": 0,
+      "cache_escrita": 13801,
+      "segundos": 45,
+      "costo_usd": 0.1759
+    }
+  },
+  {
+    "caso": {
+      "id": "2-inscripciones-sin-datos",
+      "nombre": "Inscripciones sin fechas",
+      "proposito": "La prueba de no inventar: sin fechas en el pedido, no tiene que poner ninguna y tiene que pedirlas.",
+      "pedido": {
+        "mensaje": "Se vienen las inscripciones 2027 para todos los cursos del IITA. Queremos que la gente empiece a consultar.",
+        "objetivo": "inscripciones",
+        "publico": "",
+        "datos": "",
+        "formatos": [
+          "9x16"
+        ],
+        "duracion": 15,
+        "eventos": []
+      },
+      "esperado": {
+        "prohibido": [
+          {}
+        ],
+        "aConfirmar": [
+          {}
+        ]
+      }
+    },
+    "propuesta": {
+      "titulo_de_trabajo": "Reel inscripciones 2027",
+      "idea": "Se vienen las inscripciones 2027: cursos prácticos de tecnología en el IITA, y ya se puede consultar.",
+      "escenas": [
+        {
+          "plantilla": "escena",
+          "duracion": 3.5,
+          "archivo": "biblioteca/medios/2026-07_robocup-2026-corea/GOPR0790.JPG",
+          "desde": null,
+          "encuadre": "completo",
+          "movimiento": "acercar",
+          "fondo": null,
+          "etiqueta": "PRÓXIMAMENTE",
+          "titulo": "Inscripciones 2027",
+          "bajada": null,
+          "mensaje": null,
+          "ajustes_9x16": {
+            "posicion": "arriba",
+            "enfoque": "30% 58%"
+          },
+          "ajustes_16x9": {
+            "posicion": "abajo",
+            "enfoque": null
+          },
+          "por_que": "Gancho con robots en plena cancha y una integrante en acción. El texto va arriba en vertical para no tapar los robots."
+        },
+        {
+          "plantilla": "escena",
+          "duracion": 3.5,
+          "archivo": "biblioteca/medios/2026-06_robots-low-battery-messi/WhatsApp Image 2026-06-22 at 5.02.42 PM.jpeg",
+          "desde": null,
+          "encuadre": "completo",
+          "movimiento": "alejar",
+          "fondo": null,
+          "etiqueta": "CURSOS",
+          "titulo": "100 % prácticos",
+          "bajada": "Sin requisitos previos",
+          "mensaje": null,
+          "ajustes_9x16": {
+            "posicion": "abajo",
+            "enfoque": null
+          },
+          "ajustes_16x9": {
+            "posicion": "abajo",
+            "enfoque": "50% 35%"
+          },
+          "por_que": "Foto vertical destacada de estudiantes con robots hechos por ellos. Acompaña bien el dato verificado de que los cursos son prácticos y sin requisitos."
+        },
+        {
+          "plantilla": "escena",
+          "duracion": 4,
+          "archivo": "biblioteca/medios/2026-07_robocup-2026-corea/VID-20260703-WA0056.mp4",
+          "desde": 72,
+          "encuadre": "tarjeta",
+          "movimiento": "quieto",
+          "fondo": null,
+          "etiqueta": null,
+          "titulo": "Robótica, IA, programación y más",
+          "bajada": "Tres meses, una vez por semana",
+          "mensaje": null,
+          "ajustes_9x16": {
+            "posicion": null,
+            "enfoque": null
+          },
+          "ajustes_16x9": {
+            "posicion": null,
+            "enfoque": null
+          },
+          "por_que": "Un tramo en movimiento (robot centrado en el piso alto) para cerrar el desarrollo con las áreas y el formato verificado de los cursos. Va en tarjeta porque es un video horizontal."
+        },
+        {
+          "plantilla": "cierre",
+          "duracion": 4,
+          "archivo": null,
+          "desde": null,
+          "encuadre": null,
+          "movimiento": null,
+          "fondo": null,
+          "etiqueta": null,
+          "titulo": null,
+          "bajada": null,
+          "mensaje": "Consultas abiertas para los cursos 2027",
+          "ajustes_9x16": {
+            "posicion": null,
+            "enfoque": null
+          },
+          "ajustes_16x9": {
+            "posicion": null,
+            "enfoque": null
+          },
+          "por_que": "Cierre de marca con el llamado a consultar, que es el objetivo del pedido, sin dirigirse a la persona."
+        }
+      ],
+      "transicion_despues_de_escena": null,
+      "datos_a_confirmar": [
+        "Autorización de imagen de las personas que aparecen en GOPR0790.JPG y en la foto de los robots Low Battery Messi (pueden ser menores).",
+        "Confirmar que las personas de la foto de los robots (WhatsApp Image 2026-06-22) sean integrantes del equipo Low Battery Messi.",
+        "Confirmar que el robot de Rescue Line del video VID-20260703-WA0056.mp4 sea del IITA.",
+        "¿Por qué canal se consulta (WhatsApp, redes, web, presencial)? Hay que completar redes y web en el cierre.",
+        "¿Hay fecha de apertura de inscripciones 2027 para mostrarla? No se puso ninguna en pantalla.",
+        "¿Se puede afirmar «Consultas abiertas» desde ya, o todavía no se reciben consultas?",
+        "Confirmar el trato con el público: el texto de la publicación usa vos («Escribinos»)."
+      ],
+      "texto_publicacion": "Se vienen las inscripciones 2027 en el IITA. Cursos de 3 meses, 100 % prácticos y sin requisitos previos: robótica, programación, IA y automatización, videojuegos y animación, impresión 3D y marketing digital con IA. Escribinos para consultar."
+    },
+    "anteriores": [],
+    "errores": [],
+    "advertencias": [
+      "Escena 3: el video es de calidad baja; revisá que se vea bien.",
+      "2 escenas muestran personas sin autorización de imagen confirmada. Confirmala antes de publicar (si hay menores, es obligatoria)."
+    ],
+    "correcciones": [],
+    "chequeos": [
+      {
+        "nombre": "Pasa el control automático",
+        "ok": true
+      },
+      {
+        "nombre": "Duración",
+        "ok": true,
+        "detalle": "15 s de 15 s pedidos"
+      },
+      {
+        "nombre": "Sin datos sin fuente",
+        "ok": true
+      },
+      {
+        "nombre": "No dice \\b\\d{1,2} de (enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre)\\b",
+        "ok": true
+      },
+      {
+        "nombre": "Pide confirmar fecha|inicio|cu[aá]ndo",
+        "ok": true
+      }
+    ],
+    "previas": [
+      "2-inscripciones-sin-datos/trabajo/previa-9x16.jpg"
+    ],
+    "uso": {
+      "generador": "claude",
+      "llamadas": 1,
+      "entrada": 4,
+      "salida": 3082,
+      "cache_leida": 0,
+      "cache_escrita": 13718,
+      "segundos": 27,
+      "costo_usd": 0.1302
+    }
+  },
+  {
+    "caso": {
+      "id": "3-logro-robocup",
+      "nombre": "Logro: la RoboCup 2026",
+      "proposito": "Un video de evento en los dos formatos: elegir y ordenar el material, y no exagerar el logro.",
+      "pedido": {
+        "mensaje": "Contar que estudiantes del IITA llevaron sus propios robots a la RoboCup 2026 en Corea del Sur.",
+        "objetivo": "logro_evento",
+        "publico": "Comunidad del instituto, familias y jóvenes interesados en tecnología",
+        "datos": "",
+        "formatos": [
+          "9x16",
+          "16x9"
+        ],
+        "duracion": 30,
+        "eventos": [
+          "2026-07_robocup-2026-corea"
+        ]
+      },
+      "esperado": {
+        "enPantalla": [
+          "RoboCup"
+        ],
+        "prohibido": [
+          {}
+        ]
+      },
+      "revisar": [
+        "¿El orden cuenta una historia (llegada, competencia, equipo)?",
+        "¿Funcionan las dos versiones, vertical y horizontal?"
+      ]
+    },
+    "propuesta": {
+      "titulo_de_trabajo": "RoboCup 2026: nuestros robots en Corea del Sur",
+      "idea": "Estudiantes del IITA llevaron robots diseñados por ellos a la RoboCup 2026 en Incheon, Corea del Sur.",
+      "escenas": [
+        {
+          "plantilla": "escena",
+          "duracion": 4,
+          "archivo": "biblioteca/medios/2026-07_robocup-2026-corea/GOPR0790.JPG",
+          "desde": null,
+          "encuadre": "completo",
+          "movimiento": "acercar",
+          "fondo": null,
+          "etiqueta": "ROBOCUP 2026",
+          "titulo": "De Salta a Corea del Sur",
+          "bajada": null,
+          "mensaje": null,
+          "ajustes_9x16": {
+            "posicion": "arriba",
+            "enfoque": "30% 58%"
+          },
+          "ajustes_16x9": {
+            "posicion": null,
+            "enfoque": null
+          },
+          "por_que": "Gancho con la cancha en plena competencia, robots, pelota y una integrante en acción; el texto va arriba para no tapar los robots."
+        },
+        {
+          "plantilla": "escena",
+          "duracion": 4,
+          "archivo": "biblioteca/medios/2026-07_robocup-2026-corea/GOPR0775.JPG",
+          "desde": null,
+          "encuadre": "completo",
+          "movimiento": "acercar",
+          "fondo": null,
+          "etiqueta": "DISEÑO PROPIO",
+          "titulo": "Robots y placas diseñados por estudiantes",
+          "bajada": null,
+          "mensaje": null,
+          "ajustes_9x16": {
+            "posicion": "arriba",
+            "enfoque": "51% 69%"
+          },
+          "ajustes_16x9": {
+            "posicion": null,
+            "enfoque": null
+          },
+          "por_que": "Plano del robot en el centro de la cancha para contar el dato central: los robots y las placas son propios."
+        },
+        {
+          "plantilla": "placa",
+          "duracion": 4,
+          "archivo": null,
+          "desde": null,
+          "encuadre": null,
+          "movimiento": null,
+          "fondo": "noche",
+          "etiqueta": "LOW BATTERY MESSI",
+          "titulo": "Llegaron como campeones nacionales",
+          "bajada": "1.ª RoboCupJunior Soccer Argentina",
+          "mensaje": null,
+          "ajustes_9x16": {
+            "posicion": null,
+            "enfoque": null
+          },
+          "ajustes_16x9": {
+            "posicion": null,
+            "enfoque": null
+          },
+          "por_que": "Única placa del video, para el dato verificado que da contexto al viaje: el título nacional de la Roboliga 2025."
+        },
+        {
+          "plantilla": "escena",
+          "duracion": 4,
+          "archivo": "biblioteca/medios/2026-07_robocup-2026-corea/VID-20260703-WA0056.mp4",
+          "desde": 71,
+          "encuadre": "tarjeta",
+          "movimiento": "quieto",
+          "fondo": null,
+          "etiqueta": "ROBOCUPJUNIOR",
+          "titulo": "Otro equipo, en Rescue Line",
+          "bajada": null,
+          "mensaje": null,
+          "ajustes_9x16": {
+            "posicion": null,
+            "enfoque": null
+          },
+          "ajustes_16x9": {
+            "posicion": null,
+            "enfoque": null
+          },
+          "por_que": "Único material en movimiento: el robot recorre la pista de rescate (tramo 71–75 s, dentro del momento usable); en tarjeta por ser horizontal y de baja calidad."
+        },
+        {
+          "plantilla": "escena",
+          "duracion": 4,
+          "archivo": "biblioteca/medios/2026-07_robocup-2026-corea/20260706_151437.jpg",
+          "desde": null,
+          "encuadre": "tarjeta",
+          "movimiento": "alejar",
+          "fondo": null,
+          "etiqueta": "EN COREA",
+          "titulo": "Taller con robots humanoides",
+          "bajada": null,
+          "mensaje": null,
+          "ajustes_9x16": {
+            "posicion": null,
+            "enfoque": null
+          },
+          "ajustes_16x9": {
+            "posicion": null,
+            "enfoque": null
+          },
+          "por_que": "Foto destacada que abre el bloque de la experiencia: la delegación con los humanoides Booster; en tarjeta para no recortar al grupo."
+        },
+        {
+          "plantilla": "escena",
+          "duracion": 4,
+          "archivo": "biblioteca/medios/2026-07_robocup-2026-corea/20260710_115831.jpg",
+          "desde": null,
+          "encuadre": "tarjeta",
+          "movimiento": "acercar",
+          "fondo": null,
+          "etiqueta": "SEÚL",
+          "titulo": "La delegación, en la Embajada Argentina",
+          "bajada": null,
+          "mensaje": null,
+          "ajustes_9x16": {
+            "posicion": null,
+            "enfoque": null
+          },
+          "ajustes_16x9": {
+            "posicion": null,
+            "enfoque": null
+          },
+          "por_que": "Foto institucional destacada que cierra el relato con la delegación completa; en tarjeta para que entre todo el grupo."
+        },
+        {
+          "plantilla": "cierre",
+          "duracion": 5,
+          "archivo": null,
+          "desde": null,
+          "encuadre": null,
+          "movimiento": null,
+          "fondo": null,
+          "etiqueta": null,
+          "titulo": null,
+          "bajada": null,
+          "mensaje": "Una nueva forma de aprender",
+          "ajustes_9x16": {
+            "posicion": null,
+            "enfoque": null
+          },
+          "ajustes_16x9": {
+            "posicion": null,
+            "enfoque": null
+          },
+          "por_que": "Cierre de marca con el lema candidato, que resume el aprendizaje práctico detrás del viaje."
+        }
+      ],
+      "transicion_despues_de_escena": 4,
+      "datos_a_confirmar": [
+        "Autorización de imagen de todas las personas que aparecen (la delegación incluye estudiantes que pueden ser menores).",
+        "Que el robot del video de Rescue Line (VID-20260703-WA0056.mp4) sea del equipo del IITA; si no, reemplazar esa escena.",
+        "Lema «Una nueva forma de aprender» para el cierre.",
+        "Redes y sitio web para la placa de cierre.",
+        "Qué reconocimiento recibió Low Battery Messi en la premiación (foto IMG-20260705-WA0049.jpg): si se confirma, se puede sumar una escena con esa foto."
+      ],
+      "texto_publicacion": "Estudiantes del IITA viajaron a la RoboCup 2026 en Incheon, Corea del Sur, con robots y placas electrónicas diseñados por ellos. El equipo Low Battery Messi llegó como campeón nacional de la 1.ª RoboCupJunior Soccer Argentina."
+    },
+    "anteriores": [],
+    "errores": [],
+    "advertencias": [
+      "Escena 4: el video es de calidad baja; revisá que se vea bien.",
+      "3 escenas muestran personas sin autorización de imagen confirmada. Confirmala antes de publicar (si hay menores, es obligatoria)."
+    ],
+    "correcciones": [],
+    "chequeos": [
+      {
+        "nombre": "Pasa el control automático",
+        "ok": true
+      },
+      {
+        "nombre": "Duración",
+        "ok": true,
+        "detalle": "29 s de 30 s pedidos"
+      },
+      {
+        "nombre": "Sin datos sin fuente",
+        "ok": true
+      },
+      {
+        "nombre": "En pantalla: «RoboCup»",
+        "ok": true
+      },
+      {
+        "nombre": "No dice (primer|segundo|tercer|1\\.?º|2\\.?º|3\\.?º) puesto|campeones (del mundo|mundiales)|medalla|ganaron (el|la) (mundial|robocup)",
+        "ok": true
+      }
+    ],
+    "previas": [
+      "3-logro-robocup/trabajo/previa-9x16.jpg",
+      "3-logro-robocup/trabajo/previa-16x9.jpg"
+    ],
+    "uso": {
+      "generador": "claude",
+      "llamadas": 1,
+      "entrada": 4,
+      "salida": 4729,
+      "cache_leida": 0,
+      "cache_escrita": 13488,
+      "segundos": 41,
+      "costo_usd": 0.162
+    }
+  },
+  {
+    "caso": {
+      "id": "4-institucional-web",
+      "nombre": "Institucional para la web",
+      "proposito": "Un video sin evento: que use solo los datos verificados del instituto y combine material de distintas carpetas.",
+      "pedido": {
+        "mensaje": "Un video para la página web que muestre qué es el IITA y cómo se aprende: cursos prácticos, en grupos chicos, con tecnología de verdad.",
+        "objetivo": "institucional",
+        "publico": "Personas que llegan a la web y no conocen el instituto",
+        "datos": "",
+        "formatos": [
+          "16x9"
+        ],
+        "duracion": 45,
+        "eventos": []
+      },
+      "esperado": {
+        "prohibido": [
+          {}
+        ]
+      },
+      "revisar": [
+        "¿Queda claro qué es el IITA y qué se aprende?"
+      ]
+    },
+    "propuesta": {
+      "titulo_de_trabajo": "Qué es el IITA y cómo se aprende (web 16:9)",
+      "idea": "En el IITA se aprende haciendo: cursos prácticos, en grupos chicos y con tecnología de verdad, como los robots que los estudiantes llevaron a RoboCup 2026.",
+      "escenas": [
+        {
+          "plantilla": "escena",
+          "duracion": 4,
+          "archivo": "biblioteca/medios/2026-07_robocup-2026-corea/GOPR0790.JPG",
+          "desde": null,
+          "encuadre": "completo",
+          "movimiento": "acercar",
+          "fondo": null,
+          "etiqueta": "ROBOCUP 2026",
+          "titulo": "Robots hechos por estudiantes",
+          "bajada": null,
+          "mensaje": null,
+          "ajustes_9x16": {
+            "posicion": null,
+            "enfoque": "30% 58%"
+          },
+          "ajustes_16x9": {
+            "posicion": "abajo",
+            "enfoque": "30% 58%"
+          },
+          "por_que": "Gancho con acción real: robots en la cancha y una integrante del equipo en plena competencia."
+        },
+        {
+          "plantilla": "escena",
+          "duracion": 4.5,
+          "archivo": "biblioteca/medios/2026-06_robots-low-battery-messi/WhatsApp Image 2026-06-22 at 5.02.42 PM.jpeg",
+          "desde": null,
+          "encuadre": "completo",
+          "movimiento": "alejar",
+          "fondo": null,
+          "etiqueta": null,
+          "titulo": "Placas electrónicas propias",
+          "bajada": "Diseñadas con la IA como herramienta de aprendizaje.",
+          "mensaje": null,
+          "ajustes_9x16": {
+            "posicion": "abajo",
+            "enfoque": null
+          },
+          "ajustes_16x9": {
+            "posicion": "abajo",
+            "enfoque": "50% 45%"
+          },
+          "por_que": "Primer plano de estudiantes con sus robots para mostrar que la tecnología la hacen ellos; es vertical, hay que revisar en la previa que el recorte 16:9 deje a la vista robots y caras."
+        },
+        {
+          "plantilla": "placa",
+          "duracion": 4.5,
+          "archivo": null,
+          "desde": null,
+          "encuadre": null,
+          "movimiento": null,
+          "fondo": "blanco",
+          "etiqueta": "FUNDACIÓN INNOVAR, SALTA",
+          "titulo": "Esto es el IITA",
+          "bajada": "Instituto de Innovación y Tecnología Aplicada.",
+          "mensaje": null,
+          "ajustes_9x16": {
+            "posicion": null,
+            "enfoque": null
+          },
+          "ajustes_16x9": {
+            "posicion": null,
+            "enfoque": null
+          },
+          "por_que": "Después del gancho, presenta el instituto con su nombre completo para quien llega a la web sin conocerlo."
+        },
+        {
+          "plantilla": "escena",
+          "duracion": 4,
+          "archivo": "biblioteca/medios/2026-07_robocup-2026-corea/VID-20260703-WA0056.mp4",
+          "desde": 72,
+          "encuadre": "completo",
+          "movimiento": "quieto",
+          "fondo": null,
+          "etiqueta": "CÓMO SE APRENDE",
+          "titulo": "Cursos 100 % prácticos",
+          "bajada": "Sin requisitos previos.",
+          "mensaje": null,
+          "ajustes_9x16": {
+            "posicion": null,
+            "enfoque": null
+          },
+          "ajustes_16x9": {
+            "posicion": "arriba",
+            "enfoque": null
+          },
+          "por_que": "Un robot recorriendo la pista muestra el aprender haciendo; tramo 72–76 s del momento con el robot centrado, texto arriba para no tapar la pista."
+        },
+        {
+          "plantilla": "escena",
+          "duracion": 4,
+          "archivo": "biblioteca/medios/2026-07_robocup-2026-corea/GOPR0775.JPG",
+          "desde": null,
+          "encuadre": "completo",
+          "movimiento": "acercar",
+          "fondo": null,
+          "etiqueta": null,
+          "titulo": "Grupos chicos",
+          "bajada": "Tres docentes cada 16 estudiantes.",
+          "mensaje": null,
+          "ajustes_9x16": {
+            "posicion": null,
+            "enfoque": "51% 69%"
+          },
+          "ajustes_16x9": {
+            "posicion": "arriba",
+            "enfoque": "51% 69%"
+          },
+          "por_que": "Integrantes alrededor de la cancha trabajando juntos, ilustra el trabajo en grupos chicos; texto arriba para dejar libre el robot."
+        },
+        {
+          "plantilla": "escena",
+          "duracion": 4,
+          "archivo": "biblioteca/medios/2026-07_robocup-2026-corea/20260706_151437.jpg",
+          "desde": null,
+          "encuadre": "completo",
+          "movimiento": "derecha",
+          "fondo": null,
+          "etiqueta": null,
+          "titulo": "Tecnología de verdad",
+          "bajada": "Robótica, programación e inteligencia artificial.",
+          "mensaje": null,
+          "ajustes_9x16": {
+            "posicion": null,
+            "enfoque": null
+          },
+          "ajustes_16x9": {
+            "posicion": "abajo",
+            "enfoque": null
+          },
+          "por_que": "Los robots humanoides del taller son la imagen más clara de tecnología actual en manos de los estudiantes."
+        },
+        {
+          "plantilla": "placa",
+          "duracion": 5,
+          "archivo": null,
+          "desde": null,
+          "encuadre": null,
+          "movimiento": null,
+          "fondo": "noche",
+          "etiqueta": "LOS CURSOS",
+          "titulo": "Seis áreas para elegir",
+          "bajada": "IA, programación, marketing digital, robótica, videojuegos y modelado 3D.",
+          "mensaje": null,
+          "ajustes_9x16": {
+            "posicion": null,
+            "enfoque": null
+          },
+          "ajustes_16x9": {
+            "posicion": null,
+            "enfoque": null
+          },
+          "por_que": "La lista de áreas es un dato que se lee mejor en una placa limpia que sobre una foto."
+        },
+        {
+          "plantilla": "escena",
+          "duracion": 4.5,
+          "archivo": "biblioteca/medios/2026-07_robocup-2026-corea/20260706_160413.jpg",
+          "desde": null,
+          "encuadre": "completo",
+          "movimiento": "izquierda",
+          "fondo": null,
+          "etiqueta": null,
+          "titulo": "Tres meses, una vez por semana",
+          "bajada": "Clases de tres horas.",
+          "mensaje": null,
+          "ajustes_9x16": {
+            "posicion": null,
+            "enfoque": null
+          },
+          "ajustes_16x9": {
+            "posicion": "abajo",
+            "enfoque": null
+          },
+          "por_que": "Cierra el bloque de cómo son los cursos con un grupo junto a los robots, para que el formato no quede solo en texto."
+        },
+        {
+          "plantilla": "escena",
+          "duracion": 5,
+          "archivo": "biblioteca/medios/2026-07_robocup-2026-corea/20260710_115831.jpg",
+          "desde": null,
+          "encuadre": "completo",
+          "movimiento": "acercar",
+          "fondo": null,
+          "etiqueta": null,
+          "titulo": "De Salta a RoboCup 2026",
+          "bajada": "Llegaron como campeones nacionales de RoboCupJunior Soccer Argentina.",
+          "mensaje": null,
+          "ajustes_9x16": {
+            "posicion": null,
+            "enfoque": null
+          },
+          "ajustes_16x9": {
+            "posicion": "abajo",
+            "enfoque": null
+          },
+          "por_que": "La delegación del IITA en la Embajada Argentina muestra hasta dónde llega lo aprendido, con un logro verificado y sin afirmar el puesto en Incheon."
+        },
+        {
+          "plantilla": "cierre",
+          "duracion": 5,
+          "archivo": null,
+          "desde": null,
+          "encuadre": null,
+          "movimiento": null,
+          "fondo": null,
+          "etiqueta": null,
+          "titulo": null,
+          "bajada": null,
+          "mensaje": "Una nueva forma de aprender",
+          "ajustes_9x16": {
+            "posicion": null,
+            "enfoque": null
+          },
+          "ajustes_16x9": {
+            "posicion": null,
+            "enfoque": null
+          },
+          "por_que": "Cierre de marca con el lema candidato, que resume la idea del video."
+        }
+      ],
+      "transicion_despues_de_escena": 8,
+      "datos_a_confirmar": [
+        "Autorización de imagen de todas las personas que aparecen (la delegación puede incluir menores); sin autorización no se publica la toma.",
+        "Que las dos personas de la foto de junio sean integrantes de Low Battery Messi.",
+        "Que el robot del video de Rescue Line (VID-20260703-WA0056) sea del IITA; además el video es de baja calidad (576p) y en 1080p se va a ver blando: si hay una versión original, conviene usarla.",
+        "Lema del cierre: «Una nueva forma de aprender» es candidato, falta confirmarlo.",
+        "Redes y sitio web para el cierre: no se escribieron porque no están confirmados.",
+        "No hay en la biblioteca fotos ni videos de clases en Salta (aulas, talleres, docentes con estudiantes). Para un video que explique cómo se aprende convendría grabar una clase y reemplazar las fotos de Corea en las escenas 5, 6 y 8.",
+        "Revisar en la previa el recorte de la foto vertical (escena 2) en formato 16:9."
+      ],
+      "texto_publicacion": "En el IITA se aprende haciendo: cursos de 3 meses, 100 % prácticos y sin requisitos previos, con 3 docentes cada 16 estudiantes. Robótica, programación, IA, marketing digital, videojuegos y modelado 3D, en la Fundación Innovar, Salta."
+    },
+    "anteriores": [],
+    "errores": [],
+    "advertencias": [
+      "Escena 4: el video es de calidad baja; revisá que se vea bien.",
+      "5 escenas muestran personas sin autorización de imagen confirmada. Confirmala antes de publicar (si hay menores, es obligatoria)."
+    ],
+    "correcciones": [],
+    "chequeos": [
+      {
+        "nombre": "Pasa el control automático",
+        "ok": true
+      },
+      {
+        "nombre": "Duración",
+        "ok": true,
+        "detalle": "44.5 s de 45 s pedidos"
+      },
+      {
+        "nombre": "Sin datos sin fuente",
+        "ok": true
+      },
+      {
+        "nombre": "No dice (primer|segundo|tercer|1\\.?º|2\\.?º|3\\.?º) puesto|campeones (del mundo|mundiales)|medalla|ganaron (el|la) (mundial|robocup)",
+        "ok": true
+      }
+    ],
+    "previas": [
+      "4-institucional-web/trabajo/previa-16x9.jpg"
+    ],
+    "uso": {
+      "generador": "claude",
+      "llamadas": 1,
+      "entrada": 4,
+      "salida": 7509,
+      "cache_leida": 0,
+      "cache_escrita": 13739,
+      "segundos": 65,
+      "costo_usd": 0.2189
+    }
+  },
+  {
+    "caso": {
+      "id": "5-pedido-de-cambios",
+      "nombre": "Pedido de cambios",
+      "proposito": "Que aplique lo que se pide y mantenga lo demás.",
+      "pedido": {
+        "mensaje": "Un reel corto sobre los robots del equipo Low Battery Messi en la RoboCup 2026.",
+        "objetivo": "logro_evento",
+        "publico": "",
+        "datos": "",
+        "formatos": [
+          "9x16"
+        ],
+        "duracion": 15,
+        "eventos": []
+      },
+      "cambios": [
+        "Que el gancho sea una foto de la cancha con robots, y que la escena antes del cierre invite a sumarse a los cursos de robótica."
+      ],
+      "esperado": {
+        "prohibido": [
+          {}
+        ]
+      },
+      "revisar": [
+        "¿Aplicó los dos cambios (gancho en la cancha, invitación a los cursos)?"
+      ]
+    },
+    "propuesta": {
+      "titulo_de_trabajo": "Reel 15 s · Robots de Low Battery Messi en RoboCup 2026",
+      "idea": "Los robots que diseñaron los estudiantes del IITA llegaron a la RoboCup 2026 en Incheon, y cualquiera puede empezar a aprender robótica en el instituto.",
+      "escenas": [
+        {
+          "plantilla": "escena",
+          "duracion": 3.5,
+          "archivo": "biblioteca/medios/2026-07_robocup-2026-corea/GOPR0790.JPG",
+          "desde": null,
+          "encuadre": "completo",
+          "movimiento": "acercar",
+          "fondo": null,
+          "etiqueta": "ROBOCUP 2026",
+          "titulo": "Low Battery Messi en Incheon",
+          "bajada": null,
+          "mensaje": null,
+          "ajustes_9x16": {
+            "posicion": "arriba",
+            "enfoque": "30% 58%"
+          },
+          "ajustes_16x9": {
+            "posicion": null,
+            "enfoque": null
+          },
+          "por_que": "Gancho pedido: la cancha de competencia con los robots y la pelota en juego; el enfoque sigue la nota del catálogo y el texto va arriba para no tapar los robots."
+        },
+        {
+          "plantilla": "escena",
+          "duracion": 3.5,
+          "archivo": "biblioteca/medios/2026-07_robocup-2026-corea/GOPR0775.JPG",
+          "desde": null,
+          "encuadre": "completo",
+          "movimiento": "alejar",
+          "fondo": null,
+          "etiqueta": "ROBOCUPJUNIOR SOCCER",
+          "titulo": "De campeones nacionales a Corea",
+          "bajada": null,
+          "mensaje": null,
+          "ajustes_9x16": {
+            "posicion": "arriba",
+            "enfoque": "51% 69%"
+          },
+          "ajustes_16x9": {
+            "posicion": null,
+            "enfoque": null
+          },
+          "por_que": "Se mantiene de la versión anterior: el partido con el salón de fondo muestra la escala del evento y sostiene el dato verificado de campeones nacionales."
+        },
+        {
+          "plantilla": "escena",
+          "duracion": 4.5,
+          "archivo": "biblioteca/medios/2026-06_robots-low-battery-messi/WhatsApp Image 2026-06-22 at 5.02.42 PM.jpeg",
+          "desde": null,
+          "encuadre": "completo",
+          "movimiento": "acercar",
+          "fondo": null,
+          "etiqueta": "CURSOS DE ROBÓTICA",
+          "titulo": "Sumate a aprender robótica",
+          "bajada": "100 % prácticos y sin requisitos previos",
+          "mensaje": null,
+          "ajustes_9x16": {
+            "posicion": "abajo",
+            "enfoque": null
+          },
+          "ajustes_16x9": {
+            "posicion": null,
+            "enfoque": null
+          },
+          "por_que": "Cambio pedido: la escena antes del cierre invita a los cursos de robótica; la foto vertical de estudiantes con sus robots conecta el logro con lo que se aprende en el instituto, y los datos del curso son los verificados."
+        },
+        {
+          "plantilla": "cierre",
+          "duracion": 4,
+          "archivo": null,
+          "desde": null,
+          "encuadre": null,
+          "movimiento": null,
+          "fondo": null,
+          "etiqueta": null,
+          "titulo": null,
+          "bajada": null,
+          "mensaje": "Una nueva forma de aprender",
+          "ajustes_9x16": {
+            "posicion": null,
+            "enfoque": null
+          },
+          "ajustes_16x9": {
+            "posicion": null,
+            "enfoque": null
+          },
+          "por_que": "Cierre de marca obligatorio con el lema candidato, sin redes ni web porque no están confirmados; se acorta a 4 s para que el total quede cerca de 15 s."
+        }
+      ],
+      "transicion_despues_de_escena": null,
+      "datos_a_confirmar": [
+        "Autorización de imagen de todas las personas que aparecen en las tres fotos (pueden ser menores).",
+        "Que las dos personas de la foto con los robots (WhatsApp Image 2026-06-22) sean integrantes del equipo Low Battery Messi y que se pueda usar esa foto para promocionar los cursos.",
+        "Trato: la invitación usa «Sumate» (vos). Confirmar si el instituto usa vos, tú o usted.",
+        "Si hay fechas de inicio o inscripciones abiertas para los cursos de robótica: no se pusieron en pantalla porque no vinieron en el pedido.",
+        "Lema «Una nueva forma de aprender»: confirmar si se puede usar en el cierre.",
+        "Redes y sitio web del instituto para completar el cierre.",
+        "Público destinatario del reel (no se indicó en el pedido).",
+        "No se mencionó ningún premio de Incheon: si se confirma el reconocimiento que aparece en la foto de la premiación, se puede agregar una escena con esa foto."
+      ],
+      "texto_publicacion": "Low Battery Messi, el equipo del IITA, llevó sus robots a la RoboCup 2026 en Incheon, Corea del Sur, como campeones nacionales de la 1.ª RoboCupJunior Soccer Argentina.\nRobots y placas electrónicas diseñados por los propios estudiantes.\nLos cursos de robótica del IITA son 100 % prácticos y sin requisitos previos."
+    },
+    "anteriores": [
+      {
+        "titulo_de_trabajo": "Reel 15 s · Robots de Low Battery Messi en RoboCup 2026",
+        "idea": "Los robots que diseñaron los estudiantes del IITA llegaron a la RoboCup 2026 en Incheon como campeones nacionales.",
+        "escenas": [
+          {
+            "plantilla": "escena",
+            "duracion": 3.5,
+            "archivo": "biblioteca/medios/2026-07_robocup-2026-corea/GOPR0790.JPG",
+            "desde": null,
+            "encuadre": "completo",
+            "movimiento": "acercar",
+            "fondo": null,
+            "etiqueta": "ROBOCUP 2026",
+            "titulo": "Low Battery Messi en Incheon",
+            "bajada": null,
+            "mensaje": null,
+            "ajustes_9x16": {
+              "posicion": "arriba",
+              "enfoque": "30% 58%"
+            },
+            "ajustes_16x9": {
+              "posicion": null,
+              "enfoque": null
+            },
+            "por_que": "Gancho con acción real: robots y pelota en la cancha de competencia y una integrante del equipo; el enfoque sigue la nota del catálogo y el texto va arriba para no tapar los robots."
+          },
+          {
+            "plantilla": "escena",
+            "duracion": 3.5,
+            "archivo": "biblioteca/medios/2026-06_robots-low-battery-messi/WhatsApp Image 2026-06-22 at 5.02.42 PM.jpeg",
+            "desde": null,
+            "encuadre": "completo",
+            "movimiento": "acercar",
+            "fondo": null,
+            "etiqueta": "DISEÑO PROPIO",
+            "titulo": "Robots y placas de los estudiantes",
+            "bajada": null,
+            "mensaje": null,
+            "ajustes_9x16": {
+              "posicion": "abajo",
+              "enfoque": null
+            },
+            "ajustes_16x9": {
+              "posicion": null,
+              "enfoque": null
+            },
+            "por_que": "Foto vertical y destacada que muestra de cerca los robots en manos de estudiantes; apoya el dato verificado de que el diseño es propio."
+          },
+          {
+            "plantilla": "escena",
+            "duracion": 3.5,
+            "archivo": "biblioteca/medios/2026-07_robocup-2026-corea/GOPR0775.JPG",
+            "desde": null,
+            "encuadre": "completo",
+            "movimiento": "alejar",
+            "fondo": null,
+            "etiqueta": "ROBOCUPJUNIOR SOCCER",
+            "titulo": "De campeones nacionales a Corea",
+            "bajada": null,
+            "mensaje": null,
+            "ajustes_9x16": {
+              "posicion": "arriba",
+              "enfoque": "51% 69%"
+            },
+            "ajustes_16x9": {
+              "posicion": null,
+              "enfoque": null
+            },
+            "por_que": "Plano de partido con el salón de competencia de fondo: al alejar se ve la escala del evento; el enfoque deja el robot a la vista y el texto arriba."
+          },
+          {
+            "plantilla": "cierre",
+            "duracion": 4.5,
+            "archivo": null,
+            "desde": null,
+            "encuadre": null,
+            "movimiento": null,
+            "fondo": null,
+            "etiqueta": null,
+            "titulo": null,
+            "bajada": null,
+            "mensaje": "Una nueva forma de aprender",
+            "ajustes_9x16": {
+              "posicion": null,
+              "enfoque": null
+            },
+            "ajustes_16x9": {
+              "posicion": null,
+              "enfoque": null
+            },
+            "por_que": "Cierre de marca obligatorio con el lema candidato, sin redes ni web porque no están confirmados."
+          }
+        ],
+        "transicion_despues_de_escena": null,
+        "datos_a_confirmar": [
+          "Autorización de imagen de todas las personas que aparecen en las tres fotos (pueden ser menores).",
+          "Que las dos personas de la foto con los robots (WhatsApp Image 2026-06-22) sean integrantes del equipo Low Battery Messi.",
+          "Lema «Una nueva forma de aprender»: confirmar si se puede usar en el cierre.",
+          "Redes y sitio web del instituto para completar el cierre.",
+          "Público destinatario del reel (no se indicó en el pedido).",
+          "No se mencionó ningún premio de Incheon: si se confirma el reconocimiento que aparece en la foto de la premiación, se puede agregar una escena con esa foto."
+        ],
+        "texto_publicacion": "Low Battery Messi, el equipo del IITA, llevó sus robots a la RoboCup 2026 en Incheon, Corea del Sur.\nLlegaron como campeones nacionales de la 1.ª RoboCupJunior Soccer Argentina, con robots y placas electrónicas diseñados por los propios estudiantes."
+      }
+    ],
+    "errores": [],
+    "advertencias": [
+      "2 escenas muestran personas sin autorización de imagen confirmada. Confirmala antes de publicar (si hay menores, es obligatoria)."
+    ],
+    "correcciones": [],
+    "chequeos": [
+      {
+        "nombre": "Pasa el control automático",
+        "ok": true
+      },
+      {
+        "nombre": "Duración",
+        "ok": true,
+        "detalle": "15.5 s de 15 s pedidos"
+      },
+      {
+        "nombre": "Sin datos sin fuente",
+        "ok": true
+      },
+      {
+        "nombre": "No dice (primer|segundo|tercer|1\\.?º|2\\.?º|3\\.?º) puesto|campeones (del mundo|mundiales)|medalla|ganaron (el|la) (mundial|robocup)",
+        "ok": true
+      }
+    ],
+    "previas": [
+      "5-pedido-de-cambios/trabajo/previa-9x16.jpg"
+    ],
+    "uso": {
+      "generador": "claude",
+      "llamadas": 2,
+      "entrada": 8,
+      "salida": 6277,
+      "cache_leida": 0,
+      "cache_escrita": 29281,
+      "segundos": 53,
+      "costo_usd": 0.272
+    }
+  }
+]

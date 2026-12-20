@@ -1,0 +1,106 @@
+{
+  "titulo_de_trabajo": "Reel 15 s · Robots de Low Battery Messi en RoboCup 2026",
+  "idea": "Los robots que diseñaron los estudiantes del IITA llegaron a la RoboCup 2026 en Incheon, y cualquiera puede empezar a aprender robótica en el instituto.",
+  "escenas": [
+    {
+      "plantilla": "escena",
+      "duracion": 3.5,
+      "archivo": "biblioteca/medios/2026-07_robocup-2026-corea/GOPR0790.JPG",
+      "desde": null,
+      "encuadre": "completo",
+      "movimiento": "acercar",
+      "fondo": null,
+      "etiqueta": "ROBOCUP 2026",
+      "titulo": "Low Battery Messi en Incheon",
+      "bajada": null,
+      "mensaje": null,
+      "ajustes_9x16": {
+        "posicion": "arriba",
+        "enfoque": "30% 58%"
+      },
+      "ajustes_16x9": {
+        "posicion": null,
+        "enfoque": null
+      },
+      "por_que": "Gancho pedido: la cancha de competencia con los robots y la pelota en juego; el enfoque sigue la nota del catálogo y el texto va arriba para no tapar los robots."
+    },
+    {
+      "plantilla": "escena",
+      "duracion": 3.5,
+      "archivo": "biblioteca/medios/2026-07_robocup-2026-corea/GOPR0775.JPG",
+      "desde": null,
+      "encuadre": "completo",
+      "movimiento": "alejar",
+      "fondo": null,
+      "etiqueta": "ROBOCUPJUNIOR SOCCER",
+      "titulo": "De campeones nacionales a Corea",
+      "bajada": null,
+      "mensaje": null,
+      "ajustes_9x16": {
+        "posicion": "arriba",
+        "enfoque": "51% 69%"
+      },
+      "ajustes_16x9": {
+        "posicion": null,
+        "enfoque": null
+      },
+      "por_que": "Se mantiene de la versión anterior: el partido con el salón de fondo muestra la escala del evento y sostiene el dato verificado de campeones nacionales."
+    },
+    {
+      "plantilla": "escena",
+      "duracion": 4.5,
+      "archivo": "biblioteca/medios/2026-06_robots-low-battery-messi/WhatsApp Image 2026-06-22 at 5.02.42 PM.jpeg",
+      "desde": null,
+      "encuadre": "completo",
+      "movimiento": "acercar",
+      "fondo": null,
+      "etiqueta": "CURSOS DE ROBÓTICA",
+      "titulo": "Sumate a aprender robótica",
+      "bajada": "100 % prácticos y sin requisitos previos",
+      "mensaje": null,
+      "ajustes_9x16": {
+        "posicion": "abajo",
+        "enfoque": null
+      },
+      "ajustes_16x9": {
+        "posicion": null,
+        "enfoque": null
+      },
+      "por_que": "Cambio pedido: la escena antes del cierre invita a los cursos de robótica; la foto vertical de estudiantes con sus robots conecta el logro con lo que se aprende en el instituto, y los datos del curso son los verificados."
+    },
+    {
+      "plantilla": "cierre",
+      "duracion": 4,
+      "archivo": null,
+      "desde": null,
+      "encuadre": null,
+      "movimiento": null,
+      "fondo": null,
+      "etiqueta": null,
+      "titulo": null,
+      "bajada": null,
+      "mensaje": "Una nueva forma de aprender",
+      "ajustes_9x16": {
+        "posicion": null,
+        "enfoque": null
+      },
+      "ajustes_16x9": {
+        "posicion": null,
+        "enfoque": null
+      },
+      "por_que": "Cierre de marca obligatorio con el lema candidato, sin redes ni web porque no están confirmados; se acorta a 4 s para que el total quede cerca de 15 s."
+    }
+  ],
+  "transicion_despues_de_escena": null,
+  "datos_a_confirmar": [
+    "Autorización de imagen de todas las personas que aparecen en las tres fotos (pueden ser menores).",
+    "Que las dos personas de la foto con los robots (WhatsApp Image 2026-06-22) sean integrantes del equipo Low Battery Messi y que se pueda usar esa foto para promocionar los cursos.",
+    "Trato: la invitación usa «Sumate» (vos). Confirmar si el instituto usa vos, tú o usted.",
+    "Si hay fechas de inicio o inscripciones abiertas para los cursos de robótica: no se pusieron en pantalla porque no vinieron en el pedido.",
+    "Lema «Una nueva forma de aprender»: confirmar si se puede usar en el cierre.",
+    "Redes y sitio web del instituto para completar el cierre.",
+    "Público destinatario del reel (no se indicó en el pedido).",
+    "No se mencionó ningún premio de Incheon: si se confirma el reconocimiento que aparece en la foto de la premiación, se puede agregar una escena con esa foto."
+  ],
+  "texto_publicacion": "Low Battery Messi, el equipo del IITA, llevó sus robots a la RoboCup 2026 en Incheon, Corea del Sur, como campeones nacionales de la 1.ª RoboCupJunior Soccer Argentina.\nRobots y placas electrónicas diseñados por los propios estudiantes.\nLos cursos de robótica del IITA son 100 % prácticos y sin requisitos previos."
+}
