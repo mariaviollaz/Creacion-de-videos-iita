@@ -223,7 +223,7 @@ son datos del instituto, no fallas del generador.
 | D4 | Cuenta de la API de Claude (Claude Console) del instituto, con límite de gasto mensual. **Dónde corre la clave:** en las sesiones de Claude Code en la nube no se puede guardar como secreto protegido (no se admite para los servidores de Anthropic), y como variable de entorno puede ser rechazada con red limitada. Lo más firme es usarla en la computadora o el servidor donde corra la app | **En curso**: hay una clave con límite de gasto, guardada como `IITA_CLAVE_CLAUDE` en el entorno de Claude Code `creacion-de-videos-iita`, con la red sin restricción (con red limitada la API la rechaza). Funciona en las sesiones nuevas de ese entorno. Para producción, decidir con D3 |
 | D5 | Google: ¿el IITA tiene Google Workspace (dominio propio, unidades compartidas)? Cambia cómo la app lee y guarda en Drive | **Pendiente** |
 | D6 | Quiénes tienen acceso en el MVP | **Pendiente**: propuesta, la dirección y Cecilia |
-| D7 | Trato en los textos (vos, tú o usted) y lema oficial | **Pendiente** (ver `CLAUDE.md`) |
+| D7 | Trato en los textos (vos, tú o usted) y lema oficial | **Pendiente** (ver `CLAUDE.md`). Mientras tanto se usa vos, como el sitio oficial |
 
 ## 10. Riesgos
 

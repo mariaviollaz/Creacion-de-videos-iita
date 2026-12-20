@@ -52,8 +52,8 @@ Completar con el instituto y después actualizar este archivo, el manual y la pl
 
 - [x] Nombre completo del instituto: IITA – Instituto de Innovación y Tecnología Aplicada (Fundación Innovar, Salta). Fuente: presentación de oferta académica del director.
 - [ ] Lema o frase institucional para la intro y el cierre. Candidato: «Una nueva forma de aprender» (usado en el piloto; confirmar)
-- [ ] Cuentas de redes (Instagram, Facebook, YouTube, TikTok) y sitio web para el cierre
-- [ ] Trato en los textos: **vos**, **tú** o **usted**
+- [ ] Cuentas de redes (Instagram, Facebook, YouTube, TikTok) y sitio web para el cierre. El sitio oficial publica iita.com.ar, Instagram @iita_salta, Facebook IITASalta y YouTube @iita-tecnologia-aplicada; falta TikTok y confirmar cuál va en el cierre
+- [ ] Trato en los textos: **vos**, **tú** o **usted**. El sitio oficial usa vos, y la app ya escribe así; falta la confirmación formal
 - [ ] Logo en vector (SVG, PDF o AI) y manual de marca oficial, si existe
 - [ ] Fuente de música con licencia (biblioteca elegida) y voz para locuciones (persona del equipo o voz sintética)
 - [ ] Dónde se guardan los videos (carpeta compartida) y quién aprueba antes de publicar. La biblioteca de fotos y videos ya tiene carpeta en Drive: «IITA – Biblioteca de medios» (ver `biblioteca/README.md`); falta compartirla con el equipo
