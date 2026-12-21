@@ -39,3 +39,11 @@ Autorización: **si** = se puede publicar; **pendiente** = falta confirmar autor
 | 135093.jpg | foto | horizontal 1600×757 | media | si | Dos chicos de espaldas en las computadoras del aula del IITA, trabajando en un dibujo pixelado en pantalla. En la pared, recortes de diarios sobre robótica y RoboCup. No se ven caras. |
 | 135097.jpg | foto | horizontal 1599×899 | media | pendiente | Aula del IITA con un docente al frente y alumnos en notebooks y computadoras. En la proyección se ve Fusion 360 (diseño 3D). |
 | 135102.jpg | foto | vertical 757×1600 | media | si | Clase en el aula del IITA: en la proyección, la diapositiva «Bitwise Operations» (operaciones AND, OR, XOR y NOT con imágenes, visión artificial) con el logo del IITA. Alumnos de espaldas frente a sus notebooks. |
+
+## 2026-12_proyecto-otto
+
+| Archivo | Tipo | Formato | Calidad | Autorización | Descripción |
+|---|---|---|---|---|---|
+| 135227.mp4 | video | horizontal 848×480, 58 s | baja | si | Robot Otto con pelo de lana naranja bailando sobre una mesa, con luz rosa y violeta. Tiene un cable conectado. Momentos: 0–28 s plano medio, robot chico en cuadro; 30–47 s primer plano: pasos cruzados (33–35) y balanceo (40–43); 49–57.8 s entra una mano a acomodar el robot: no usar |
+| 135230.mp4 | video | horizontal 640×304, 119 s | baja | si | Robot Otto blanco y naranja caminando y bailando sobre una mesa, con otros robots de fondo (brazo robótico y un auto rojo). Momentos: 0–118 s todo sirve; mejores pasos en 9–12 y 71–74 |
+| 135233.mp4 ★ | video | horizontal 848×480, 16 s | baja | si | Robot Otto vestido con saco y pelo de lana bailando con luces de neón celestes y rosas. Momentos: 0–9.5 s primer plano bailando; 10–16 s plano general con barras de neón y la cámara en movimiento |

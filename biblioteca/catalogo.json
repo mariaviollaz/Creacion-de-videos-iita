@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-21 19:21",
+ "actualizado": "2026-12-21 21:36",
  "archivos": {
   "2026-06-robots-low-battery-messi-whatsapp-image-2026-06-22-at-5-02-42-pm-jpeg": {
    "descripcion": "Dos estudiantes sostienen los robots de fútbol con ruedas omnidireccionales, al aire libre.",
@@ -623,7 +623,8 @@
    "drive_id": "",
    "notas": "Recibido por el chat, comprimido por WhatsApp. Alumnos del curso de verano IA en acción; autorización de los padres confirmada por el equipo (21/12/2026).",
    "usado_en": [
-    "2026-12-21_curso-ia-en-accion"
+    "2026-12-21_curso-ia-en-accion",
+    "2026-12-21_proyecto-otto"
    ],
    "ruta": "biblioteca/medios/2026-12_curso-ia-en-accion/135093.jpg",
    "tipo": "foto",
@@ -687,7 +688,8 @@
    "drive_id": "",
    "notas": "Recibido por el chat, comprimido por WhatsApp. Autorización de imagen confirmada por el equipo (21/12/2026). Alumnos de espaldas.",
    "usado_en": [
-    "2026-12-21_curso-ia-en-accion"
+    "2026-12-21_curso-ia-en-accion",
+    "2026-12-21_proyecto-otto"
    ],
    "ruta": "biblioteca/medios/2026-12_curso-ia-en-accion/135102.jpg",
    "tipo": "foto",
@@ -701,6 +703,149 @@
    "orientacion": "vertical",
    "calidad": "media",
    "miniatura": "biblioteca/miniaturas/2026-12-curso-ia-en-accion-135102-jpg.jpg"
+  },
+  "2026-12-proyecto-otto-135227-mp4": {
+   "descripcion": "Robot Otto con pelo de lana naranja bailando sobre una mesa, con luz rosa y violeta. Tiene un cable conectado.",
+   "etiquetas": [
+    "robots",
+    "otto",
+    "baile",
+    "proyecto otto",
+    "robótica"
+   ],
+   "personas": "ninguna (desde 49 s entra una mano)",
+   "menores": false,
+   "autorizacion": "si",
+   "destacado": false,
+   "momentos": [
+    {
+     "desde": 0,
+     "hasta": 28,
+     "nota": "plano medio, robot chico en cuadro"
+    },
+    {
+     "desde": 30,
+     "hasta": 47,
+     "nota": "primer plano: pasos cruzados (33–35) y balanceo (40–43)"
+    },
+    {
+     "desde": 49,
+     "hasta": 57.8,
+     "nota": "entra una mano a acomodar el robot: no usar"
+    }
+   ],
+   "drive_id": "",
+   "notas": "Recibido por el chat, comprimido por WhatsApp. Sin personas.",
+   "usado_en": [
+    "2026-12-21_proyecto-otto"
+   ],
+   "ruta": "biblioteca/medios/2026-12_proyecto-otto/135227.mp4",
+   "tipo": "video",
+   "evento": "2026-12_proyecto-otto",
+   "bytes": 12511012,
+   "ancho": 848,
+   "alto": 480,
+   "duracion_s": 57.82,
+   "fps": 29.96,
+   "audio": true,
+   "fecha": "",
+   "nitidez": 302.2,
+   "brillo": 92.6,
+   "hoja": "biblioteca/miniaturas/2026-12-proyecto-otto-135227-mp4-hoja.jpg",
+   "orientacion": "horizontal",
+   "calidad": "baja",
+   "miniatura": "biblioteca/miniaturas/2026-12-proyecto-otto-135227-mp4.jpg"
+  },
+  "2026-12-proyecto-otto-135230-mp4": {
+   "descripcion": "Robot Otto blanco y naranja caminando y bailando sobre una mesa, con otros robots de fondo (brazo robótico y un auto rojo).",
+   "etiquetas": [
+    "robots",
+    "otto",
+    "baile",
+    "laboratorio",
+    "proyecto otto",
+    "robótica"
+   ],
+   "personas": "ninguna",
+   "menores": false,
+   "autorizacion": "si",
+   "destacado": false,
+   "momentos": [
+    {
+     "desde": 0,
+     "hasta": 118,
+     "nota": "todo sirve; mejores pasos en 9–12 y 71–74"
+    }
+   ],
+   "drive_id": "",
+   "notas": "Recibido por el chat, comprimido por WhatsApp. Sin personas. Resolución muy baja (640×304). [CONFIRMAR] si es el laboratorio del IITA.",
+   "usado_en": [
+    "2026-12-21_proyecto-otto"
+   ],
+   "ruta": "biblioteca/medios/2026-12_proyecto-otto/135230.mp4",
+   "tipo": "video",
+   "evento": "2026-12_proyecto-otto",
+   "bytes": 13344527,
+   "ancho": 640,
+   "alto": 304,
+   "duracion_s": 118.54,
+   "fps": 30.0,
+   "audio": true,
+   "fecha": "",
+   "nitidez": 553.8,
+   "brillo": 153.8,
+   "hoja": "biblioteca/miniaturas/2026-12-proyecto-otto-135230-mp4-hoja.jpg",
+   "orientacion": "horizontal",
+   "calidad": "baja",
+   "miniatura": "biblioteca/miniaturas/2026-12-proyecto-otto-135230-mp4.jpg"
+  },
+  "2026-12-proyecto-otto-135233-mp4": {
+   "descripcion": "Robot Otto vestido con saco y pelo de lana bailando con luces de neón celestes y rosas.",
+   "etiquetas": [
+    "robots",
+    "otto",
+    "baile",
+    "neón",
+    "proyecto otto",
+    "robótica"
+   ],
+   "personas": "ninguna",
+   "menores": false,
+   "autorizacion": "si",
+   "destacado": true,
+   "momentos": [
+    {
+     "desde": 0,
+     "hasta": 9.5,
+     "nota": "primer plano bailando"
+    },
+    {
+     "desde": 10,
+     "hasta": 16,
+     "nota": "plano general con barras de neón y la cámara en movimiento"
+    }
+   ],
+   "drive_id": "",
+   "notas": "Recibido por el chat, comprimido por WhatsApp. Sin personas.",
+   "usado_en": [
+    "2026-12-21_proyecto-otto"
+   ],
+   "ruta": "biblioteca/medios/2026-12_proyecto-otto/135233.mp4",
+   "tipo": "video",
+   "evento": "2026-12_proyecto-otto",
+   "bytes": 3120397,
+   "ancho": 848,
+   "alto": 480,
+   "duracion_s": 16.27,
+   "fps": 29.87,
+   "audio": true,
+   "fecha": "",
+   "nitidez": 343.6,
+   "brillo": 111.7,
+   "hoja": "biblioteca/miniaturas/2026-12-proyecto-otto-135233-mp4-hoja.jpg",
+   "orientacion": "horizontal",
+   "calidad": "baja",
+   "miniatura": "biblioteca/miniaturas/2026-12-proyecto-otto-135233-mp4.jpg"
   }
  },
  "origen": {

@@ -1,0 +1,156 @@
+{
+  "nombre": "proyecto-otto",
+  "formatos": [
+    "9x16"
+  ],
+  "musica": {
+    "generar": {
+      "bpm": 124,
+      "semilla": 33
+    }
+  },
+  "escenas": [
+    {
+      "id": "01-gancho",
+      "plantilla": "escena",
+      "dur": 2.5,
+      "video": {
+        "archivo": "biblioteca/medios/2026-12_proyecto-otto/135233.mp4",
+        "desde": 0.3
+      },
+      "params": {
+        "encuadre": "tarjeta",
+        "etiqueta": "Taller de verano 2027",
+        "titulo": "Proyecto Otto"
+      }
+    },
+    {
+      "id": "02-construi",
+      "plantilla": "escena",
+      "dur": 2.5,
+      "video": {
+        "archivo": "biblioteca/medios/2026-12_proyecto-otto/135230.mp4",
+        "desde": 71.0
+      },
+      "params": {
+        "encuadre": "tarjeta",
+        "titulo": "Construí tu robot"
+      }
+    },
+    {
+      "id": "03-programa",
+      "plantilla": "escena",
+      "dur": 2.5,
+      "video": {
+        "archivo": "biblioteca/medios/2026-12_proyecto-otto/135227.mp4",
+        "desde": 32.8
+      },
+      "params": {
+        "encuadre": "tarjeta",
+        "titulo": "Programalo con Arduino"
+      }
+    },
+    {
+      "id": "04-baile",
+      "plantilla": "escena",
+      "dur": 2.5,
+      "video": {
+        "archivo": "biblioteca/medios/2026-12_proyecto-otto/135233.mp4",
+        "desde": 10.3
+      },
+      "params": {
+        "encuadre": "tarjeta",
+        "titulo": "Hacelo bailar"
+      }
+    },
+    {
+      "id": "05-estilo",
+      "plantilla": "escena",
+      "dur": 2.5,
+      "video": {
+        "archivo": "biblioteca/medios/2026-12_proyecto-otto/135227.mp4",
+        "desde": 40.0
+      },
+      "params": {
+        "encuadre": "tarjeta",
+        "titulo": "Con tu propio estilo"
+      }
+    },
+    {
+      "id": "06-movimiento",
+      "plantilla": "placa",
+      "dur": 4,
+      "params": {
+        "fondo": "noche",
+        "etiqueta": "Este verano",
+        "titulo": "Transformá tus ideas en movimiento"
+      }
+    },
+    {
+      "id": "07-aula",
+      "plantilla": "escena",
+      "dur": 2.5,
+      "params": {
+        "imagen": "biblioteca/medios/2026-12_curso-ia-en-accion/135102.jpg",
+        "movimiento": "acercar",
+        "etiqueta": "En el IITA",
+        "titulo": "Clases presenciales"
+      },
+      "9x16": {
+        "enfoque": "50% 40%"
+      }
+    },
+    {
+      "id": "08-aula",
+      "plantilla": "escena",
+      "dur": 2.5,
+      "params": {
+        "imagen": "biblioteca/medios/2026-12_curso-ia-en-accion/135093.jpg",
+        "encuadre": "tarjeta",
+        "movimiento": "acercar",
+        "titulo": "Aprendés haciendo"
+      },
+      "9x16": {
+        "enfoque": "50% 55%"
+      }
+    },
+    {
+      "id": "09-info",
+      "plantilla": "placa",
+      "dur": 4.5,
+      "params": {
+        "fondo": "noche",
+        "etiqueta": "Desde los 11 años",
+        "titulo": "12 clases en enero y febrero"
+      }
+    },
+    {
+      "id": "10-horario",
+      "plantilla": "escena",
+      "dur": 4,
+      "video": {
+        "archivo": "biblioteca/medios/2026-12_proyecto-otto/135227.mp4",
+        "desde": 22.5
+      },
+      "params": {
+        "encuadre": "tarjeta",
+        "etiqueta": "Presencial · Sede Centro",
+        "titulo": "Miércoles y jueves, de 17 a 19:30 h"
+      }
+    },
+    {
+      "id": "11-cierre",
+      "plantilla": "cierre",
+      "dur": 5,
+      "params": {
+        "mensaje": "Inscripciones abiertas",
+        "redes": "WhatsApp 387 544-2676"
+      }
+    }
+  ],
+  "transiciones": [
+    {
+      "despues_de": "05-estilo"
+    }
+  ]
+}

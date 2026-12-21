@@ -69,7 +69,9 @@ Todos se dictan en Salta y en Jujuy. Los marcados «online» también se pueden 
 | Desarrollo de Aplicaciones con IA, LLMs & Agentes en Python (Academy, online) | Desde 14 | 3 meses | Agentes de IA, asistentes para WhatsApp y Telegram y sistemas que responden con los documentos propios de una empresa (RAG) | Python I |
 | Introducción a la Inteligencia Artificial (Academy, online) | Desde 14 | 3 meses | Entrenan modelos que reconocen imágenes y predicen datos, sin programar (Teachable Machine, Orange). Uso responsable de la IA | — |
 
-### Curso de verano que no figura en el sitio (equipo, 21/12/2026)
+### Talleres de verano que no figuran en el sitio (equipo, 21/12/2026)
+
+- **Proyecto Otto** (taller de verano 2027): cada estudiante construye y programa su propio robot Otto y lo hace bailar. Robótica, programación en C++ con Arduino, servomotores, sensores de ultrasonido, movimientos autónomos, coreografías al ritmo de su música y personalización del robot. Desde los 11 años. 12 clases en enero y febrero de 2027, miércoles y jueves de 17:00 a 19:30 h. Presencial en el IITA, Sede Centro. Frases del taller: «Construí, programá y dale vida a tu propio robot» y «Este verano, transformá tus ideas en movimiento». No publicar el precio. En la biblioteca hay videos de robots Otto bailando (`2026-12_proyecto-otto`).
 
 - **IA en acción**: curso de verano de 1 mes, presencial, para chicos (edades sin confirmar). Los alumnos crean con herramientas de IA: piensan la idea, escriben el prompt en ChatGPT y lo llevan a Whisk (imágenes y videos), a Suno (música) o a ElevenLabs (voces). Aprenden a usar la IA de forma responsable: qué pedirle y cómo pedírselo. En la biblioteca hay videos que hicieron los alumnos (`2026-12_curso-ia-en-accion`).
 
