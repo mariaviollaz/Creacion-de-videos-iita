@@ -1,6 +1,6 @@
 # Catálogo de la biblioteca de medios
 
-Generado por `herramientas/catalogar.py resumen` el 2026-12-18. No editar a mano: los datos se editan en `catalogo.json`.
+Generado por `herramientas/catalogar.py resumen` el 2026-12-21. No editar a mano: los datos se editan en `catalogo.json`.
 
 Autorización: **si** = se puede publicar; **pendiente** = falta confirmar autorización de imagen; **no** = no usar.
 
@@ -29,3 +29,13 @@ Autorización: **si** = se puede publicar; **pendiente** = falta confirmar autor
 | VID-20260703-WA0056.mp4 | video | horizontal 1024×576, 88 s | baja | pendiente | Robot de Rescue Line recorriendo la pista con rampa, obstáculos y la zona de rescate. Momentos: 38–56 s robot en la pista, cámara lejos; 64–68 s estudiantes de otros equipos en primer plano: no usar; 70–82 s robot en el piso alto, centrado; manos de jueces a la derecha |
 | VID-20260704-WA0223.mp4 | video | horizontal 848×478, 24 s | baja | no | Cancha de fútbol con público alrededor; estudiantes de otra delegación en primer plano. |
 | VID-20260725-WA0015.mp4 | video | horizontal 848×480, 22 s | baja | pendiente | Sala inmersiva con proyección de paisaje verde; integrantes de la delegación de espaldas y de perfil. |
+
+## 2026-12_curso-ia-en-accion
+
+| Archivo | Tipo | Formato | Calidad | Autorización | Descripción |
+|---|---|---|---|---|---|
+| 135080.mp4 | video | horizontal 848×478, 8 s | baja | si | Grabación de un monitor del aula con un video generado con IA por alumnos del curso de verano IA en acción: un gatito naranja juega y se revuelca en una cama. Momentos: 0–1.8 s cartel «labs.google» arriba a la izquierda: no usar; 1.8–8.4 s gatito jugando, limpio |
+| 135083.mp4 | video | horizontal 848×478, 11 s | baja | si | Grabación de un monitor del aula que reproduce un video generado con IA por alumnos del curso de verano IA en acción: un perro ovejero alemán juega con una pelota en un parque mientras una persona (también generada con IA) lo filma con el celular. Momentos: 0.3–11.2 s todo el clip sirve; se ven el borde del monitor y la barra del reproductor: acercar un poco |
+| 135093.jpg | foto | horizontal 1600×757 | media | si | Dos chicos de espaldas en las computadoras del aula del IITA, trabajando en un dibujo pixelado en pantalla. En la pared, recortes de diarios sobre robótica y RoboCup. No se ven caras. |
+| 135097.jpg | foto | horizontal 1599×899 | media | pendiente | Aula del IITA con un docente al frente y alumnos en notebooks y computadoras. En la proyección se ve Fusion 360 (diseño 3D). |
+| 135102.jpg | foto | vertical 757×1600 | media | si | Clase en el aula del IITA: en la proyección, la diapositiva «Bitwise Operations» (operaciones AND, OR, XOR y NOT con imágenes, visión artificial) con el logo del IITA. Alumnos de espaldas frente a sus notebooks. |

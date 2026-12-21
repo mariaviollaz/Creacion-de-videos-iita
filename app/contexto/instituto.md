@@ -13,6 +13,7 @@ Fuentes:
 - (sitio): sitio oficial iita.com.ar, consultado el 20/12/2026 (inicio, cursos, rutas, competencias y servicios).
 - (TDP): documento técnico del equipo para RoboCup 2026, en el Drive; ver `videos/2026-12-18_piloto-robocup-2026/brief.md`.
 - (becas): formularios y reglamento de las becas IITA – Fundación Lógica, en el Drive.
+- (equipo): lo que dijo una persona del equipo de comunicación, con la fecha.
 
 ## Identidad
 
@@ -22,6 +23,7 @@ Fuentes:
 - Dos programas: **IITA Kids**, de 6 a 13 años, e **IITA Academy**, de 14 años en adelante. (sitio)
 - Lema: **sin confirmar**. Candidato: «Una nueva forma de aprender» (presentación). El sitio usa «Formamos a los profesionales de la tecnología del futuro» y «Educación sin fronteras» (sitio). Si se usa cualquiera en pantalla, va a `datos_a_confirmar`.
 - Redes y sitio web: el sitio publica iita.com.ar, Instagram @iita_salta, Facebook IITASalta y YouTube @iita-tecnologia-aplicada (sitio). Falta que el instituto confirme cuál va en el cierre: si se escriben en pantalla, van a `datos_a_confirmar`.
+- WhatsApp para consultas e inscripciones: 387 544-2676 (equipo, 21/12/2026; se dio para el curso «IA en acción»).
 - Trato: usar **vos**, como el sitio («Aprendé», «Transformá», «Contactanos») (sitio). La confirmación formal está pendiente, pero no hace falta listarlo en `datos_a_confirmar`.
 
 ## Cómo son los cursos
@@ -66,6 +68,10 @@ Todos se dictan en Salta y en Jujuy. Los marcados «online» también se pueden 
 | Programación en Python II: Backend, APIs & Arquitectura (Academy, online) | Desde 14 | 3 meses | APIs con FastAPI, bases de datos y seguridad. Publican una API en GitHub para el portfolio | Python I |
 | Desarrollo de Aplicaciones con IA, LLMs & Agentes en Python (Academy, online) | Desde 14 | 3 meses | Agentes de IA, asistentes para WhatsApp y Telegram y sistemas que responden con los documentos propios de una empresa (RAG) | Python I |
 | Introducción a la Inteligencia Artificial (Academy, online) | Desde 14 | 3 meses | Entrenan modelos que reconocen imágenes y predicen datos, sin programar (Teachable Machine, Orange). Uso responsable de la IA | — |
+
+### Curso de verano que no figura en el sitio (equipo, 21/12/2026)
+
+- **IA en acción**: curso de verano de 1 mes, presencial, para chicos (edades sin confirmar). Los alumnos crean con herramientas de IA: piensan la idea, escriben el prompt en ChatGPT y lo llevan a Whisk (imágenes y videos), a Suno (música) o a ElevenLabs (voces). Aprenden a usar la IA de forma responsable: qué pedirle y cómo pedírselo. En la biblioteca hay videos que hicieron los alumnos (`2026-12_curso-ia-en-accion`).
 
 ### Negocios, automatización y marketing
 

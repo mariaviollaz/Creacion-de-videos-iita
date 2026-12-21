@@ -1,0 +1,111 @@
+{
+  "nombre": "curso-ia-en-accion",
+  "formatos": [
+    "9x16"
+  ],
+  "musica": {
+    "generar": {
+      "bpm": 116,
+      "semilla": 21
+    }
+  },
+  "escenas": [
+    {
+      "id": "01-gancho",
+      "plantilla": "escena",
+      "dur": 4,
+      "video": {
+        "archivo": "biblioteca/medios/2026-12_curso-ia-en-accion/135083.mp4",
+        "desde": 0.4,
+        "zoom": 1.2,
+        "enfoque": "50% 35%"
+      },
+      "params": {
+        "encuadre": "tarjeta",
+        "etiqueta": "Creado con IA por alumnos",
+        "titulo": "¿Real o inteligencia artificial?"
+      }
+    },
+    {
+      "id": "02-gatito",
+      "plantilla": "escena",
+      "dur": 4,
+      "video": {
+        "archivo": "biblioteca/medios/2026-12_curso-ia-en-accion/135080.mp4",
+        "desde": 2.0,
+        "zoom": 1.2,
+        "enfoque": "50% 30%"
+      },
+      "params": {
+        "encuadre": "tarjeta",
+        "etiqueta": "Creado con IA por alumnos",
+        "titulo": "De una idea a un video"
+      }
+    },
+    {
+      "id": "03-como",
+      "plantilla": "placa",
+      "dur": 4.5,
+      "params": {
+        "fondo": "noche",
+        "etiqueta": "Cómo lo hicieron",
+        "titulo": "Idea, prompt y creación",
+        "bajada": "Con ChatGPT, Whisk, Suno y ElevenLabs."
+      }
+    },
+    {
+      "id": "04-aula",
+      "plantilla": "escena",
+      "dur": 3.5,
+      "params": {
+        "imagen": "biblioteca/medios/2026-12_curso-ia-en-accion/135093.jpg",
+        "encuadre": "tarjeta",
+        "movimiento": "acercar",
+        "etiqueta": "En el aula",
+        "titulo": "Ellos hicieron todo"
+      },
+      "9x16": {
+        "enfoque": "50% 55%"
+      }
+    },
+    {
+      "id": "05-responsable",
+      "plantilla": "escena",
+      "dur": 3.5,
+      "params": {
+        "imagen": "biblioteca/medios/2026-12_curso-ia-en-accion/135102.jpg",
+        "movimiento": "alejar",
+        "etiqueta": "Uso responsable",
+        "titulo": "Qué pedirle a la IA y cómo"
+      },
+      "9x16": {
+        "enfoque": "50% 40%"
+      }
+    },
+    {
+      "id": "06-curso",
+      "plantilla": "placa",
+      "dur": 5,
+      "params": {
+        "fondo": "noche",
+        "etiqueta": "Curso de verano · Presencial",
+        "titulo": "IA en acción",
+        "bajada": "1 mes. Empieza la primera semana de enero."
+      }
+    },
+    {
+      "id": "07-cierre",
+      "plantilla": "cierre",
+      "dur": 5,
+      "params": {
+        "mensaje": "Inscripciones abiertas",
+        "redes": "WhatsApp 387 544-2676"
+      }
+    }
+  ],
+  "transiciones": [
+    {
+      "despues_de": "05-responsable"
+    }
+  ]
+}
