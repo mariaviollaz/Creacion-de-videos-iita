@@ -1,6 +1,7 @@
-# Guion: taller de verano «Proyecto Otto» (v1)
+# Guion: taller de verano «Proyecto Otto» (v2)
 
 Reel vertical 9:16 para Instagram y Facebook, 35 s. Sin locución: el ritmo lo dan los cortes de 2,5 s y la música.
+v2: cambios de la primera revisión de marca (tomas 4 y 5 distintas entre sí, más tiempo de lectura en 5, 9 y 10, horario con minutos).
 El armado está en `montaje.json` (se renderiza con `herramientas/montar.py`).
 
 | # | Dur. | Imagen | Etiqueta | Título | Bajada |
@@ -8,14 +9,14 @@ El armado está en `montaje.json` (se renderiza con `herramientas/montar.py`).
 | 1 | 2,5 s | Otto con saco bailando, primer plano (`135233.mp4`, desde 0,3 s) | Taller de verano 2027 | Proyecto Otto | — |
 | 2 | 2,5 s | Otto blanco caminando entre otros robots (`135230.mp4`, desde 71 s) | — | Construí tu robot | — |
 | 3 | 2,5 s | Otto de pelo naranja, paso cruzado (`135227.mp4`, desde 32,8 s) | — | Programalo con Arduino | — |
-| 4 | 2,5 s | Otto con saco entre luces de neón (`135233.mp4`, desde 10,3 s) | — | Hacelo bailar | — |
-| 5 | 2,5 s | Otto de pelo naranja, primer plano (`135227.mp4`, desde 40 s) | — | Con tu propio estilo | — |
+| 4 | 2,5 s | Otto con saco, primer plano entre luces de neón (`135233.mp4`, desde 5 s) | — | Hacelo bailar | — |
+| 5 | 2,8 s | Otto con saco, plano general con la luz de pie (`135233.mp4`, desde 10,3 s) | — | Con tu propio estilo | — |
 | — | | Transición de marca | | | |
-| 6 | 4 s | Placa azul noche | Este verano | Transformá tus ideas en movimiento | — |
+| 6 | 3,7 s | Placa azul noche | Este verano | Transformá tus ideas en movimiento | — |
 | 7 | 2,5 s | Clase con proyección (`135102.jpg`) | En el IITA | Clases presenciales | — |
 | 8 | 2,5 s | Dos chicos en las computadoras (`135093.jpg`) | — | Aprendés haciendo | — |
-| 9 | 4,5 s | Placa azul noche | Desde los 11 años | 12 clases en enero y febrero | — |
-| 10 | 4 s | Otto de pelo naranja caminando (`135227.mp4`, desde 22,5 s) | Presencial · Sede Centro | Miércoles y jueves, de 17 a 19:30 h | — |
+| 9 | 4 s | Placa azul noche | Desde los 11 años | 12 clases en enero y febrero | — |
+| 10 | 4,5 s | Otto de pelo naranja caminando (`135227.mp4`, desde 22,5 s) | Presencial · Sede Centro | Miércoles y jueves, de 17:00 a 19:30 h | — |
 | 11 | 5 s | Cierre de marca | | Inscripciones abiertas | WhatsApp 387 544-2676 |
 
 ## Datos y fuentes

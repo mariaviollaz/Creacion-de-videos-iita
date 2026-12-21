@@ -56,7 +56,7 @@
       "dur": 2.5,
       "video": {
         "archivo": "biblioteca/medios/2026-12_proyecto-otto/135233.mp4",
-        "desde": 10.3
+        "desde": 5.0
       },
       "params": {
         "encuadre": "tarjeta",
@@ -66,10 +66,10 @@
     {
       "id": "05-estilo",
       "plantilla": "escena",
-      "dur": 2.5,
+      "dur": 2.8,
       "video": {
-        "archivo": "biblioteca/medios/2026-12_proyecto-otto/135227.mp4",
-        "desde": 40.0
+        "archivo": "biblioteca/medios/2026-12_proyecto-otto/135233.mp4",
+        "desde": 10.3
       },
       "params": {
         "encuadre": "tarjeta",
@@ -79,7 +79,7 @@
     {
       "id": "06-movimiento",
       "plantilla": "placa",
-      "dur": 4,
+      "dur": 3.7,
       "params": {
         "fondo": "noche",
         "etiqueta": "Este verano",
@@ -117,7 +117,7 @@
     {
       "id": "09-info",
       "plantilla": "placa",
-      "dur": 4.5,
+      "dur": 4.0,
       "params": {
         "fondo": "noche",
         "etiqueta": "Desde los 11 años",
@@ -127,7 +127,7 @@
     {
       "id": "10-horario",
       "plantilla": "escena",
-      "dur": 4,
+      "dur": 4.5,
       "video": {
         "archivo": "biblioteca/medios/2026-12_proyecto-otto/135227.mp4",
         "desde": 22.5
@@ -135,7 +135,7 @@
       "params": {
         "encuadre": "tarjeta",
         "etiqueta": "Presencial · Sede Centro",
-        "titulo": "Miércoles y jueves, de 17 a 19:30 h"
+        "titulo": "Miércoles y jueves, de 17:00 a 19:30 h"
       }
     },
     {

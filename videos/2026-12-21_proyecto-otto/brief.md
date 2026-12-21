@@ -40,3 +40,4 @@ Fuente: texto del taller que pasó la persona, 21/12/2026.
 | Fecha | Versión | Qué cambió |
 |---|---|---|
 | 21/12/2026 | v1 | Reel 9:16 de 35 s para Instagram y Facebook |
+| 21/12/2026 | v2 | Cambios de la revisión de marca: tomas 4 y 5 distintas, más tiempo de lectura y horario «de 17:00 a 19:30 h». Siguen pendientes la música con licencia y las redes del cierre |
