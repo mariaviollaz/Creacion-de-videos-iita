@@ -9,9 +9,9 @@ El armado está en `montaje.json` (se renderiza con `herramientas/montar.py`).
 | 2 | 4 s | Video hecho con IA por alumnos: gatito en una cama (`135080.mp4`, desde 2 s) | Creado con IA por alumnos | De una idea a un video | — |
 | 3 | 4,5 s | Placa azul noche | Cómo lo hicieron | Idea, prompt y creación | Con ChatGPT, Whisk, Suno y ElevenLabs. |
 | 4 | 3,5 s | Dos chicos del curso en las computadoras (`135093.jpg`) | En el aula | Ellos hicieron todo | — |
-| 5 | 3,5 s | Clase con proyección (`135102.jpg`) | Uso responsable | Qué pedirle a la IA y cómo | — |
+| 5 | 3,5 s | Clase con proyección (`135102.jpg`) | Uso responsable | Qué y cómo pedirle a la IA | — |
 | — | | Transición de marca | | | |
-| 6 | 5 s | Placa azul noche | Curso de verano · Presencial | IA en acción | 1 mes. Empieza la primera semana de enero. |
+| 6 | 5 s | Placa azul noche | Curso de verano · Presencial | IA en acción | Un mes. Empieza la primera semana de enero. |
 | 7 | 5 s | Cierre de marca | | Inscripciones abiertas | WhatsApp 387 544-2676 |
 
 ## Datos y fuentes
