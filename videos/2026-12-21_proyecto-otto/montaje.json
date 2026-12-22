@@ -21,7 +21,8 @@
       "params": {
         "posicion": "abajo",
         "etiqueta": "Taller de verano 2027",
-        "titulo": "Proyecto Otto"
+        "titulo": "Proyecto Otto",
+        "marca": 0
       }
     },
     {
@@ -76,7 +77,7 @@
         "titulo": "Con tu propio estilo"
       },
       "9x16": {
-        "enfoque": "40% 50%"
+        "enfoque": "30% 50%"
       }
     },
     {
@@ -138,7 +139,8 @@
       "params": {
         "posicion": "abajo",
         "etiqueta": "Presencial · Sede Centro",
-        "titulo": "Miércoles y jueves, de 17:00 a 19:30 h"
+        "titulo": "Miércoles y jueves, de 17:00 a 19:30 h",
+        "marca": 0
       }
     },
     {

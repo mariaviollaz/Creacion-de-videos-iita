@@ -1034,7 +1034,7 @@
         "vertical"
       ],
       "personas": "una alumna de fondo, sin cara",
-      "menores": false,
+      "menores": true,
       "autorizacion": "si",
       "destacado": true,
       "momentos": [
@@ -1432,7 +1432,7 @@
         "caminar"
       ],
       "personas": "una alumna de fondo, sin cara; una mano al final",
-      "menores": false,
+      "menores": true,
       "autorizacion": "si",
       "destacado": false,
       "momentos": [

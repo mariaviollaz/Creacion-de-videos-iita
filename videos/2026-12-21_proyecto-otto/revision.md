@@ -53,3 +53,65 @@ Los tres se resuelven en el mismo render. Después hay que volver a correr `veri
 - **Fecha de publicación**: sigue en `[CONFIRMAR]` en el brief. Como las clases empiezan en enero, conviene publicarlo lo antes posible.
 - **Videos originales** de los robots, si la persona los tiene sin comprimir (ver la sugerencia sobre la ampliación).
 - **Aprobación final** de la persona: está pendiente en el guion.
+
+---
+
+# Revisión: taller de verano «Proyecto Otto» (v3, reel 9:16) · vuelta 2  ·  22/12/2026
+**Resultado:** CAMBIOS REQUERIDOS
+
+Vuelta 2 de 2. La v3 cambia casi todas las tomas por material de la carpeta de Drive «Proyecto otto». Volví a correr `verificar_video.py` (la hoja `trabajo/revision_9x16.jpg` ahora es la de la v3) y saqué cuadros a resolución completa en el primer y el último segundo, los cortes, la entrada de cada título, el barrido y el cierre (`trabajo/rev2/`). También hice recortes 1:1 de las tomas ampliadas, del logo sobre video y de los fondos donde podía haber caras.
+
+**Lo que se resolvió desde la vuelta 1:** el cambio 3 está corregido: «Con tu propio estilo» ahora se lee completo de 0:10,37 a 0:12,33, unos 2,0 s, que es el mínimo del manual. También se aplicaron las sugerencias: hay ocho tomas distintas sin repetir robot, `09-info` dura 4 s y `10-horario` 4,5 s, y el horario dice «de 17:00 a 19:30 h». Los cambios 1 y 2 (cierre y música) siguen pendientes de la persona.
+
+## Datos técnicos
+| Archivo | Destino | Duración | Resolución | Códec | Sonoridad | Pico real | Resultado |
+|---|---|---|---|---|---|---|---|
+| `salida/proyecto-otto-9x16.mp4` (v3) | reels | 35,0 s | 1080×1920, 30 fps | H.264 High, yuv420p, `+faststart`, CRF 18 (~1,8 Mb/s, poco porque el material de origen es blando) · AAC LC 48 kHz estéreo, ~208 kb/s | −14,1 LUFS | −1,3 dBTP | aprobado, sin ERROR |
+
+Ampliación de cada toma (manual, sección 11: máximo 120 %):
+
+| Escena | Toma | Origen | Encuadre | Ampliación |
+|---|---|---|---|---|
+| 1 (0:00–0:02,5) | `WA0046.mp4` | 478×850 | pantalla completa | **226 %** |
+| 2, 3, 5 y 7 | fotos `WA0066`, `WA0067`, `WA0082`, `WA0064` | 1600×747 | tarjeta | 83 % → 88 % con el acercamiento |
+| 4 y 8 | `WA0068.mp4`, `WA0070.mp4` | 848×478 | tarjeta | 127 % |
+| 10 (0:25,5–0:30) | `WA0045.mp4` | 478×850 | pantalla completa | **226 %** |
+
+## Control contra el manual (sección 13)
+- [x] `verificar_video.py` sin errores.
+- [x] Logo: en las escenas va el negativo (unos 108 px, de y = 272 a 380) y en el cierre va a color sobre blanco. No está deformado y tiene su área de respeto. En las escenas 1 y 10 queda sobre el video en lugar de sobre azul noche. Lo revisé cuadro a cuadro entre 0:00,6 y 0:02,4 y entre 0:25,8 y 0:29,5: siempre cae sobre el teclado o el gabinete oscuros, y «IITA» se lee bien. Ver la sugerencia 3.
+- [x] Colores, tipografías y firma: hay franja bajo cada título y bajo cada tarjeta, y un solo barrido de cuatro colores (0:12,33–0:13,3). No hay efectos, fuentes ni colores ajenos al manual. Las tomas nuevas tienen color parejo y luz de aula.
+- [x] Textos: no cambiaron respecto de la v2 y siguen correctos. Revisé las tildes («Construí», «Transformá», «Aprendés», «Miércoles», «años») y que «Programalo» y «Hacelo» van sin tilde. Cada dato coincide con el brief. En pantalla no hay precio ni `[CONFIRMAR]`. Cada imagen va con su título: el alumno armando con «Construí tu robot», el código de Arduino en pantalla con «Programalo con Arduino», el pájaro bailando con «Hacelo bailar» y los tres robots personalizados con «Con tu propio estilo».
+- [x] Subtítulos: **no aplica**. No hay locución, así que no hace falta `.srt`.
+- [x] Vertical: en las escenas a pantalla completa el texto va de y ≈ 1200 (etiqueta de la escena 10) a 1480, y la franja termina antes de y = 1500. En la tarjeta las caras quedan entre y = 840 y 1448. Arriba, en la escena 10, a veces entra la cabeza del robot (~y = 200), que no es ni texto ni cara.
+- [x] Gancho: Otto bailando a pantalla completa desde el cuadro 0, con el título legible desde 0,37 s. El video dura 35 s, dentro del rango de 20 a 45 s.
+- [x] Ritmo: todas las tomas se mueven. Los videos tienen movimiento propio y las fotos un acercamiento de 2,5–2,8 s. Las placas quedan quietas como máximo unos 3 s.
+- [ ] Audio: −14,1 LUFS y −1,3 dBTP, bien, pero **la música sigue siendo provisoria** (cambio 2).
+- [ ] **Autorización de imagen** de tres tomas con alumnos de frente (cambio 3).
+- [ ] **El cierre no tiene redes ni web** (cambio 1).
+- [x] Coherencia con el guion: están las 11 escenas con las tomas del guion v3 y sus duraciones (2,5 × 4 + 2,8 + 3,7 + 2,5 × 2 + 4 + 4,5 + 5 = 35 s). También están el barrido después de `05-estilo` y el cierre de marca.
+
+## Cambios requeridos (bloquean la publicación)
+1. [00:30.0–00:35.0] El cierre todavía no tiene redes ni web. Sigue pendiente de la persona, igual que en la vuelta 1 (cambio 1). (responsable: editor; el dato lo confirma la persona)
+2. [00:00.0–00:35.0] La música es provisoria y no hay comprobante de licencia en la carpeta. Sigue pendiente, igual que en la vuelta 1 (cambio 2). (responsable: editor; la biblioteca de música la elige la persona)
+3. [00:02.5–00:05.0], [00:16.5–00:19.0] y [00:19.0–00:21.5] Aparecen alumnos con la cara visible y la autorización sigue en `[CONFIRMAR]` en el brief: en la escena 2 un alumno con anteojos de frente (`WA0066`), en la 7 dos alumnos de frente (`WA0064`) y en la 8 una alumna de frente (`WA0070`). Son menores, y sin constancia no se publica (manual, sección 11, y CLAUDE.md). Los fondos están limpios: el reflejo del televisor en la 2, la cabeza detrás de la notebook en la 3 y la persona detrás del vidrio en la 8 no muestran caras. → Cuando llegue la constancia, sacar el `[CONFIRMAR]` del brief y pasar `autorizacion: "si"` en el catálogo. Si no llega, cambiar esas tres tomas por otras sin caras y con autorización en el catálogo: `WA0069.jpg` (manos armando la cabeza roja y blanca), `WA0060.mp4` de 0 a 2,5 s (Otto verde caminando en el aula, con la alumna de fondo sin cara, que revisé) y `WA0071.jpg` (manos encajando la cabeza). Así el video pierde a los chicos en el aula, por eso conviene conseguir la autorización. (responsable: la persona confirma; guionista y editor si hay que cambiar tomas)
+
+No encontré errores nuevos en la v3. Los tres cambios dependen de decisiones de la persona y se pueden resolver en un mismo render.
+
+## Sugerencias (no bloquean)
+1. **Ampliación al 226 % en las escenas 1 y 10** (la evaluación que se pidió):
+   - **Se nota.** En los recortes 1:1 de 0:01,5 y 0:27,5, los bordes de los sensores y de las piezas quedan blandos, con halos y bloques de compresión en la mesa y en la pared. Al lado, el pájaro de la escena 4 (127 %) se ve claramente más definido. En el teléfono parece un video de celular algo fuera de foco, pero no pixelado: el robot es grande, de colores planos y se mueve, y eso lo disimula. El texto y el logo no se ven afectados.
+   - **Con lo que hay no existe una solución mejor.** Pasarlas a la tarjeta no baja la ampliación (sigue en 226 %, porque se escala por el ancho) y además recorta el robot. Una toma horizontal a pantalla completa quedaría al 402 %. La única vertical con más resolución es la foto `WA0073.jpg`, que igual va al 145 %, es fija y repite el robot oso de la escena 5. Una ventana vertical más chica (608×1080, al 127 %) necesita una plantilla nueva y le quita fuerza al gancho.
+   - **Recomendación:** mantenerlo así y pedir los originales de `WA0046` y `WA0045`, enviados como documento o subidos al Drive sin pasar por WhatsApp. Con un original de 1080×1920 la ampliación baja al 100 % con solo reemplazar el archivo y volver a renderizar. Si la persona prefiere cumplir el 120 % sin esperar, la única salida es pasar las escenas 1 y 10 a tomas horizontales en la tarjeta (por ejemplo, `WA0060.mp4` al 127 %), pero se pierde el gancho a pantalla completa y no lo recomiendo. (editor; los archivos los manda la persona)
+2. [00:10.0–00:12.8] Por el acercamiento, la oreja izquierda del robot oso queda cortada unos 30 px contra el borde. → En `05-estilo`, cambiar `"9x16": {"enfoque": "40% 50%"}` por `"30% 50%"`. Así entran completos los tres robots, de la oreja del oso al pie del rosa. (editor)
+3. [00:00.0–00:02.5] y [00:25.5–00:30.0] Logo sobre video: el manual (sección 2) prevé sobre video solo el isotipo como marca de agua, arriba a la derecha. La plantilla `escena` pone el logo completo arriba a la izquierda, y además con `drop-shadow`. Esto ya se anotó en «IA en acción» y se resuelve en la plantilla. En este video se lee bien en todos los cuadros que revisé. Para cumplir el manual al pie de la letra sin tocar la plantilla, se puede poner `"marca": 0` en `01-gancho` y `10-horario`: el logo sigue presente en las otras seis escenas, en las dos placas y en el cierre. (motion; la regla la define la persona)
+4. Portada del reel: elegir el cuadro de 0:01,5 (Otto verde con «Taller de verano 2027 / Proyecto Otto»). El cuadro 0 no tiene título.
+5. Nombre del archivo: renombrarlo a `2026-12-21_proyecto-otto_9x16.mp4` al subirlo a la carpeta compartida (sección 12). (editor)
+6. Catálogo: `WA0046` y `WA0060` dicen «una alumna de fondo» pero tienen `menores: false`. No cambia nada en este video, porque no se ve la cara, pero conviene corregirlo para que el filtro de autorizaciones no falle en otros videos. (archivista)
+
+## Para validar con una persona
+- **Autorización de imagen** de los alumnos de las escenas 2, 7 y 8 (cambio 3). Si no llega, usar el plan B sin caras.
+- **Redes y web del cierre** (cambio 1) y **música con licencia** (cambio 2), igual que en la vuelta 1.
+- **Ampliación al 226 %** (sugerencia 1): o la persona manda los originales de `WA0046` y `WA0045`, o acepta explícitamente la excepción al manual para esta publicación. Ya que se piden, conviene probar también con `WA0079` y `WA0083`, los dos videos de más de 10 MB que el conector de Drive no dejó bajar.
+- **Fecha de publicación**: sigue en `[CONFIRMAR]` en el brief. Las clases empiezan en enero, así que conviene publicar cuanto antes.
+- **Aprobación final** de la persona: sigue pendiente en el guion. Esta fue la segunda vuelta de revisión: según el flujo, lo que quede abierto lo decide la persona.
