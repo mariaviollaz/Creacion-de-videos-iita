@@ -15,11 +15,11 @@
       "plantilla": "escena",
       "dur": 2.5,
       "video": {
-        "archivo": "biblioteca/medios/2026-12_proyecto-otto/135233.mp4",
-        "desde": 0.3
+        "archivo": "biblioteca/medios/2026-12_proyecto-otto/WA0046.mp4",
+        "desde": 5.0
       },
       "params": {
-        "encuadre": "tarjeta",
+        "posicion": "abajo",
         "etiqueta": "Taller de verano 2027",
         "titulo": "Proyecto Otto"
       }
@@ -28,26 +28,28 @@
       "id": "02-construi",
       "plantilla": "escena",
       "dur": 2.5,
-      "video": {
-        "archivo": "biblioteca/medios/2026-12_proyecto-otto/135230.mp4",
-        "desde": 71.0
-      },
       "params": {
+        "imagen": "biblioteca/medios/2026-12_proyecto-otto/WA0066.jpg",
         "encuadre": "tarjeta",
+        "movimiento": "acercar",
         "titulo": "Construí tu robot"
+      },
+      "9x16": {
+        "enfoque": "60% 50%"
       }
     },
     {
       "id": "03-programa",
       "plantilla": "escena",
       "dur": 2.5,
-      "video": {
-        "archivo": "biblioteca/medios/2026-12_proyecto-otto/135227.mp4",
-        "desde": 32.8
-      },
       "params": {
+        "imagen": "biblioteca/medios/2026-12_proyecto-otto/WA0067.jpg",
         "encuadre": "tarjeta",
+        "movimiento": "acercar",
         "titulo": "Programalo con Arduino"
+      },
+      "9x16": {
+        "enfoque": "55% 50%"
       }
     },
     {
@@ -55,8 +57,8 @@
       "plantilla": "escena",
       "dur": 2.5,
       "video": {
-        "archivo": "biblioteca/medios/2026-12_proyecto-otto/135233.mp4",
-        "desde": 5.0
+        "archivo": "biblioteca/medios/2026-12_proyecto-otto/WA0068.mp4",
+        "desde": 12.0
       },
       "params": {
         "encuadre": "tarjeta",
@@ -67,13 +69,14 @@
       "id": "05-estilo",
       "plantilla": "escena",
       "dur": 2.8,
-      "video": {
-        "archivo": "biblioteca/medios/2026-12_proyecto-otto/135233.mp4",
-        "desde": 10.3
-      },
       "params": {
+        "imagen": "biblioteca/medios/2026-12_proyecto-otto/WA0082.jpg",
         "encuadre": "tarjeta",
+        "movimiento": "acercar",
         "titulo": "Con tu propio estilo"
+      },
+      "9x16": {
+        "enfoque": "40% 50%"
       }
     },
     {
@@ -91,27 +94,27 @@
       "plantilla": "escena",
       "dur": 2.5,
       "params": {
-        "imagen": "biblioteca/medios/2026-12_curso-ia-en-accion/135102.jpg",
+        "imagen": "biblioteca/medios/2026-12_proyecto-otto/WA0064.jpg",
+        "encuadre": "tarjeta",
         "movimiento": "acercar",
         "etiqueta": "En el IITA",
         "titulo": "Clases presenciales"
       },
       "9x16": {
-        "enfoque": "50% 40%"
+        "enfoque": "40% 50%"
       }
     },
     {
       "id": "08-aula",
       "plantilla": "escena",
       "dur": 2.5,
-      "params": {
-        "imagen": "biblioteca/medios/2026-12_curso-ia-en-accion/135093.jpg",
-        "encuadre": "tarjeta",
-        "movimiento": "acercar",
-        "titulo": "Aprendés haciendo"
+      "video": {
+        "archivo": "biblioteca/medios/2026-12_proyecto-otto/WA0070.mp4",
+        "desde": 3.0
       },
-      "9x16": {
-        "enfoque": "50% 55%"
+      "params": {
+        "encuadre": "tarjeta",
+        "titulo": "Aprendés haciendo"
       }
     },
     {
@@ -129,11 +132,11 @@
       "plantilla": "escena",
       "dur": 4.5,
       "video": {
-        "archivo": "biblioteca/medios/2026-12_proyecto-otto/135227.mp4",
-        "desde": 22.5
+        "archivo": "biblioteca/medios/2026-12_proyecto-otto/WA0045.mp4",
+        "desde": 12.0
       },
       "params": {
-        "encuadre": "tarjeta",
+        "posicion": "abajo",
         "etiqueta": "Presencial · Sede Centro",
         "titulo": "Miércoles y jueves, de 17:00 a 19:30 h"
       }

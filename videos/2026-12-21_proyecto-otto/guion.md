@@ -1,22 +1,22 @@
-# Guion: taller de verano «Proyecto Otto» (v2)
+# Guion: taller de verano «Proyecto Otto» (v3)
 
 Reel vertical 9:16 para Instagram y Facebook, 35 s. Sin locución: el ritmo lo dan los cortes de 2,5 s y la música.
-v2: cambios de la primera revisión de marca (tomas 4 y 5 distintas entre sí, más tiempo de lectura en 5, 9 y 10, horario con minutos).
+v3: material de la carpeta de Drive «Proyecto otto»: fotos del aula de este taller en lugar de las del curso de IA, y robots de otros alumnos. Las tomas verticales van a pantalla completa; las horizontales, en la franja.
 El armado está en `montaje.json` (se renderiza con `herramientas/montar.py`).
 
 | # | Dur. | Imagen | Etiqueta | Título | Bajada |
 |---|---|---|---|---|---|
-| 1 | 2,5 s | Otto con saco bailando, primer plano (`135233.mp4`, desde 0,3 s) | Taller de verano 2027 | Proyecto Otto | — |
-| 2 | 2,5 s | Otto blanco caminando entre otros robots (`135230.mp4`, desde 71 s) | — | Construí tu robot | — |
-| 3 | 2,5 s | Otto de pelo naranja, paso cruzado (`135227.mp4`, desde 32,8 s) | — | Programalo con Arduino | — |
-| 4 | 2,5 s | Otto con saco, primer plano entre luces de neón (`135233.mp4`, desde 5 s) | — | Hacelo bailar | — |
-| 5 | 2,8 s | Otto con saco, plano general con la luz de pie (`135233.mp4`, desde 10,3 s) | — | Con tu propio estilo | — |
+| 1 | 2,5 s | Otto verde con corbata bailando de cerca, a pantalla completa (`WA0046.mp4`, desde 5 s) | Taller de verano 2027 | Proyecto Otto | — |
+| 2 | 2,5 s | Alumno armando un Otto, con los servomotores en la mesa (`WA0066.jpg`) | — | Construí tu robot | — |
+| 3 | 2,5 s | Manos en la notebook con el código de Arduino y un Otto verde conectado (`WA0067.jpg`) | — | Programalo con Arduino | — |
+| 4 | 2,5 s | Otto disfrazado de pájaro bailando (`WA0068.mp4`, desde 12 s) | — | Hacelo bailar | — |
+| 5 | 2,8 s | Los tres robots personalizados: oso, rojo y blanco, rosa con moño (`WA0082.jpg`) | — | Con tu propio estilo | — |
 | — | | Transición de marca | | | |
 | 6 | 3,7 s | Placa azul noche | Este verano | Transformá tus ideas en movimiento | — |
-| 7 | 2,5 s | Clase con proyección (`135102.jpg`) | En el IITA | Clases presenciales | — |
-| 8 | 2,5 s | Dos chicos en las computadoras (`135093.jpg`) | — | Aprendés haciendo | — |
+| 7 | 2,5 s | Dos alumnos con las piezas de un Otto naranja (`WA0064.jpg`) | En el IITA | Clases presenciales | — |
+| 8 | 2,5 s | Una alumna mira cómo camina su robot (`WA0070.mp4`, desde 3 s) | — | Aprendés haciendo | — |
 | 9 | 4 s | Placa azul noche | Desde los 11 años | 12 clases en enero y febrero | — |
-| 10 | 4,5 s | Otto de pelo naranja caminando (`135227.mp4`, desde 22,5 s) | Presencial · Sede Centro | Miércoles y jueves, de 17:00 a 19:30 h | — |
+| 10 | 4,5 s | Otto blanco y azul bailando de cerca, a pantalla completa (`WA0045.mp4`, desde 12 s) | Presencial · Sede Centro | Miércoles y jueves, de 17:00 a 19:30 h | — |
 | 11 | 5 s | Cierre de marca | | Inscripciones abiertas | WhatsApp 387 544-2676 |
 
 ## Datos y fuentes
@@ -25,6 +25,7 @@ Todos los datos salen del texto del taller que pasó la persona (21/12/2026). El
 ## Pendiente antes de publicar
 - [ ] Cambiar la música provisoria por una con licencia.
 - [ ] Cierre: la cuenta o la web del instituto (la misma decisión que en el video de IA en acción).
+- [ ] Autorización de imagen de los alumnos de las escenas 2, 7 y 8.
 - [ ] Aprobación final de la persona.
 
 ## Texto sugerido para la publicación
