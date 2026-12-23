@@ -7,7 +7,7 @@
       "dur": 5.0,
       "extension": {"arriba": 360, "abajo": 300, "color": "#0F243E", "modo_arriba": "color", "fundido": 240},
       "camara": {"desde": {"ancho": 1122, "centro": [561, 667]},
-                 "hasta": {"ancho": 1040, "centro": [561, 700]}},
+                 "hasta": {"ancho": 1050, "centro": [561, 700]}},
       "efectos": [
         {"tipo": "deslizar", "inicio": 0.5, "dur": 2.1, "desde": [0, 130],
          "capa": [[221, 620], [222.5, 612], [227, 606], [233, 601.5], [241, 600], [864, 562], [874, 564],
@@ -20,7 +20,7 @@
         {"tipo": "titilar", "zona": [0, 0, 212, 820], "umbral": 0.7, "intensidad": 0.7, "velocidad": 0.7},
         {"tipo": "titilar", "zona": [212, 0, 460, 535], "umbral": 0.7, "intensidad": 0.7, "velocidad": 0.7},
         {"tipo": "destello", "zona": [50, 860, 1110, 1270], "color": "naranja", "inicio": 0.15, "dur": 1.5,
-         "angulo": 25, "ancho": 80, "intensidad": 0.4}
+         "angulo": 25, "ancho": 45, "intensidad": 0.2, "tono": "#FFD08A"}
       ]
     },
     {
@@ -29,10 +29,10 @@
       "dur": 5.0,
       "extension": {"arriba": 260, "abajo": 560, "color": "#112B4E", "modo_arriba": "color", "modo_abajo": "color", "fundido": 140},
       "camara": {"desde": {"ancho": 1122, "centro": [561, 777]},
-                 "hasta": {"ancho": 1030, "centro": [600, 735]}},
+                 "hasta": {"ancho": 1050, "centro": [595, 735]}},
       "efectos": [
-        {"tipo": "led", "centro": [725, 648], "radio": 11, "color": "#5FA8FF", "encendido": 0.55, "intensidad": 0.75},
-        {"tipo": "led", "centro": [571, 612], "radio": 10, "color": "#FFE2B0", "encendido": 0.75, "intensidad": 0.6},
+        {"tipo": "led", "centro": [725, 648], "radio": 11, "color": "#5FA8FF", "encendido": 1.0, "intensidad": 0.75},
+        {"tipo": "led", "centro": [571, 612], "radio": 10, "color": "#FFE2B0", "encendido": 1.2, "intensidad": 0.6},
         {"tipo": "titilar", "zona": [800, 0, 960, 240], "umbral": 0.72, "intensidad": 0.6, "velocidad": 0.8},
         {"tipo": "trazos", "color": "#8FB8FF", "opacidad": 0.18, "grosor": 2, "inicio": 0.9, "dur": 2.2,
          "lineas": [
@@ -46,22 +46,22 @@
     {
       "id": "regalo",
       "imagen": "biblioteca/medios/2026-12_navidad-gift-card/regalo-caja-y-sobre.png",
-      "dur": 7.0,
+      "dur": 7.4,
       "extension": {"arriba": 360, "abajo": 300, "color": "#0F243E", "modo_arriba": "color", "fundido": 260},
       "camara": {"desde": {"ancho": 1122, "centro": [561, 667]},
                  "hasta": {"ancho": 1050, "centro": [590, 720]}},
       "efectos": [
         {"tipo": "titilar", "zona": [0, 0, 440, 1000], "umbral": 0.7, "intensidad": 0.7, "velocidad": 0.7},
-        {"tipo": "titilar", "zona": [880, 180, 1122, 760], "umbral": 0.6, "intensidad": 0.5, "velocidad": 0.6},
+        {"tipo": "titilar", "zona": [900, 640, 1122, 760], "umbral": 0.6, "intensidad": 0.5, "velocidad": 0.6},
         {"tipo": "estela", "zona": [600, 380, 1122, 720], "umbral": 0.5, "inicio": 0.3, "dur": 2.6,
          "desde_x": 1122, "hasta_x": 600, "ancho": 90, "intensidad": 0.55},
-        {"tipo": "resplandor", "forma": "linea", "de": [95, 797], "a": [612, 797], "grosor": 6,
-         "color": "#FFC77A", "intensidad": 0.6, "inicio": 0.6, "subida": 1.6, "pulso": 0.08},
+        {"tipo": "resplandor", "forma": "linea", "de": [445, 797], "a": [612, 797], "grosor": 6,
+         "color": "#FFC77A", "intensidad": 0.45, "inicio": 0.6, "subida": 1.6, "pulso": 0.08},
         {"tipo": "resplandor", "centro": [330, 640], "radio": [400, 260], "color": "#FFB45E",
-         "intensidad": 0.28, "inicio": 0.4, "subida": 2.0, "pulso": 0.06},
+         "intensidad": 0.2, "inicio": 0.4, "subida": 2.0, "pulso": 0.06},
         {"tipo": "destello", "zona": [30, 500, 660, 1190], "color": "naranja", "inicio": 0.9, "dur": 1.5,
-         "angulo": 30, "ancho": 80, "intensidad": 0.4},
-        {"tipo": "desenfocar", "inicio": 3.0, "dur": 0.7, "radio": 10, "oscurecer": 0.38}
+         "angulo": 30, "ancho": 45, "intensidad": 0.2, "tono": "#FFD08A"},
+        {"tipo": "desenfocar", "inicio": 3.4, "dur": 0.7, "radio": 10, "oscurecer": 0.38}
       ]
     },
     {

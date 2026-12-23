@@ -1,0 +1,9 @@
+Música del video 2026-12-23_navidad-gift-card (versión provisoria)
+
+Obra: «Noche de paz» («Stille Nacht»), de Franz Xaver Gruber (música, 1818) y Joseph Mohr (letra, que no se usa).
+Derechos de la obra: dominio público (los autores murieron en 1863 y 1848).
+Grabación: propia, sintetizada en el estudio con herramientas/musica_provisoria.py --estilo navidad
+(piano y campanitas, sin voz, sin muestras de terceros). No tiene derechos de terceros.
+
+Estado: provisoria. Sirve para publicar, pero suena sintética. Si el instituto elige un piano grabado
+con licencia, reemplazar este archivo por el comprobante o el enlace de esa licencia.

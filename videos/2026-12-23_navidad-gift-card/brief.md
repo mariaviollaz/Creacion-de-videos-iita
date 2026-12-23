@@ -41,3 +41,5 @@ Textos tal cual los pidió la persona (23/12/2026):
 | Fecha | Versión | Qué cambió |
 |---|---|---|
 | 23/12/2026 | brief | Pedido de la persona con textos y escenas |
+| 23/12/2026 | v1 | Primer render: 24,8 s. Revisión vuelta 1: cambios requeridos (la luz de la tapa pasaba por delante del moño y el trazo de la derecha titilaba en perlas) |
+| 23/12/2026 | v2 | Correcciones de la revisión: luz de la tapa recortada, titilar fuera del trazo, brillos más suaves, LED después del fundido, textos que salen antes de cada fundido, escena 3 más larga y entrada de la tarjeta más contenida. 25 s |
