@@ -7,7 +7,7 @@ biblioteca de música que elija el instituto (ver la sección 10 (Audio) del man
 
 Uso:
   python3 herramientas/musica_provisoria.py --out musica.wav --dur 32 [--bpm 120]
-          [--golpes 0,22] [--final 26.5] [--semilla 7]
+          [--golpes 0,22] [--final 26.5] [--semilla 7] [--estilo electronica|navidad]
 
   --golpes   segundos donde cae un golpe (impacto grave + platillo). Antes de cada golpe
              que no sea el 0 hay una subida de ruido. Usarlo en los cortes con transición.
@@ -18,6 +18,10 @@ Estilo: electrónica luminosa y prolija (La menor: Am–F–C–G), con bombo en
 platillos en contratiempo, bajo pulsado y arpegio de plucks. Todo se sintetiza con numpy
 y se mezcla con filtros de FFmpeg. El resultado sale a −14 LUFS aprox.; montar.py lo
 vuelve a normalizar junto con el video.
+
+  --estilo navidad   piano y campanitas suaves, sin batería: «Noche de paz» (Franz Gruber, 1818,
+                     dominio público) en 3/4. El tempo se ajusta para que el acorde final caiga en
+                     --final (el cierre). Los golpes no se usan.
 """
 import argparse
 import subprocess
@@ -73,6 +77,132 @@ def sierra(f, t, armonicos=10, fase=0.0):
     return s
 
 
+# ---------------------------------------------------------------- estilo navidad
+
+NOCHE_DE_PAZ = [  # (compás, [(nota MIDI en Do mayor, negras)], acorde)
+    ("intro", [], "C"),
+    (1, [(67, 1.5), (69, 0.5), (67, 1)], "C"), (2, [(64, 3)], "C"),
+    (3, [(67, 1.5), (69, 0.5), (67, 1)], "C"), (4, [(64, 3)], "C"),
+    (5, [(74, 2), (74, 1)], "G7"), (6, [(71, 3)], "G7"),
+    (7, [(72, 2), (72, 1)], "C"), (8, [(67, 3)], "C"),
+    (21, [(72, 1.5), (67, 0.5), (64, 1)], "C"), (22, [(67, 1.5), (65, 0.5), (62, 1)], "G7"),
+    (23, [(60, 3)], "C"), ("fin", [], "C"),
+]
+ACORDES = {"C": (48, 55, 64, [60, 64, 67]), "G7": (43, 50, 59, [59, 62, 65])}  # raíz, quinta, décima, pad
+
+
+def piano(f, largo, vel, rng):
+    """Nota de piano sintetizada: parciales levemente inarmónicos, dos cuerdas por nota y doble caída."""
+    t = np.arange(int(largo * SR)) / SR
+    tau = 2.6 * (261.6 / f) ** 0.45
+    s = np.zeros_like(t)
+    for n in range(1, 11):
+        fn = n * f * np.sqrt(1 + 0.00035 * n * n)
+        if fn > 12000:
+            break
+        amp = n ** -1.45 * np.exp(-(n - 1) * 0.22 * (1 - vel))
+        tn = tau / (1 + 0.55 * (n - 1))
+        env = 0.55 * np.exp(-t / (tn / 7)) + 0.45 * np.exp(-t / tn)
+        for cents in (-0.9, 0.9):
+            s += 0.5 * amp * env * np.sin(2 * np.pi * fn * 2 ** (cents / 1200) * t + rng.uniform(0, 6.28))
+    martillo = rng.standard_normal(len(t)) * np.exp(-t / 0.004) * 0.02
+    return (s + martillo) * np.minimum(1, t / 0.002) * vel
+
+
+def campanita(f, rng, vel=1.0):
+    """Celesta o glockenspiel suave: modos de una barra metálica que se apagan rápido."""
+    t = np.arange(int(2.2 * SR)) / SR
+    s = (np.sin(2 * np.pi * f * t) * np.exp(-t / 0.9) + 0.32 * np.sin(2 * np.pi * 2.76 * f * t) * np.exp(-t / 0.22)
+         + 0.12 * np.sin(2 * np.pi * 5.4 * f * t) * np.exp(-t / 0.08))
+    return s * np.minimum(1, t / 0.0015) * vel
+
+
+def reverb(x, rng, rt60=2.3, mezcla=0.3):
+    """Reverberación por convolución con una respuesta sintética (ruido que decae), estéreo."""
+    largo = int(rt60 * 1.3 * SR)
+    t = np.arange(largo) / SR
+    salida = np.zeros((2, x.shape[1] + largo))
+    for c in range(2):
+        ir = rng.standard_normal(largo) * np.exp(-6.9 * t / rt60)
+        ir = np.convolve(ir, np.ones(6) / 6, mode="same")       # más oscura
+        ir[: int(0.012 * SR)] = 0                              # predelay
+        ir /= np.sqrt((ir ** 2).sum())
+        m = 1 << int(np.ceil(np.log2(x.shape[1] + largo)))
+        mono = x.mean(0)
+        salida[c] = np.fft.irfft(np.fft.rfft(mono, m) * np.fft.rfft(ir, m), m)[: x.shape[1] + largo]
+    seco = np.pad(x, ((0, 0), (0, largo)))
+    return seco * (1 - mezcla * 0.5) + salida * mezcla * 2.2
+
+
+def navidad(a):
+    rng = np.random.default_rng(a.semilla)
+    compases_hasta_final = 11                       # intro + 8 + 2 compases de cadencia
+    if a.final is not None and a.final > 10:
+        compas = a.final / compases_hasta_final
+    else:
+        compas = a.dur / (compases_hasta_final + 2)
+    compas = min(max(compas, 1.6), 2.4)
+    negra = compas / 3
+    T = 2                                           # transporte: Re mayor, más luminoso
+    n = int((a.dur + 1) * SR)
+    mano_der, mano_izq, brillo = (np.zeros((2, n)) for _ in range(3))
+    for i, (num, notas, acorde) in enumerate(NOCHE_DE_PAZ):
+        ini = i * compas
+        if ini >= a.dur:
+            break
+        raiz, quinta, decima, pad = ACORDES[acorde]
+        ultimo = num == "fin" or num == 23
+        # Mano izquierda: acorde quebrado en corcheas (raíz, quinta, décima, quinta, décima, quinta)
+        if num != "fin":
+            patron = [raiz, quinta, decima, quinta, decima if acorde == "C" else decima + 6, quinta]
+            for k, nota in enumerate(patron if not ultimo else patron[:1] + [quinta, decima]):
+                largo = (compas - k * negra / 2) + 0.8
+                v = (0.32 if k == 0 else 0.22) * (0.9 if ultimo else 1)
+                pegar(mano_izq, ini + k * negra / 2, piano(hz(nota + T), largo, v, rng), -0.25 + 0.1 * (k % 3))
+        # Melodía
+        b = 0.0
+        for j, (nota, negras) in enumerate(notas):
+            largo = negras * negra + (2.8 if ultimo else 0.35)
+            v = 0.62 if negras >= 1 else 0.52
+            pegar(mano_der, ini + b * negra, piano(hz(nota + T), largo, v, rng), 0.15)
+            # campanita una octava arriba, suave, en la segunda frase y en la cadencia
+            if isinstance(num, int) and num >= 5:
+                pegar(brillo, ini + b * negra, campanita(hz(nota + 24 + T), rng, 0.12), 0.35)
+            b += negras
+        if num == "intro":
+            for k, nota in enumerate([79, 76, 72, 67]):             # campanitas que bajan
+                pegar(brillo, ini + k * negra * 0.75, campanita(hz(nota + 12 + T), rng, 0.2), 0.4 - 0.25 * k)
+        if num == 23:
+            for k, nota in enumerate([72, 76, 79, 84]):             # acorde final arpegiado arriba
+                pegar(brillo, ini + 0.15 + k * 0.11, campanita(hz(nota + 12 + T), rng, 0.15), -0.3 + 0.2 * k)
+    # Colchón muy suave de cuerdas (senos con trémolo lento) para dar calidez
+    cuerdas = np.zeros((2, n))
+    for i, (num, notas, acorde) in enumerate(NOCHE_DE_PAZ):
+        ini = i * compas
+        if ini >= a.dur:
+            break
+        largo = compas + (3.5 if num in (23, "fin") else 0.5)
+        t = np.arange(int(largo * SR)) / SR
+        env = np.minimum(1, t / 0.6) * np.minimum(1, np.maximum(0, (largo - t) / 0.5))
+        for nota in ACORDES[acorde][3]:
+            f = hz(nota + T)
+            tono = sum(np.sin(2 * np.pi * f * k * t * (1 + 0.0012 * np.sin(2 * np.pi * 0.25 * t))) / k ** 2
+                       for k in (1, 2, 3))
+            pegar(cuerdas, ini, 0.022 * env * tono, rng.uniform(-0.5, 0.5))
+    mezcla = mano_der * 1.0 + mano_izq * 0.9 + brillo * 1.0 + cuerdas
+    mezcla = reverb(mezcla, rng)[:, :n]
+    with tempfile.TemporaryDirectory() as tmp:
+        crudo = Path(tmp) / "crudo.wav"
+        guardar(crudo, mezcla / (np.abs(mezcla).max() + 1e-9) * 0.8)
+        r = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(crudo), "-af",
+                            "highpass=f=45,lowpass=f=11000,acompressor=threshold=0.3:ratio=2:attack=20:release=200,"
+                            "loudnorm=I=-14:TP=-1.5:LRA=11,alimiter=limit=0.85:level=false",
+                            "-ar", "48000", "-ac", "2", "-t", str(a.dur), a.out], capture_output=True, text=True)
+        if r.returncode != 0:
+            sys.exit(r.stderr)
+    print(f"{a.out}  ({a.dur:.1f} s, «Noche de paz» en piano, compás de {compas:.2f} s, provisoria)")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", required=True)
@@ -81,7 +211,10 @@ def main():
     ap.add_argument("--golpes", default="0")
     ap.add_argument("--final", type=float)
     ap.add_argument("--semilla", type=int, default=1)
+    ap.add_argument("--estilo", choices=["electronica", "navidad"], default="electronica")
     a = ap.parse_args()
+    if a.estilo == "navidad":
+        return navidad(a)
 
     rng = np.random.default_rng(a.semilla)
     n = int(a.dur * SR)

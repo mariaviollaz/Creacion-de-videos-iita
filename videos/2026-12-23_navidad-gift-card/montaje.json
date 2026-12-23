@@ -1,0 +1,35 @@
+{
+  "nombre": "2026-12-23_navidad-gift-card",
+  "formatos": ["9x16"],
+  "musica": {"generar": {"estilo": "navidad", "semilla": 3}},
+  "escenas": [
+    {"id": "01-sobre", "plantilla": "frase", "dur": 5.0,
+     "video": {"archivo": "videos/2026-12-23_navidad-gift-card/trabajo/fondos/sobre.mp4"},
+     "params": {"antetitulo": "Esta Navidad…", "titulo": "Sorprendelos con un regalo diferente.",
+                "posicion": "arriba", "entra": 0.6, "paso": 0.9, "sale": 3.9}},
+    {"id": "02-robot", "plantilla": "frase", "dur": 5.0,
+     "video": {"archivo": "videos/2026-12-23_navidad-gift-card/trabajo/fondos/robot.mp4"},
+     "params": {"titulo": "Regalales la oportunidad de imaginar, crear y descubrir.",
+                "posicion": "abajo", "entra": 0.9, "sale": 4.0}},
+    {"id": "03-regalo", "plantilla": "frase", "dur": 3.2,
+     "video": {"archivo": "videos/2026-12-23_navidad-gift-card/trabajo/fondos/regalo.mp4"},
+     "params": {"titulo": "Esta Navidad, regalá futuro.", "posicion": "arriba", "entra": 0.7, "sale": 2.6}},
+    {"id": "04-tarjeta", "plantilla": "tarjeta-regalo", "dur": 3.8,
+     "video": {"archivo": "videos/2026-12-23_navidad-gift-card/trabajo/fondos/regalo.mp4", "desde": 3.2},
+     "params": {"titulo": "GIFT CARD IITA", "bajada": "Talleres de Verano 2027", "entra": 0.1}},
+    {"id": "05-placa", "plantilla": "frase", "dur": 5.6,
+     "video": {"archivo": "videos/2026-12-23_navidad-gift-card/trabajo/fondos/luces.mp4"},
+     "params": {"marca": 1, "antetitulo": "Promoción especial de Navidad", "titulo": "Elegí un taller.",
+                "bajada": "Nosotros lo convertimos en un regalo especial.", "posicion": "centro",
+                "velo": "fuerte", "entra": 0.9, "paso": 0.6, "sale": 4.4}},
+    {"id": "06-cierre", "plantilla": "cierre", "dur": 5.0,
+     "params": {"mensaje": "Solicitá tu Gift Card", "redes": "WhatsApp: +54 9 387 544-2676",
+                "web": "Sedes Centro y San Lorenzo Chico."}}
+  ],
+  "fundidos": [
+    {"despues_de": "01-sobre", "dur": 0.7},
+    {"despues_de": "02-robot", "dur": 0.7},
+    {"despues_de": "04-tarjeta", "dur": 0.8},
+    {"despues_de": "05-placa", "dur": 0.6}
+  ]
+}

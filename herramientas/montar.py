@@ -25,8 +25,15 @@ repositorio. Ejemplo mínimo:
        "params": {"encuadre": "tarjeta", "titulo": "…"}},
       {"id": "cierre", "plantilla": "cierre", "dur": 4.5, "params": {"mensaje": "…"}}
     ],
-    "transiciones": [{"despues_de": "robot"}]                  // barrido de marca en ese corte
+    "transiciones": [{"despues_de": "robot"}],                 // barrido de marca en ese corte
+    "fundidos": [{"despues_de": "gancho", "dur": 0.6}]         // fundido encadenado a la escena siguiente
   }
+
+Fundidos: la escena siguiente empieza "dur" segundos antes de que termine la anterior y se
+funden entre sí, así que el video dura la suma de las escenas menos la de los fundidos. El
+manual pide corte directo entre tomas: usarlos solo cuando el pedido lo justifica (un video
+emotivo o de campaña) y dejarlo anotado en el guion. Dentro de cada escena, que el texto entre
+después del fundido y salga antes del siguiente.
 
 Escenas con "video": el clip va debajo de la plantilla. En 9:16 y 1:1 con encuadre=tarjeta,
 el clip ocupa la tarjeta (franja 16:9 a lo ancho); si no, ocupa toda la pantalla y la
@@ -170,12 +177,20 @@ def medir_lufs(wav):
     return json.loads(txt[txt.rindex("{"): txt.rindex("}") + 1])
 
 
-def tiempos_de_corte(escenas):
-    fin, t = {}, 0.0
-    for e in escenas:
-        t += float(e["dur"])
-        fin[e["id"]] = t
-    return fin
+def linea_de_tiempo(montaje):
+    """Inicio de cada escena en el video final, momento de cada corte (el medio del fundido, si hay)
+    y duración total, teniendo en cuenta los fundidos."""
+    escenas = montaje["escenas"]
+    fundido = {f["despues_de"]: float(f.get("dur", 0.6)) for f in montaje.get("fundidos", [])}
+    inicio, corte, t = {}, {}, 0.0
+    for i, e in enumerate(escenas):
+        inicio[e["id"]] = t
+        if i < len(escenas) - 1:
+            d = fundido.get(e["id"], 0.0)
+            t += float(e["dur"]) - d
+            corte[e["id"]] = t + d / 2
+    total = t + float(escenas[-1]["dur"])
+    return inicio, corte, total, fundido
 
 
 def preparar_musica(montaje, total, carpeta):
@@ -191,13 +206,15 @@ def preparar_musica(montaje, total, carpeta):
         g = m.get("generar", {})
         origen = str(carpeta / "musica-generada.wav")
         escenas = montaje["escenas"]
-        cortes = tiempos_de_corte(escenas)
+        inicio, cortes, _, _ = linea_de_tiempo(montaje)
         golpes = [0.0] + [cortes[tr["despues_de"]] for tr in montaje.get("transiciones", [])]
         cmd = [sys.executable, str(RAIZ / "herramientas/musica_provisoria.py"), "--out", origen,
                "--dur", str(total + 1), "--bpm", str(g.get("bpm", 120)), "--semilla", str(g.get("semilla", 1)),
                "--golpes", ",".join(f"{x:g}" for x in golpes)]
         if escenas[-1].get("plantilla") == "cierre":
-            cmd += ["--final", f"{total - float(escenas[-1]['dur']):g}"]
+            cmd += ["--final", f"{inicio[escenas[-1]['id']]:g}"]
+        if g.get("estilo"):
+            cmd += ["--estilo", g["estilo"]]
         correr(cmd)
     salida_fade = max(0.0, total - 1.8)
     tmp = carpeta / "musica-cortada.wav"
@@ -242,12 +259,31 @@ def armar(montaje, carpeta_montaje, formato, previa, hilos):
         return out
 
     # Unir las escenas
-    lista = trabajo / "lista.txt"
-    lista.write_text("".join(f"file '{p}'\n" for p in partes))
     unido = trabajo / "unido.mp4"
-    correr(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(lista), "-c", "copy",
-            str(unido)])
-    total = sum(float(e["dur"]) for e in escenas)
+    _, cortes, total, fundido = linea_de_tiempo(montaje)
+    if not fundido:
+        lista = trabajo / "lista.txt"
+        lista.write_text("".join(f"file '{p}'\n" for p in partes))
+        correr(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(lista), "-c", "copy",
+                str(unido)])
+    else:
+        entradas_u, filtros_u = [], []
+        for i, p in enumerate(partes):
+            entradas_u += ["-i", str(p)]
+            filtros_u.append(f"[{i}:v]fps={FPS},format=yuv420p,setsar=1,settb=AVTB,setpts=PTS-STARTPTS[s{i}]")
+        actual, t = "s0", float(escenas[0]["dur"])
+        for i in range(1, len(partes)):
+            d = fundido.get(escenas[i - 1]["id"], 0.0)
+            if d > 0:
+                filtros_u.append(f"[{actual}][s{i}]xfade=transition=fade:duration={d}:offset={t - d:.4f}[c{i}]")
+                t += float(escenas[i]["dur"]) - d
+            else:
+                filtros_u.append(f"[{actual}][s{i}]concat=n=2:v=1:a=0[c{i}]")
+                t += float(escenas[i]["dur"])
+            actual = f"c{i}"
+        correr(["ffmpeg", "-y", "-loglevel", "error", *entradas_u, "-filter_complex", ";".join(filtros_u),
+                "-map", f"[{actual}]", "-t", f"{total:.4f}", "-c:v", "libx264", "-preset", "slow", "-crf", "14",
+                "-pix_fmt", "yuv420p", "-r", str(FPS), str(unido)])
 
     # Transiciones de marca en los cortes indicados
     entradas, filtros, ultimo = ["-i", str(unido)], [], "0:v"
@@ -255,9 +291,8 @@ def armar(montaje, carpeta_montaje, formato, previa, hilos):
     if trans:
         mov = trabajo / "transicion.mov"
         render_plantilla("transicion", mov, formato, 1, {}, alpha=True)
-        inicio = tiempos_de_corte(escenas)
         for i, tr in enumerate(trans):
-            corte = inicio[tr["despues_de"]]
+            corte = cortes[tr["despues_de"]]
             entradas += ["-i", str(mov)]
             filtros.append(f"[{i + 1}:v]setpts=PTS-STARTPTS+{corte - CORTE_TRANSICION}/TB[t{i}]")
             filtros.append(f"[{ultimo}][t{i}]overlay=eof_action=pass[v{i}]")
@@ -297,6 +332,9 @@ def main():
     ids = [e["id"] for e in montaje["escenas"]]
     if len(ids) != len(set(ids)):
         sys.exit("Hay escenas con el mismo id.")
+    for x in montaje.get("transiciones", []) + montaje.get("fundidos", []):
+        if x["despues_de"] not in ids[:-1]:
+            sys.exit(f"Transición o fundido después de una escena que no existe (o de la última): {x['despues_de']}")
     for e in montaje["escenas"]:
         for k in ("imagen",):
             v = e.get("params", {}).get(k)

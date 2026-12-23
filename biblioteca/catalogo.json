@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-22 00:53",
+  "actualizado": "2026-12-23 01:33",
   "archivos": {
     "2026-06-robots-low-battery-messi-whatsapp-image-2026-06-22-at-5-02-42-pm-jpeg": {
       "descripcion": "Dos estudiantes sostienen los robots de fútbol con ruedas omnidireccionales, al aire libre.",
@@ -701,6 +701,107 @@
       "orientacion": "vertical",
       "calidad": "media",
       "miniatura": "biblioteca/miniaturas/2026-12-curso-ia-en-accion-135102-jpg.jpg"
+    },
+    "2026-12-navidad-gift-card-chico-con-robot-png": {
+      "descripcion": "Un chico sonríe frente a un robot de ruedas con sensor de ultrasonido y LED encendidos; aula con árbol de Navidad y regalos de fondo. Abajo, panel azul con curvas naranjas pensado para texto.",
+      "etiquetas": [
+        "navidad",
+        "robótica",
+        "robot",
+        "chico",
+        "aula",
+        "alegría"
+      ],
+      "personas": "un chico en primer plano; personas lejanas desenfocadas",
+      "menores": true,
+      "autorizacion": "pendiente",
+      "destacado": false,
+      "momentos": [],
+      "drive_id": "",
+      "notas": "Imagen enviada por la persona el 23/12/2026 para la campaña de Navidad (Gift Card). Convertida de WEBP a PNG. Origen y derechos de uso: [CONFIRMAR]. Parece generada con IA: si el chico no es una persona real, no hace falta autorización de imagen, pero confirmarlo.",
+      "usado_en": [
+        "2026-12-23_navidad-gift-card"
+      ],
+      "ruta": "biblioteca/medios/2026-12_navidad-gift-card/chico-con-robot.png",
+      "tipo": "foto",
+      "evento": "2026-12_navidad-gift-card",
+      "bytes": 834952,
+      "ancho": 1122,
+      "alto": 1402,
+      "fecha": "",
+      "nitidez": 82.0,
+      "brillo": 92.0,
+      "orientacion": "vertical",
+      "calidad": "media",
+      "miniatura": "biblioteca/miniaturas/2026-12-navidad-gift-card-chico-con-robot-png.jpg"
+    },
+    "2026-12-navidad-gift-card-regalo-caja-y-sobre-png": {
+      "descripcion": "Caja de regalo azul con moño naranja y sobre azul con sello de lacre naranja junto al árbol de Navidad; una estela de luz con trazos de circuito llega desde la derecha. Sin personas.",
+      "etiquetas": [
+        "navidad",
+        "regalo",
+        "gift card",
+        "sobre",
+        "caja",
+        "árbol",
+        "tecnología"
+      ],
+      "personas": "ninguna",
+      "menores": false,
+      "autorizacion": "si",
+      "destacado": true,
+      "momentos": [],
+      "drive_id": "",
+      "notas": "Imagen enviada por la persona el 23/12/2026 para la campaña de Navidad (Gift Card). Convertida de WEBP a PNG. Origen y derechos de uso: [CONFIRMAR].",
+      "usado_en": [
+        "2026-12-23_navidad-gift-card"
+      ],
+      "ruta": "biblioteca/medios/2026-12_navidad-gift-card/regalo-caja-y-sobre.png",
+      "tipo": "foto",
+      "evento": "2026-12_navidad-gift-card",
+      "bytes": 1439920,
+      "ancho": 1122,
+      "alto": 1402,
+      "fecha": "",
+      "nitidez": 321.2,
+      "brillo": 74.7,
+      "orientacion": "vertical",
+      "calidad": "alta",
+      "miniatura": "biblioteca/miniaturas/2026-12-navidad-gift-card-regalo-caja-y-sobre-png.jpg"
+    },
+    "2026-12-navidad-gift-card-sobre-con-tarjeta-png": {
+      "descripcion": "Sobre azul con moño naranja y una tarjeta blanca de filete naranja que asoma; árbol de Navidad con luces a la izquierda y regalos de fondo. Ilustración de producto, sin personas.",
+      "etiquetas": [
+        "navidad",
+        "regalo",
+        "gift card",
+        "sobre",
+        "tarjeta",
+        "moño",
+        "árbol"
+      ],
+      "personas": "ninguna",
+      "menores": false,
+      "autorizacion": "si",
+      "destacado": false,
+      "momentos": [],
+      "drive_id": "",
+      "notas": "Imagen enviada por la persona el 23/12/2026 para la campaña de Navidad (Gift Card). Convertida de WEBP a PNG. Origen y derechos de uso: [CONFIRMAR]. La tarjeta se puede animar saliendo del sobre (ver videos/2026-12-23_navidad-gift-card/animaciones.json).",
+      "usado_en": [
+        "2026-12-23_navidad-gift-card"
+      ],
+      "ruta": "biblioteca/medios/2026-12_navidad-gift-card/sobre-con-tarjeta.png",
+      "tipo": "foto",
+      "evento": "2026-12_navidad-gift-card",
+      "bytes": 953522,
+      "ancho": 1122,
+      "alto": 1402,
+      "fecha": "",
+      "nitidez": 246.7,
+      "brillo": 97.9,
+      "orientacion": "vertical",
+      "calidad": "alta",
+      "miniatura": "biblioteca/miniaturas/2026-12-navidad-gift-card-sobre-con-tarjeta-png.jpg"
     },
     "2026-12-proyecto-otto-135227-mp4": {
       "descripcion": "Robot Otto con pelo de lana naranja bailando sobre una mesa, con luz rosa y violeta. Tiene un cable conectado.",

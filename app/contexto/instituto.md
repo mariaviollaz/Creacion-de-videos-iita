@@ -20,6 +20,7 @@ Fuentes:
 - Nombre: IITA – Instituto de Innovación y Tecnología Aplicada. Pertenece a la Fundación Innovar, de Salta (Argentina). (presentación)
 - Fundado en 2015, con cursos de robótica. (sitio)
 - Sedes y laboratorios en Salta y en Jujuy. Cursado presencial y online. (sitio)
+- En Salta hay al menos dos sedes: Centro y San Lorenzo Chico. (equipo, 23/12/2026)
 - Dos programas: **IITA Kids**, de 6 a 13 años, e **IITA Academy**, de 14 años en adelante. (sitio)
 - Lema: **sin confirmar**. Candidato: «Una nueva forma de aprender» (presentación). El sitio usa «Formamos a los profesionales de la tecnología del futuro» y «Educación sin fronteras» (sitio). Si se usa cualquiera en pantalla, va a `datos_a_confirmar`.
 - Redes y sitio web: el sitio publica iita.com.ar, Instagram @iita_salta, Facebook IITASalta y YouTube @iita-tecnologia-aplicada (sitio). Falta que el instituto confirme cuál va en el cierre: si se escriben en pantalla, van a `datos_a_confirmar`.
@@ -73,6 +74,7 @@ Todos se dictan en Salta y en Jujuy. Los marcados «online» también se pueden 
 
 - **Proyecto Otto** (taller de verano 2027): cada estudiante construye y programa su propio robot Otto y lo hace bailar. Robótica, programación en C++ con Arduino, servomotores, sensores de ultrasonido, movimientos autónomos, coreografías al ritmo de su música y personalización del robot. Desde los 11 años. 12 clases en enero y febrero de 2027, miércoles y jueves de 17:00 a 19:30 h. Presencial en el IITA, Sede Centro. Frases del taller: «Construí, programá y dale vida a tu propio robot» y «Este verano, transformá tus ideas en movimiento». No publicar el precio. En la biblioteca hay videos de robots Otto bailando (`2026-12_proyecto-otto`).
 
+- **Gift Card de Navidad** (equipo, 23/12/2026): «Promoción especial de Navidad». Los padres eligen un taller de verano 2027 y el IITA lo convierte en una Gift Card para regalar. Se pide por WhatsApp. Frase de la campaña: «Esta Navidad, regalá futuro.» No se dieron precio ni condiciones: no inventarlos.
 - **IA en acción**: curso de verano de 1 mes, presencial, para chicos (edades sin confirmar). Los alumnos crean con herramientas de IA: piensan la idea, escriben el prompt en ChatGPT y lo llevan a Whisk (imágenes y videos), a Suno (música) o a ElevenLabs (voces). Aprenden a usar la IA de forma responsable: qué pedirle y cómo pedírselo. En la biblioteca hay videos que hicieron los alumnos (`2026-12_curso-ia-en-accion`).
 
 ### Negocios, automatización y marketing
