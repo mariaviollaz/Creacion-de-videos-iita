@@ -29,7 +29,7 @@ El orden es (archivista, si el video usa la biblioteca) → guionista → (aprob
 | `python3 herramientas/verificar_video.py video.mp4 --hoja hoja.jpg` | Control técnico (resolución, códec, LUFS, picos, negros) y hoja de contactos |
 | `python3 herramientas/generar_logos.py marca/logo/iita-logo-original.png marca/logo` | Regenera las variantes del logo |
 | `bash ejemplos/muestra-identidad/armar.sh foto.jpg 16x9 /tmp/muestra` | Pieza de muestra completa: **receta de referencia** de FFmpeg para el editor |
-| `python3 herramientas/montar.py videos/X/montaje.json [--previa] [--formato 9x16]` | Arma un video entero desde un montaje (escenas con fotos, clips, placas, transición o fundidos, música y cierre) |
+| `python3 herramientas/montar.py videos/X/montaje.json [--previa] [--formato 9x16] [--anuncio]` | Arma un video entero desde un montaje (escenas con fotos, clips, placas, transición o fundidos, música y cierre). `--anuncio` suma una versión 1440×2560 con mucha tasa de bits para promocionar en Instagram o Facebook |
 | `python3 herramientas/animar_foto.py videos/X/animaciones.json [--previa] [--solo id]` | Anima fotos fijas para usarlas de fondo: cámara, luces que titilan, brillos, LED, trazos, una parte que se desliza, desenfoque. No genera contenido nuevo |
 | `python3 -I herramientas/catalogar.py escanear \| buscar \| resumen` | Catálogo de la [biblioteca de medios](biblioteca/README.md) |
 | `python3 herramientas/musica_provisoria.py --out m.wav --dur 32 [--estilo navidad]` | Música provisoria sin derechos para borradores (no para publicar). `navidad`: piano y campanitas |

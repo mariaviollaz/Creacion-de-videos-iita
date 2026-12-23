@@ -2,12 +2,16 @@
 """Arma un video completo a partir de un montaje (lista de escenas en JSON).
 
 Uso:
-  python3 herramientas/montar.py videos/AAAA-MM-DD_tema/montaje.json [--formato 9x16] [--previa]
+  python3 herramientas/montar.py videos/AAAA-MM-DD_tema/montaje.json [--formato 9x16] [--previa] [--anuncio]
 
   --formato   arma solo ese formato (por defecto, todos los de "formatos" en el montaje)
   --previa    no arma el video: guarda un cuadro de cada escena en trabajo/previa-<formato>.jpg
               para revisar textos y encuadres en segundos
   --hilos N   escenas que se renderizan en paralelo (por defecto 3)
+  --anuncio   además arma salida/<nombre>-anuncio-<formato>.mp4 para promocionar en Instagram o
+              Facebook: 4/3 más grande (1440x2560 en 9:16, la medida que recomienda Meta para
+              anuncios de reels) y con mucha más tasa de bits, para que Meta no lo lea como de
+              baja resolución. Pesa más: no es para mandar por WhatsApp.
 
 El montaje describe el video escena por escena. Las rutas son relativas a la raíz del
 repositorio. Ejemplo mínimo:
@@ -229,7 +233,7 @@ def preparar_musica(montaje, total, carpeta):
     return wav, True
 
 
-def armar(montaje, carpeta_montaje, formato, previa, hilos):
+def armar(montaje, carpeta_montaje, formato, previa, hilos, anuncio=False):
     nombre = montaje["nombre"]
     trabajo = carpeta_montaje / "trabajo" / formato
     trabajo.mkdir(parents=True, exist_ok=True)
@@ -299,6 +303,7 @@ def armar(montaje, carpeta_montaje, formato, previa, hilos):
             ultimo = f"v{i}"
     filtros.append(f"[{ultimo}]format=yuv420p[vf]")
 
+    cadena_final = list(filtros)
     wav, hay_musica = preparar_musica(montaje, total, trabajo)
     entradas += ["-i", str(wav)]
     idx_audio = len(entradas) // 2 - 1
@@ -316,6 +321,25 @@ def armar(montaje, carpeta_montaje, formato, previa, hilos):
     r = subprocess.run([sys.executable, str(RAIZ / "herramientas/verificar_video.py"), str(final), "--hoja", str(hoja),
                         "--cada", "1"], capture_output=True, text=True)
     print(r.stdout.strip())
+
+    if anuncio:
+        # Versión para promocionar: se escala desde la misma cadena (sin pasar por el archivo final)
+        # y se codifica una sola vez con mucha tasa de bits.
+        w, h = TAMANOS[formato]
+        wa, ha = w * 4 // 3, h * 4 // 3
+        filtros_a = cadena_final[:-1] + [
+            f"[{ultimo}]scale={wa}:{ha}:flags=lanczos+accurate_rnd+full_chroma_int,"
+            "unsharp=5:5:0.3:5:5:0,format=yuv420p,setsar=1[vf]"]
+        final_a = salida / f"{nombre}-anuncio-{formato}.mp4"
+        correr(["ffmpeg", "-y", "-loglevel", "error", *entradas, "-filter_complex", ";".join(filtros_a),
+                "-map", "[vf]", "-map", f"{idx_audio}:a", "-t", str(total),
+                "-c:v", "libx264", "-preset", "slow", "-crf", "12", "-maxrate", "30M", "-bufsize", "60M",
+                "-profile:v", "high", "-level", "5.1", "-pix_fmt", "yuv420p", "-r", str(FPS),
+                "-c:a", "aac", "-b:a", "256k", "-ar", "48000", "-movflags", "+faststart", str(final_a)])
+        print(f"Anuncio: {final_a}")
+        r = subprocess.run([sys.executable, str(RAIZ / "herramientas/verificar_video.py"), str(final_a),
+                            "--destino", "anuncio"], capture_output=True, text=True)
+        print(r.stdout.strip())
     return final
 
 
@@ -325,6 +349,7 @@ def main():
     ap.add_argument("--formato", choices=list(TAMANOS))
     ap.add_argument("--previa", action="store_true")
     ap.add_argument("--hilos", type=int, default=3)
+    ap.add_argument("--anuncio", action="store_true")
     a = ap.parse_args()
     archivo = Path(a.montaje).resolve()
     montaje = json.loads(archivo.read_text())
@@ -343,7 +368,7 @@ def main():
         if e.get("video") and not ruta(e["video"]["archivo"]).exists():
             sys.exit(f"Escena {e['id']}: no existe {e['video']['archivo']}")
     for f in formatos:
-        armar(montaje, archivo.parent, f, a.previa, a.hilos)
+        armar(montaje, archivo.parent, f, a.previa, a.hilos, a.anuncio)
 
 
 if __name__ == "__main__":

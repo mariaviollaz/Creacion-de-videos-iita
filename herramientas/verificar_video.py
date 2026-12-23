@@ -1,7 +1,7 @@
 """Control técnico de un video antes de publicarlo.
 
 Uso:
-  python3 herramientas/verificar_video.py video.mp4 [--destino youtube|reels|web] [--hoja hoja.jpg] [--cada 2]
+  python3 herramientas/verificar_video.py video.mp4 [--destino youtube|reels|web|anuncio] [--hoja hoja.jpg] [--cada 2]
 
 Mide con ffprobe/FFmpeg y compara contra los estándares del IITA (marca/colores.json):
   - contenedor, códec, resolución y orientación según el destino
@@ -23,7 +23,10 @@ DESTINOS = {
     "youtube": {"tamano": (1920, 1080), "max_dur": None},
     "web": {"tamano": (1920, 1080), "max_dur": None},
     "reels": {"tamano": (1080, 1920), "max_dur": 90},
+    # Versión para promocionar en Meta (montar.py --anuncio): 4/3 del tamaño normal y mucha tasa de bits
+    "anuncio": {"tamanos": [(1440, 2560), (2560, 1440), (1440, 1440)], "max_dur": None},
 }
+TASA_MINIMA_ANUNCIO = 8_000_000  # bits por segundo de video
 LUFS_OBJETIVO, LUFS_TOLERANCIA, PICO_MAX = -14.0, 1.5, -1.0
 
 
@@ -54,14 +57,26 @@ def main():
     w, h = int(v["width"]), int(v["height"])
     num, den = (int(x) for x in v["r_frame_rate"].split("/"))
     fps = num / den if den else 0
-    destino = a.destino or ("reels" if h > w else "youtube")
+    if a.destino:
+        destino = a.destino
+    elif (w, h) in DESTINOS["anuncio"]["tamanos"]:
+        destino = "anuncio"
+    else:
+        destino = "reels" if h > w else "youtube"
     datos.update(archivo=a.video, destino=destino, duracion_s=round(dur, 2), resolucion=f"{w}x{h}",
                  fps=round(fps, 3), codec_video=v["codec_name"], pix_fmt=v.get("pix_fmt"),
                  codec_audio=au["codec_name"] if au else None)
 
-    esperado = DESTINOS[destino]["tamano"]
-    if (w, h) != esperado:
-        errores.append(f"Resolución {w}x{h}; para {destino} se espera {esperado[0]}x{esperado[1]}.")
+    if destino == "anuncio":
+        if (w, h) not in DESTINOS["anuncio"]["tamanos"]:
+            errores.append(f"Resolución {w}x{h}; para anuncio se espera 1440x2560, 2560x1440 o 1440x1440.")
+        tasa = int(v.get("bit_rate") or 0)
+        if tasa and tasa < TASA_MINIMA_ANUNCIO:
+            avisos.append(f"Tasa de video {tasa / 1e6:.1f} Mb/s; para anuncio conviene {TASA_MINIMA_ANUNCIO / 1e6:.0f} o más.")
+    else:
+        esperado = DESTINOS[destino]["tamano"]
+        if (w, h) != esperado:
+            errores.append(f"Resolución {w}x{h}; para {destino} se espera {esperado[0]}x{esperado[1]}.")
     if v["codec_name"] != "h264":
         avisos.append(f"Códec de video {v['codec_name']}; para publicar conviene H.264.")
     if v.get("pix_fmt") not in ("yuv420p", "yuvj420p"):
