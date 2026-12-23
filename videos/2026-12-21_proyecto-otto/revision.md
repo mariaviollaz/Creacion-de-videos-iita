@@ -115,3 +115,5 @@ No encontré errores nuevos en la v3. Los tres cambios dependen de decisiones de
 - **Ampliación al 226 %** (sugerencia 1): o la persona manda los originales de `WA0046` y `WA0045`, o acepta explícitamente la excepción al manual para esta publicación. Ya que se piden, conviene probar también con `WA0079` y `WA0083`, los dos videos de más de 10 MB que el conector de Drive no dejó bajar.
 - **Fecha de publicación**: sigue en `[CONFIRMAR]` en el brief. Las clases empiezan en enero, así que conviene publicar cuanto antes.
 - **Aprobación final** de la persona: sigue pendiente en el guion. Esta fue la segunda vuelta de revisión: según el flujo, lo que quede abierto lo decide la persona.
+
+> Respuesta del equipo (23/12/2026): la persona confirmó que hay autorización de imagen de los padres para los alumnos de `WA0066`, `WA0064` y `WA0070`. El bloqueante 3 de la vuelta 2 queda resuelto.

@@ -34,7 +34,7 @@ Fuente: texto del taller que pasó la persona, 21/12/2026.
   - Robots personalizados: `WA0082`, `WA0047`, `WA0051` (los tres robots: oso naranja, rojo y blanco, rosa con moño).
   - Videos: `WA0046` y `WA0045` (verticales, robots bailando de cerca), `WA0068` (Otto disfrazado de pájaro bailando), `WA0070` (alumna mirando cómo camina su robot).
 - La persona pidió cambiar las fotos del aula del curso de IA por otras más representativas de este taller: desde la v3 ya no se usan `135102.jpg` ni `135093.jpg`.
-- **Autorización de imagen**: los videos de robots no tienen caras. En `WA0066`, `WA0064` y `WA0070` hay alumnos con la cara visible: [CONFIRMAR: autorización de imagen de los padres para estos chicos] antes de publicar.
+- **Autorización de imagen**: los videos de robots no tienen caras. En `WA0066`, `WA0064` y `WA0070` hay alumnos con la cara visible: la persona confirmó que hay autorización de los padres (23/12/2026). El resto de las fotos con caras sigue sin confirmar en el catálogo.
 
 ## Referencias y preferencias
 - Ritmo rápido: cortes de 2,5 s y una sola idea por toma.
@@ -46,3 +46,4 @@ Fuente: texto del taller que pasó la persona, 21/12/2026.
 | 21/12/2026 | v1 | Reel 9:16 de 35 s para Instagram y Facebook |
 | 21/12/2026 | v2 | Cambios de la revisión de marca: tomas 4 y 5 distintas, más tiempo de lectura y horario «de 17:00 a 19:30 h». Siguen pendientes la música con licencia y las redes del cierre |
 | 22/12/2026 | v3 | Material nuevo de la carpeta de Drive: fotos del aula de este taller, los tres robots personalizados y videos de otros robots. Dos tomas verticales a pantalla completa |
+| 23/12/2026 | v3 | Confirmada la autorización de imagen de los alumnos de las escenas 2, 7 y 8. Siguen pendientes la música con licencia y las redes del cierre |

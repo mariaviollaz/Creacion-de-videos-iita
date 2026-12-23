@@ -25,7 +25,7 @@ Todos los datos salen del texto del taller que pasó la persona (21/12/2026). El
 ## Pendiente antes de publicar
 - [ ] Cambiar la música provisoria por una con licencia.
 - [ ] Cierre: la cuenta o la web del instituto (la misma decisión que en el video de IA en acción).
-- [ ] Autorización de imagen de los alumnos de las escenas 2, 7 y 8.
+- [x] Autorización de imagen de los alumnos de las escenas 2, 7 y 8 (confirmada el 23/12/2026).
 - [ ] Aprobación final de la persona.
 
 ## Texto sugerido para la publicación
