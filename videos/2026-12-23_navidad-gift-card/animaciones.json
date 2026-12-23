@@ -51,7 +51,8 @@
       "camara": {"desde": {"ancho": 1122, "centro": [561, 667]},
                  "hasta": {"ancho": 1050, "centro": [590, 720]}},
       "efectos": [
-        {"tipo": "titilar", "zona": [0, 0, 440, 1000], "umbral": 0.7, "intensidad": 0.7, "velocidad": 0.7},
+        {"tipo": "titilar", "zona": [0, 0, 560, 505], "umbral": 0.7, "intensidad": 0.7, "velocidad": 0.7},
+        {"tipo": "titilar", "zona": [0, 505, 85, 665], "umbral": 0.7, "intensidad": 0.7, "velocidad": 0.7},
         {"tipo": "titilar", "zona": [900, 640, 1122, 760], "umbral": 0.6, "intensidad": 0.5, "velocidad": 0.6},
         {"tipo": "estela", "zona": [600, 380, 1122, 720], "umbral": 0.5, "inicio": 0.3, "dur": 2.6,
          "desde_x": 1122, "hasta_x": 600, "ancho": 90, "intensidad": 0.55},

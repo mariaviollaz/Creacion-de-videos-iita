@@ -11,6 +11,7 @@
 - [x] WhatsApp
 - [ ] YouTube / web (horizontal 16:9)
 - **Fecha de publicación**: [CONFIRMAR: antes de Navidad, ¿qué día?]
+- **Duración**: de 20 a 25 s, a pedido de la persona.
 
 ## Datos exactos que deben aparecer
 Textos tal cual los pidió la persona (23/12/2026):
@@ -43,3 +44,4 @@ Textos tal cual los pidió la persona (23/12/2026):
 | 23/12/2026 | brief | Pedido de la persona con textos y escenas |
 | 23/12/2026 | v1 | Primer render: 24,8 s. Revisión vuelta 1: cambios requeridos (la luz de la tapa pasaba por delante del moño y el trazo de la derecha titilaba en perlas) |
 | 23/12/2026 | v2 | Correcciones de la revisión: luz de la tapa recortada, titilar fuera del trazo, brillos más suaves, LED después del fundido, textos que salen antes de cada fundido, escena 3 más larga y entrada de la tarjeta más contenida. 25 s |
+| 23/12/2026 | v3 | Revisión vuelta 2: el titilar del árbol de la escena 3 también agarraba el moño y la cinta; se limitó a las luces del árbol |

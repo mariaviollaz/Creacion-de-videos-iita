@@ -123,3 +123,117 @@ Los cambios 1 y 2 se hacen en un solo render. El 3 depende de la persona. Despu�
   - Meta pide declarar con su etiqueta de IA el video fotorrealista creado o alterado digitalmente. Ver si corresponde activarla al publicar en Instagram y Facebook.
 - **Condiciones de la promoción**: el video dice «Promoción especial de Navidad», pero no da vigencia ni condiciones. Confirmar que se puede publicar así y tener la respuesta lista para las consultas por WhatsApp.
 - **Cuestiones de gusto** (sugerencias 4 y 5): el fundido sobre la cara del chico y cuánto dura «Esta Navidad, regalá futuro.».
+
+---
+
+# Revisión: Navidad, Gift Card para los Talleres de Verano 2027 (v2, reel 9:16) · vuelta 2  ·  23/12/2026
+**Resultado:** CAMBIOS REQUERIDOS
+
+Vuelta 2 de 2. Volví a correr `verificar_video.py` (la hoja `trabajo/revision_9x16.jpg` ahora es la de la v2) y saqué cuadros a resolución completa en `trabajo/rev2/`:
+- la escena 3 al 100 % entre 9,0 y 12,0 s, comparada con la imagen original;
+- la entrada de la tarjeta, cada 0,1 s entre 12,4 y 13,8 s;
+- los cuatro fundidos, cada 0,1 s;
+- la entrada y la salida de cada texto;
+- los LED y el brillo de los dos moños.
+
+Para encontrar el origen de un defecto del moño (cambio 4), rendericé en una carpeta temporal cuadros del clip `regalo` con y sin cada efecto, con las mismas funciones de `animar_foto.py`. No toqué ningún archivo del video.
+
+**Lo que se resolvió desde la vuelta 1**
+- **Cambio 1, resuelto.** La luz de la tapa va solo en el tramo libre, a la derecha de la cinta (x 445–612 de la foto), y ya no pasa por delante de la cola ni de la cinta (`trabajo/rev2/tapa_1a1.png`).
+- **Cambio 2, resuelto.** El trazo luminoso vuelve a ser una línea continua, sin perlas ni parpadeo (`trabajo/rev2/estela_1a1.png`).
+- **Sugerencias aplicadas**, todas verificadas en los cuadros:
+  - el brillo del moño de la escena 1 es suave y ya no lo vuelve salmón;
+  - los textos salen antes de cada fundido;
+  - los LED se encienden a 5,3 y 5,5 s, con el robot ya entero en pantalla;
+  - el fundido entre las escenas 2 y 3 dura 0,5 s, y la estrella pasa sobre la cara del chico solo unos 0,3 s (9,0–9,2 s);
+  - la frase principal dura más;
+  - los acercamientos de cámara son del 6,9 %;
+  - la entrada de la tarjeta es más contenida;
+  - los desvíos de las plantillas están anotados en el guion;
+  - está `licencia-musica.txt`.
+
+**Corrección de la vuelta 1.** En la sugerencia 1 le atribuí al `destello` el tono amarillo verdoso del moño de la escena 3. Me equivoqué en la causa: el destello lo empeoraba, pero el origen principal es el primer `titilar` del clip `regalo`. Con el destello ya suavizado el defecto sigue, y ahora se ve claro (cambio 4).
+
+## Datos técnicos
+| Archivo | Destino | Duración | Resolución | Códec | Sonoridad | Pico real | Resultado |
+|---|---|---|---|---|---|---|---|
+| `salida/2026-12-23_navidad-gift-card-9x16.mp4` (v2) | reels (Reels, Historias y WhatsApp) | 25,0 s (750 cuadros) | 1080×1920, 30 fps | H.264 High, yuv420p, CRF 18, `+faststart` (~2,8 Mb/s) · AAC LC 48 kHz estéreo, ~194 kb/s | −14,0 LUFS | −2,4 dBTP | aprobado, sin ERROR |
+
+Sin silencios. La música se funde de −14 a −37 LUFS momentáneos entre 21,5 y 25,0 s, junto con el blanco del final.
+
+## Control contra el manual (sección 13)
+- [x] `verificar_video.py` sin errores.
+- [x] **Logo**: igual que en la v1: negativo de 150 px en la placa, y a color en la tarjeta (unos 170 px) y en el cierre (520 px). La tarjeta ahora sube unos 75 px, la inclinación de 8° casi no se nota y el logo se ve derecho desde 12,7 s. La tarjeta se ve asentada hacia 12,9 s.
+- [x] **Colores, tipografías y firma**: sin cambios. Los desvíos de `frase` y `tarjeta-regalo` ya están anotados como excepciones de campaña en el guion.
+- [x] **Textos**: no cambiaron. Siguen iguales al brief, sin `[CONFIRMAR]` en pantalla.
+- [x] **Subtítulos**: no aplica (no hay locución).
+- [x] **Vertical**: sin cambios. Todo queda dentro de las zonas seguras.
+- [x] **Gancho y duración**: el gancho es igual que en la v1, y el video dura 25,0 s, dentro del rango de 20 a 45 s.
+- [x] **Ritmo y lectura**: los textos salen antes de cada fundido y ninguno se lee menos de 2 s.
+
+  | Texto | Se lee completo | Tiempo |
+  |---|---|---|
+  | «Sorprendelos con un regalo diferente.» | 1,75–4,0 s | 2,25 s |
+  | «Regalales la oportunidad de imaginar, crear y descubrir.» | 5,45–8,35 s | 2,9 s |
+  | «Esta Navidad, regalá futuro.» | 9,7–12,25 s | 2,55 s (antes, 2,1 s) |
+  | Tarjeta | 12,7–15,7 s | ~3 s |
+  | «Elegí un taller.» | 17,6–20,1 s | 2,5 s |
+  | «Nosotros lo convertimos en un regalo especial.» | 18,15–20,2 s | 2,05 s |
+  | Cierre (WhatsApp y sedes) | 21,35–24,5 s | 3,15 s (antes, 3,6 s) |
+- [x] **Audio**: −14,0 LUFS y −2,4 dBTP. La licencia ahora está registrada en `licencia-musica.txt` (obra de dominio público, grabación propia), y con eso se cumple la sección 10. Si se publica esta versión sintetizada o se cambia por un piano grabado lo decide la persona.
+- [ ] **Origen y derechos de las imágenes**: pendiente ya conocido.
+- [ ] **El cierre no tiene redes ni web** (cambio 3).
+- [ ] **Nada que haga ver el video artificial**: el moño de la escena 3 titila con manchas amarillo oliva (cambio 4).
+- [x] **Coherencia con el guion v2**: están las 6 escenas (5 + 5 + 3,6 + 3,8 + 5,6 + 4,6 − 2,6 de fundidos = 25,0 s), los fundidos de 0,7, 0,5, 0,8 y 0,6 s, el paso sin corte de la escena 3 a la 4 (el fondo se desenfoca entre 12,2 y 12,9 s) y todas las piezas.
+
+## Animaciones y fundidos (lo que había que mirar especialmente)
+- **Escena 3, luz de la tapa (9,4–12,4 s): bien.** Se lee como una luz que se filtra bajo la tapa, a la derecha de la cinta, sin pisar el moño.
+- **Escena 3, estela (9,1–11,7 s): bien.** El pulso recorre el trazo y el trazo sigue continuo.
+- **Escena 3, moño y cinta (8,8–12,9 s): mal** (cambio 4).
+- **Entrada de la tarjeta (12,5–13,8 s): bien.** Aparece con un fundido corto y sube poco, y el logo no se deforma.
+- **Brillo de los moños**: en la escena 1 (0,6–1,6 s) quedó bien, como un reflejo cálido y sutil. En la escena 3 el destello ya casi no se nota; lo que tiñe el moño es el `titilar`.
+- **Fundidos: bien.**
+  - 4,3–5,0 s y 8,8–9,3 s: sin texto encima.
+  - 9,0–9,2 s: la estrella pasa sobre la cara del chico unos 0,3 s.
+  - 15,4–16,2 s: la tarjeta se disuelve en las luces.
+  - 20,4–21,0 s: el cierre entra cuando el texto de la placa ya salió.
+- **LED (5,3 y 5,5 s): bien.** Antes de encenderse, el LED azul muestra una mancha oscura de unos 14 px con un anillo verdoso. Queda en pantalla unos 0,3 s después del fundido y en el teléfono no se distingue, así que no hace falta tocarlo.
+
+## Cambios requeridos (bloquean la publicación)
+3. [00:20.4–00:25.0] **El cierre no tiene redes ni web.** Sigue igual que en la vuelta 1 y depende de la persona. (responsable: editor; el dato lo confirma la persona)
+4. [00:08.8–00:12.9] **Escena 3: el moño y la cinta titilan con manchas amarillo oliva** (nuevo en esta vuelta, aunque ya estaba en la v1).
+   - Qué pasa: el primer `titilar` del clip `regalo` (zona [0, 0, 440, 1000], `umbral` 0,7) es para las luces del árbol, pero la zona también abarca la mitad izquierda del moño, el nudo y la cinta vertical (x 345–440). Los reflejos del raso superan el umbral y el efecto los trata como foquitos: los aclara y los oscurece con un halo amarillento. Así, el naranja de la marca queda dorado y manchado en la cola izquierda, en el nudo y en el borde de la cinta sobre la tapa, y las manchas «respiran».
+   - Dónde se ve: al 100 %, en todos los cuadros entre 9,0 y 12,2 s. A tamaño de teléfono, el moño se ve amarillento al lado del original (`trabajo/rev2/telefono_11.0.png` y `trabajo/rev2/caja_vs_original.png`). Sigue, desenfocado, debajo de la tarjeta hasta 12,9 s.
+   - Cómo lo confirmé: rendericé el mismo cuadro sin ese efecto y las manchas desaparecen. Sin el destello, siguen.
+   - Qué hacer: en el clip `regalo` de `animaciones.json`, reemplazar ese `titilar` por dos con los mismos `umbral`, `intensidad` y `velocidad`, en zonas que no toquen el moño:
+     - `[0, 0, 560, 505]`, para el árbol y los adornos (el moño empieza en y ≈ 520);
+     - `[0, 505, 85, 665]`, para las luces que quedan a la izquierda del lazo.
+
+     Lo probé en un render temporal: el raso queda igual que en el original, las luces del árbol siguen titilando y no aparece ningún borde de zona sobre la bola plateada. El clip `luces` (escena 5) usa una zona parecida, pero va desenfocado y no se nota, así que no hace falta tocarlo.
+   - Después: correr `animar_foto.py --solo regalo` y `montar.py`, y mirar 9,5, 10,5 y 11,5 s al 100 % al lado del original. (responsable: motion)
+
+**El cambio 3 no es el único bloqueo que queda.** También está el 4, que no depende de la persona y se resuelve cambiando una zona. Es la segunda y última vuelta: según el flujo, una vez aplicado el cambio 4 lo que quede abierto lo decide la persona.
+
+## Pendientes ya conocidos (no son hallazgos nuevos, pero mientras sigan abiertos el video no se publica)
+- **Origen y derechos de las tres imágenes**: siguen en `[CONFIRMAR]` en el brief y en el guion. El chico parece generado con IA.
+- **Fecha de publicación**: sigue en `[CONFIRMAR]`, y la campaña es para el 25/12.
+- **Aprobación final de la persona.**
+- **Música**: la licencia ya está registrada, así que no bloquea por derechos. Queda decidir si se publica la versión sintetizada.
+
+## Sugerencias (no bloquean)
+1. **Cierre más corto** [00:20.4–00:25.0]: con 4,6 s, el WhatsApp y las sedes se leen 3,15 s (en la v1, 3,6 s), y el WhatsApp es el llamado a la acción del video. El brief no registra un máximo de 25 s. Si la persona no lo pidió, volver `06-cierre` a 5,0 s (el video quedaría en 25,4 s). Si el límite es firme, dejarlo así: está dentro de los 4–5 s del manual y el número también va en el texto de la publicación. (editor)
+2. **Historias**: para respetar los 15 s por pantalla del manual, el mejor punto de corte ahora es 12,4 s, el paso sin corte visible de la escena 3 a la 4. Quedarían dos partes: el sobre, el chico y el regalo (12,4 s), y la tarjeta, la placa y el cierre (12,6 s). (editor)
+3. **Nombre del archivo** (sección 12): renombrarlo a `2026-12-23_navidad-gift-card_9x16.mp4` al subirlo a la carpeta compartida. (editor)
+4. **Portada**: los cuadros que propone el guion siguen sirviendo con la v2 (3 s: «Sorprendelos con un regalo diferente.»; 10,5 s: «Esta Navidad, regalá futuro.»).
+
+## Para validar con una persona
+- **Redes y web del cierre** (cambio 3): qué cuenta va y si acepta sumarla a sus textos.
+- **Máximo de 25 s**: si lo pidió, anotarlo en el brief. Si no, ver la sugerencia 1.
+- **Imágenes generadas con IA**: lo mismo que en la vuelta 1 (personas reales según el manual y la etiqueta de IA de Meta).
+- **Música**: si queda la versión sintetizada o se busca un piano grabado con licencia.
+- **Condiciones de la promoción**: vigencia y qué incluye, para responder las consultas por WhatsApp.
+
+## Después de la vuelta 2 (v3, 23/12/2026)
+- Cambio 4 aplicado: el `titilar` del árbol del clip `regalo` pasó a las zonas [0, 0, 560, 505] y [0, 505, 85, 665]. Revisado a los 9,5, 10,5 y 11,5 s al 100 %: el raso del moño y la cinta quedan como en el original. `verificar_video.py`: aprobado, 25,0 s, −14,0 LUFS y −2,4 dBTP.
+- Duración: la persona pidió de 20 a 25 s (ahora anotado en el brief), por eso el cierre queda en 4,6 s.
+- Queda para la persona: redes y web en el cierre (cambio 3), origen y derechos de las imágenes, fecha de publicación y aprobación final.
