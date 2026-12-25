@@ -46,6 +46,7 @@ Requisitos de la computadora: ver [`docs/instalacion.md`](docs/instalacion.md).
 - Mirar antes de entregar: después de cada render, generar una hoja de contactos o cuadros sueltos y **revisarlos visualmente**.
 - Ante una duda de criterio (qué toma usar, si un dato es correcto, si se puede mostrar a una persona), preguntar en lugar de suponer.
 - Personas en cámara: solo con autorización de imagen. Si es un menor y no hay constancia, no se usa la toma.
+- Al entregar un video, recordar cómo pasarlo sin que se comprima (WhatsApp solo como documento) y que para promocionarlo va la versión `--anuncio`: ver [`docs/publicar.md`](docs/publicar.md).
 
 ## Datos pendientes
 

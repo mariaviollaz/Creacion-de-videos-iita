@@ -46,7 +46,7 @@ Si el instituto genera esos clips con otra herramienta (por ejemplo, la cinta qu
 - [ ] Aprobación final de la persona.
 
 ## Para promocionarlo
-Instagram rechazó la promoción por «baja resolución». Para anuncios se usa la versión `salida/2026-12-23_navidad-gift-card-anuncio-9x16.mp4`: 1440×2560, la medida que recomienda Meta para anuncios de reels, y unos 15 Mb/s. Se arma con `montar.py --anuncio`.
+Instagram rechazó la promoción por «baja resolución»: el video había viajado por WhatsApp como video común y llegó comprimido. Para anuncios se usa la versión `salida/2026-12-23_navidad-gift-card-anuncio-9x16.mp4`: 1440×2560, la medida que recomienda Meta para anuncios de reels, y unos 15 Mb/s. Se arma con `montar.py --anuncio`.
 - Pasarla al teléfono sin que se comprima. Por WhatsApp, solo como documento.
 - En Instagram, activar «Subir con la máxima calidad».
 - Publicarla como reel nuevo, o crear el anuncio desde Meta Business Suite subiendo el archivo.
