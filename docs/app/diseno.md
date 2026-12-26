@@ -224,6 +224,7 @@ son datos del instituto, no fallas del generador.
 | D5 | Google: ¿el IITA tiene Google Workspace (dominio propio, unidades compartidas)? Cambia cómo la app lee y guarda en Drive | **Pendiente** |
 | D6 | Quiénes tienen acceso en el MVP | **Pendiente**: propuesta, la dirección y Cecilia |
 | D7 | Trato en los textos (vos, tú o usted) y lema oficial | **Pendiente** (ver `CLAUDE.md`). Mientras tanto se usa vos, como el sitio oficial |
+| D8 | ¿Sumar un servidor MCP para pedir videos desde ChatGPT, Claude u otra IA? MCP es un estándar abierto: el mismo servidor sirve para varias. Pero ChatGPT solo acepta servidores propios en Business y Enterprise/Edu, en la web (no en el celular), publicados por un administrador. Gemini solo en EE. UU., en inglés y con cuenta personal. En cualquier caso, el servidor tiene que estar en internet con HTTPS y con inicio de sesión. La IA del chat escribe el guion (sin costo de API, pero con menos control), y el render sigue en nuestro servidor | **Pendiente**: recomendación, mantener la app como camino principal y sumar después un MCP delgado sobre el mismo motor, si el instituto tiene ChatGPT Business o usa Claude. Depende de D3 (consultado el 26/12/2026) |
 
 ## 10. Riesgos
 
