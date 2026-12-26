@@ -1,0 +1,191 @@
+# Guion: Curso de Marketing Digital + IA (reel promocional, v1)
+- Objetivo: que emprendedores, empresarios, comerciantes y profesionales pidan información y se inscriban en el nuevo Curso de Marketing Digital con Inteligencia Artificial del IITA.
+- Público: adultos con un negocio o una profesión que quieren captar nuevos clientes, potenciar su negocio y vender más.
+- Destinos y formatos: reels de Instagram y Facebook en vertical 9:16 (1080×1920) y versión para promocionar (`--anuncio`, 1440×2560). La versión 16:9 queda fuera hasta que se confirme si hace falta.
+- Duración objetivo: 39,6 s, en 9 escenas y un barrido de marca. Sin locución: el mensaje lo dan los textos en pantalla y la música.
+- Supuestos y datos a confirmar:
+  - Supuesto: trato de **vos** («Potenciá», «Pedí», «inscribite»), como en el brief. Falta la confirmación formal (CLAUDE.md, «Datos pendientes»).
+  - [CONFIRMAR: ¿el WhatsApp +54 9 387 544-2676 es el mismo para este curso?] Va en el cierre.
+  - [CONFIRMAR: fecha de inicio o «inscripciones abiertas».] No va en pantalla hasta que se confirme.
+  - [CONFIRMAR: nombre o año del reconocimiento de Google Argentina, y si hay foto o constancia.] En pantalla va solo la frase del brief, sin nombre, sin año y sin logo de Google.
+  - [CONFIRMAR: ¿las tres grabaciones de pantalla son reales o están recreadas con IA?] El texto chico tiene palabras que no existen. Escenas 1, 3 y 5.
+  - [CONFIRMAR: ¿las cifras del panel de Google Ads son de una campaña real del IITA o de una demostración?] Escena 1.
+  - [CONFIRMAR: permiso de «EcoHogar Salta» para mostrar su cuenta y su anuncio.] Escena 3.
+  - [CONFIRMAR: permiso de «Nutreando / Ana Ardiles» para mostrar su sitio, y si el sitio se hizo en el IITA o con IA.] Escena 5.
+  - [CONFIRMAR: los originales en alta resolución.] Llegaron por WhatsApp a 848×478.
+  - [CONFIRMAR con la persona: las herramientas y las plataformas van con su nombre en la tipografía del IITA, sin logos de terceros.]
+  - [CONFIRMAR: fecha de publicación.]
+
+## Escenas
+| # | Tiempo | Imagen (qué se ve) | Texto en pantalla | Locución / voz | Pieza de marca |
+|---|---|---|---|---|---|
+| 1 | 0:00,0–0:02,7 | **Gancho.** Ventana 16:9 sobre azul con el panel de Google Ads (`google-ads-panel.mp4`, de 0 a 1,5 s a 0,55×): las cuatro cifras grandes y el gráfico que sube, y el cursor hace clic en «Campañas». Recorte sin el logo de Google Ads (arriba a la izquierda) ni la dirección del anuncio (abajo a la derecha). Se mueve desde el cuadro 0. **Sujeta a confirmación.** | Etiqueta: «Nuevo curso» / Título: «MARKETING DIGITAL + IA» | — (arranca la música con un golpe) | `escena` en tarjeta, con el logo negativo chico arriba |
+| 2 | 0:02,7–0:08,6 | Placa azul noche con la frase centrada | Título: «Potenciá tu negocio» / Bajada: «con las herramientas de inteligencia artificial que están transformando el marketing digital.» | — | `frase` (fondo noche) |
+| 3 | 0:08,6–0:11,3 | Ventana con Meta Ads (`meta-ads-ecohogar.mp4`, de 6,15 a 7,77 s a 0,6×): vista previa de un anuncio de Instagram; se hace clic en «Secuencia» y entra la segunda tarjeta del carrusel. Recorte sin el logo de Meta. **Sujeta a confirmación.** | Título: «Campañas en Instagram y Facebook» | — | `escena` en tarjeta |
+| — | 0:11,3 | Barrido de cuatro colores | — | golpe de la música | `transicion` |
+| 4 | 0:11,3–0:15,5 | Placa azul noche con trama de puntos. Tres tarjetas con barra naranja que entran una tras otra | Etiqueta: «Herramientas de IA» / Tarjetas: «Claude Code», «Google Antigravity», «OpenAI Codex» | — | `destacados` |
+| 5 | 0:15,5–0:18,7 | Ventana con un teléfono sobre azul (`sitio-nutreando.mp4`, de 9,35 a 11,9 s a 0,8×, recortado al teléfono): tienda online y clic en «Ver producto». **Sujeta a confirmación.** | Título: «Páginas web y landing pages con IA» | — | `escena` en tarjeta |
+| 6 | 0:18,7–0:24,1 | Placa azul noche con tres tarjetas | «Clases 100 % prácticas» con el detalle «Con campañas reales» / «Asesoramiento personalizado» / «Clases grabadas» con el detalle «Disponibles para los alumnos» | — | `destacados` |
+| 7 | 0:24,1–0:28,9 | Placa azul noche con el logo en negativo arriba de la frase | Título: «Reconocido por Google Argentina» / Bajada: «por el uso de herramientas de marketing digital.» | — | `frase` (fondo noche, `marca` 1) |
+| 8 | 0:28,9–0:35,4 | Placa azul noche con dos tarjetas grandes y una nota | Etiqueta: «Dos opciones de horario» / «Lunes»: «15:00 a 17:30 h» / «Miércoles»: «19:00 a 21:30 h» / Nota: «Presencial · Sede Centro · 3 meses (12 clases)» | — | `destacados` |
+| 9 | 0:35,4–0:39,6 | Cierre sobre blanco: logo a color y franja de cuatro colores | Mensaje: «Pedí información e inscribite» / Redes: «WhatsApp: +54 9 387 544-2676» [CONFIRMAR: ¿el mismo número para este curso?] / Web: «Presencial · Sede Centro» | — (acorde final) | `cierre` |
+
+Cortes directos en todo el video y un solo barrido de marca, entre el bloque de las herramientas tradicionales (escenas 1 a 3) y el de la IA (escenas 4 y 5). El armado está en `montaje.json`.
+
+## Locución completa
+Sin locución. Para la revisión de textos y como texto alternativo, estos son los textos en pantalla en el orden en que aparecen:
+
+> Nuevo curso. MARKETING DIGITAL + IA.
+> Potenciá tu negocio con las herramientas de inteligencia artificial que están transformando el marketing digital.
+> Campañas en Instagram y Facebook.
+> Herramientas de IA: Claude Code, Google Antigravity, OpenAI Codex.
+> Páginas web y landing pages con IA.
+> Clases 100 % prácticas, con campañas reales. Asesoramiento personalizado. Clases grabadas, disponibles para los alumnos.
+> IITA. Reconocido por Google Argentina por el uso de herramientas de marketing digital.
+> Dos opciones de horario: lunes de 15:00 a 17:30 h o miércoles de 19:00 a 21:30 h. Presencial, Sede Centro, 3 meses (12 clases).
+> Pedí información e inscribite. WhatsApp: +54 9 387 544-2676. Presencial, Sede Centro.
+
+No hacen falta subtítulos, porque no hay voz.
+
+## Notas para el editor
+No hay material en `crudo/`: todo sale de `biblioteca/medios/2026-12_marketing-digital-ia/`. Los tres clips llegaron por WhatsApp (848×478, 24 fps) y traen sonido, que no se usa (`montar.py` los arma sin audio).
+
+**1. Recortar el sitio al teléfono (antes de montar).** `montar.py` muestra los clips en una franja 16:9 a lo ancho y no permite recortar una ventana angosta. Además, a 1,2 de zoom seguirían viéndose cortadas las placas de la izquierda («NUTREANDO / ANA ARDILES», «Tienda online», «Captura original del sitio web»). Por eso el teléfono se recorta y se centra sobre azul en un clip nuevo, el mismo procedimiento que en Navidad con `trabajo/fondos/`. Si este archivo no existe, `montar.py` se detiene. Desde la raíz del repositorio:
+
+```bash
+mkdir -p videos/2026-12-26_marketing-digital-ia/trabajo/clips
+ffmpeg -y -i biblioteca/medios/2026-12_marketing-digital-ia/sitio-nutreando.mp4 -an \
+  -vf "crop=204:438:550:20,pad=848:478:322:20:color=0x0A1A38,setsar=1" \
+  -c:v libx264 -preset slow -crf 14 -pix_fmt yuv420p \
+  videos/2026-12-26_marketing-digital-ia/trabajo/clips/sitio-telefono.mp4
+```
+El recorte (x 550–754, y 20–458) sale de las medidas del catálogo: teléfono en x 65–89 % e y 4–96 %. Si en la previa quedan restos del fondo verde oscuro en las esquinas redondeadas, achicar el recorte unos 4 px por lado. En la tarjeta, el teléfono mide unos 260×560 px: chico, como ventana sobre el fondo de marca, tal como pide el catálogo.
+
+**2. Previa y revisión de encuadres.**
+```bash
+python3 herramientas/montar.py videos/2026-12-26_marketing-digital-ia/montaje.json --previa
+```
+Revisar `trabajo/previa-9x16.jpg`:
+- Escena 1: con zoom 1,2 y enfoque «0% 100%» se ve x 0–83 % e y 17–100 % del panel. Así quedan afuera el logo de Google Ads y la barra de arriba, donde está el nombre de la campaña «Marketing Digital - IITA». De la tarjeta del anuncio (abajo a la derecha) queda solo el borde izquierdo. Confirmar que no se lee «www.iita.edu.ar». Con zoom 1,2 no se pueden sacar las dos cosas del todo: si se lee la dirección, usar la alternativa de la escena 1.
+- Escena 3: con zoom 1,2 y enfoque «100% 45%», el logo y la palabra «Meta Ads» quedan afuera (x 0–15 %). En este tramo no hay importes a la vista. Confirmarlo.
+- Escena 5: que no se lean los precios de la tienda («$ 44.000»). Si se leen, desenfocar esa franja en el paso 1 o usar la alternativa.
+- Títulos: «MARKETING / DIGITAL + IA» en dos renglones, con «+ IA» unido por espacios duros. Los títulos de las escenas 3 y 5 pueden ocupar tres renglones y tienen que quedar arriba de la ventana (la tarjeta empieza en y 840).
+- La nota de horarios se parte en «Presencial · Sede Centro ·» y «3 meses (12 clases)». En el montaje lleva espacios duros para que no queden palabras sueltas.
+
+**3. Armado final** (la versión normal y la de anuncio juntas):
+```bash
+python3 herramientas/montar.py videos/2026-12-26_marketing-digital-ia/montaje.json --anuncio
+```
+Salen `salida/2026-12-26_marketing-digital-ia-9x16.mp4` y `salida/2026-12-26_marketing-digital-ia-anuncio-9x16.mp4`. Mirar `trabajo/hoja-9x16.jpg` antes de entregar.
+
+**Ritmo.** Las duraciones siguen el pulso de la música provisoria a 112 BPM (un tiempo dura 0,536 s), redondeado a décimas para que cada corte caiga en un cuadro entero. Todos los cortes quedan a menos de 0,05 s de un tiempo. El golpe de la música cae en el barrido (11,3 s) y el acorde final, al empezar el cierre (35,4 s).
+
+**Cámara lenta.** Los tramos útiles de los clips son cortos (1,5 s, 1,7 s y 2,65 s). Por eso van a 0,55×, 0,6× y 0,8×. Como son de 24 fps, a 0,55× el cursor puede moverse a saltitos. Si molesta, la escena 1 puede durar 2,5 s a 0,6×, pero el título quedaría menos de 2 s entero en pantalla.
+
+**Lectura.** Cada pantalla está calculada a unas 3 palabras por segundo, contando desde que entra el primer texto hasta que empieza a salir. Ningún título queda menos de 2 s. Las más justas, a unas 3,2 palabras por segundo, son la 6, la 7 y la 8. Si se alarga alguna, el video pasa de 40 s.
+
+**Música.** La provisoria (`{"generar": {"bpm": 112, "semilla": 7}}`, electrónica) sirve solo para el borrador. Para publicar hace falta una pista con licencia: electrónica luminosa y prolija, de 110 a 120 BPM, sin voz, con pulso marcado y un remate para el barrido. Si cambia el tempo, revisar los cortes.
+
+**Portada en Instagram.** Elegir el cuadro de las herramientas de IA (unos 14,5 s) o el del gancho con el título entero (unos 1,5 s).
+
+## Escenas sujetas a confirmación y alternativas
+Las escenas 1, 3 y 5 usan grabaciones que no sabemos si son reales o recreadas con IA, y la 3 y la 5 muestran negocios de terceros. Se puede armar la previa para revisar internamente, pero **no se publican** hasta tener las confirmaciones. Si un clip no se puede usar, se cambia la escena por la alternativa de abajo, con el mismo id y la misma duración: el resto del video y la música quedan igual.
+
+| Escena | Depende de | Alternativa |
+|---|---|---|
+| 1 (Google Ads) | Que la grabación y las cifras puedan mostrarse; que no se lean el logo ni «www.iita.edu.ar» | Frase sobre azul noche con «Nuevo curso» y «MARKETING DIGITAL + IA» |
+| 3 (Meta Ads) | Permiso de EcoHogar Salta; que la grabación pueda mostrarse; logo de Meta fuera de cuadro | Frase sobre azul noche con «Campañas en Instagram y Facebook» |
+| 5 (Sitio) | Permiso de Nutreando / Ana Ardiles; saber si el sitio se hizo con IA o en el IITA (si no, no presentarlo como ejemplo del curso); precios ilegibles | Frase sobre azul noche con «Páginas web y landing pages con IA» |
+| 7 (Reconocimiento) | Que el reconocimiento se pueda afirmar tal como está (no hace falta el nombre ni el año en pantalla) | Pantalla de otros contenidos (ver abajo), con la misma duración |
+
+Bloques para reemplazar en `montaje.json`:
+```json
+{"id": "01-gancho", "plantilla": "frase", "dur": 2.7,
+ "params": {"fondo": "noche", "velo": "no", "posicion": "centro", "antetitulo": "Nuevo curso",
+            "titulo": "MARKETING DIGITAL\u00a0+\u00a0IA", "entra": 0, "paso": 0.3}}
+
+{"id": "03-campanas", "plantilla": "frase", "dur": 2.7,
+ "params": {"fondo": "noche", "velo": "no", "posicion": "centro",
+            "titulo": "Campañas en Instagram y Facebook", "entra": 0.1}}
+
+{"id": "05-web", "plantilla": "frase", "dur": 3.2,
+ "params": {"fondo": "noche", "velo": "no", "posicion": "centro",
+            "titulo": "Páginas web y landing pages con IA", "entra": 0.1}}
+
+{"id": "07-google", "plantilla": "destacados", "dur": 4.8,
+ "params": {"etiqueta": "También aprendés",
+            "items": "SEO y Google Analytics|Contenidos con IA|Automatización",
+            "entra": 0.3, "paso": 0.35}}
+```
+Si se reemplaza la escena 7, el id puede quedar como está o cambiarse a `07-contenidos` (no hay transiciones que dependan de él).
+
+Si fallan los tres clips, el video queda todo en placas azules. Lo mejor en ese caso es grabar material nuevo (ver «Material que convendría grabar»).
+
+## Decisiones y excepciones al manual
+- **Pantalla de «otros contenidos» fuera del corte principal.** Con las nueve escenas a 3 palabras por segundo, el video ya llega a 39,6 s. Sumar «SEO y Google Analytics | Contenidos con IA | Automatización» lo llevaría a unos 43 s, más de los 30–40 s pedidos. Las demás pantallas tenían prioridad porque las pidió la persona: el título, la frase de impacto, las herramientas de IA, el reconocimiento, los horarios con la modalidad y la duración, y el cierre. La lista completa de contenidos va en el texto de la publicación. La pantalla queda armada como alternativa de la escena 7, o para sumarla si se acepta un reel de unos 43 s (el manual permite hasta 45).
+- **Gancho con «Nuevo curso»** en lugar de «Nuevo curso presencial». Así el gancho tiene 6 palabras y entra en 2,7 s a 3 palabras por segundo. «Presencial» aparece en los horarios y en el cierre.
+- **«MARKETING DIGITAL + IA» en mayúsculas**, como lo escribió la persona. El manual reserva las mayúsculas sostenidas para etiquetas cortas, pero este es el título principal del brief y tiene 4 palabras. Si el revisor lo pide, se cambia a «Marketing digital + IA».
+- **Título de 7 palabras** en la escena 5 («Páginas web y landing pages con IA»), uno más que el máximo del manual. Es el texto exacto del pedido y queda 2,5 s en pantalla.
+- **Frase de impacto partida** entre título («Potenciá tu negocio») y bajada (el resto), sin cambiar ninguna palabra. Son 15 palabras y quedan 5,1 s en pantalla.
+- **Etiqueta de horarios: «Dos opciones de horario»** en lugar de «Dos horarios». Así no se entiende que se cursa lunes y miércoles. Usa las palabras de la persona («Dos opciones de horarios presenciales») y entra en un renglón (23 caracteres). Si se prefiere «Dos horarios», se cambia solo la etiqueta.
+- **Reconocimiento con el logo del IITA arriba**, para que se entienda que el reconocido es el instituto y no el curso. Va sin el logo de Google.
+- **Herramientas y plataformas solo con su nombre**, en la tipografía del IITA, sin logos y sin decir qué hace cada una.
+- **Sin fundidos.** El manual pide corte directo. Además, un fundido obliga a sacar el texto antes de que empiece y a hacerlo entrar después de que termine, y estas pantallas ya están al límite de lectura. Hay un solo barrido de marca.
+- **Duraciones al pulso de 112 BPM** (un tiempo dura 0,536 s), redondeadas a décimas, y no en múltiplos de 0,5 s, porque la música pedida no es de 120 BPM. Los clips duran de 2,7 a 3,2 s, como se pidió. Las placas con más texto duran lo que piden 3 palabras por segundo.
+- **Ampliación de los clips.** A 1,2 de zoom, las copias de 848 px quedan ampliadas al 153 %, y la del teléfono, al 127 %. Las dos pasan el 120 % del manual. No se puede evitar con estas copias de WhatsApp. Con los originales a 1920×1080 no haría falta ampliar.
+
+## Material que convendría grabar
+Las tres grabaciones son de baja resolución, posiblemente recreadas y con datos o nombres de terceros. Para una pieza que se va a promocionar, conviene reemplazarlas por material propio:
+- **Panel de Google Ads del IITA** (o una cuenta de demostración rotulada como tal): grabación de pantalla a 1920×1080 o más y 30 fps, de 10 a 15 s, con un recorrido lento por las métricas y el gráfico. Que lo haga la persona docente del curso.
+- **Meta Business Suite armando un anuncio de una publicación del IITA**, no de un negocio de terceros: igual formato, de 10 a 15 s.
+- **Una landing page hecha en el curso** (por ejemplo, la de este mismo curso) en un teléfono: grabación vertical de 1080×1920, de 10 a 15 s, con un desplazamiento suave. En vertical llena la pantalla del reel.
+- **Claude Code, Google Antigravity u OpenAI Codex en uso**, por ejemplo armando esa landing page: de 10 a 15 s de pantalla. Serviría para mostrar las herramientas en lugar de solo nombrarlas, si la persona confirma qué se ve en el curso.
+- **El aula de la Sede Centro con alumnos trabajando** (solo con autorización de imagen): de 5 a 10 s, en horizontal con aire o directamente en vertical.
+
+## Pendiente antes de publicar
+- [ ] Confirmar si las grabaciones son reales o recreadas con IA, si las cifras de Google Ads son reales o de demostración, y los permisos de EcoHogar Salta y Nutreando / Ana Ardiles. Si algo no se confirma, usar las alternativas.
+- [ ] Pedir los originales como documento o volver a grabar (ver arriba).
+- [ ] Confirmar el WhatsApp del cierre para este curso.
+- [ ] Confirmar la fecha de inicio o si se dice «inscripciones abiertas». Hoy no aparece en pantalla.
+- [ ] Confirmar el reconocimiento de Google Argentina (nombre, año, constancia), aunque en pantalla vaya sin esos datos.
+- [ ] Confirmar con la persona que las herramientas y las plataformas van sin logos.
+- [ ] Revisar en la previa que no se lean el logo de Google Ads, el de Meta, «www.iita.edu.ar» ni los precios de la tienda.
+- [ ] Cambiar la música provisoria por una con licencia y guardar el comprobante en la carpeta del video.
+- [ ] Confirmar la fecha de publicación y si hace falta la versión 16:9. En 16:9 los clips irían a pantalla completa, ampliados más del doble: harían falta los originales.
+- [ ] Aprobación final de la persona.
+
+## Para promocionarlo
+Instagram ya rechazó una promoción por «baja resolución» (ver `docs/publicar.md`):
+- Para el anuncio, usar `salida/2026-12-26_marketing-digital-ia-anuncio-9x16.mp4` (1440×2560, con mucha tasa de bits). Para el reel común, la versión de 1080×1920.
+- Lo mejor es crear el anuncio desde Meta Business Suite o el Administrador de anuncios en la computadora, subiendo el archivo directo. Si hay que pasarlo al teléfono, por WhatsApp solo como **documento**, nunca como video.
+- En Instagram, activar «Subir con la máxima calidad».
+- Aunque el archivo pase el control de Meta, las ventanas con las grabaciones van a verse algo blandas mientras se usen las copias de 848×478.
+
+## Texto sugerido para la publicación
+> MARKETING DIGITAL + IA: nuevo curso presencial en el IITA.
+>
+> Potenciá tu negocio con las herramientas de inteligencia artificial que están transformando el marketing digital. Para emprendedores, empresarios, comerciantes y profesionales que quieren captar nuevos clientes y vender más.
+>
+> En el curso vas a trabajar con:
+> · Campañas en Google Ads, Instagram, Facebook y YouTube
+> · Redes sociales con Meta Business Suite
+> · SEO en Google, Google Analytics y métricas
+> · Imágenes, videos y contenidos publicitarios con IA
+> · Automatización de procesos de marketing
+> · Páginas web y landing pages con IA
+> · Análisis de la competencia y estrategias comerciales
+> · Herramientas inteligentes aplicadas a los negocios
+> · Claude Code, Google Antigravity y OpenAI Codex en estrategias de marketing digital
+>
+> Clases 100 % prácticas con campañas reales, asesoramiento personalizado y clases grabadas disponibles para los alumnos.
+>
+> 3 meses (12 clases). Presencial, Sede Centro.
+> Dos opciones de horario: lunes de 15:00 a 17:30 h o miércoles de 19:00 a 21:30 h.
+>
+> El IITA fue reconocido por Google Argentina por el uso de herramientas de marketing digital.
+>
+> Pedí información e inscribite por WhatsApp: +54 9 387 544-2676 [CONFIRMAR: número para este curso]
+>
+> #IITA #MarketingDigital #InteligenciaArtificial #Emprendedores #Salta
+
+Va sin precio, como pidió la persona.

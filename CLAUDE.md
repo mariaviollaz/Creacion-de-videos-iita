@@ -35,7 +35,7 @@ El orden es (archivista, si el video usa la biblioteca) → guionista → (aprob
 | `python3 herramientas/musica_provisoria.py --out m.wav --dur 32 [--estilo navidad]` | Música provisoria sin derechos para borradores (no para publicar). `navidad`: piano y campanitas |
 | `cd app && npm start` | App web para pedir videos (ver [`app/README.md`](app/README.md)). Sus datos del instituto están en `app/contexto/instituto.md`: si se confirma un dato pendiente, actualizarlo también ahí |
 
-Plantillas disponibles en [`plantillas/`](plantillas/): `intro`, `placa`, `escena` (foto o clip con texto), `zocalo`, `transicion`, `cierre`, `frase` (frase centrada y serena, para videos emotivos o de campaña) y `tarjeta-regalo` (revelación de una Gift Card con el logo). Los parámetros están documentados al principio de cada archivo. Funcionan en 16:9 y 9:16.
+Plantillas disponibles en [`plantillas/`](plantillas/): `intro`, `placa`, `escena` (foto o clip con texto), `zocalo`, `transicion`, `cierre`, `frase` (frase centrada y serena, para videos emotivos o de campaña), `tarjeta-regalo` (revelación de una Gift Card con el logo) y `destacados` (de 1 a 4 tarjetas que entran una tras otra: herramientas, horarios, beneficios). Los parámetros están documentados al principio de cada archivo. Funcionan en 16:9 y 9:16.
 
 Requisitos de la computadora: ver [`docs/instalacion.md`](docs/instalacion.md).
 

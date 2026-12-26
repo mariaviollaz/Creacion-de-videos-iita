@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Destacados · IITA</title>
+<!--
+  De 1 a 4 tarjetas que entran una tras otra, cada una con un nombre grande y un detalle.
+  Sirve para destacar herramientas, horarios, beneficios o datos de un curso sin saturar.
+  En 9:16 y 1:1 las tarjetas van apiladas; en 16:9, en fila.
+  Parámetros:
+    etiqueta  texto corto en mayúsculas espaciadas y naranja, arriba (opcional)
+    titulo    hasta ~6 palabras, arriba de las tarjetas (opcional)
+    items     los nombres, separados con "|": "Claude Code|Google Antigravity|OpenAI Codex"
+              (hasta 4; cada uno, hasta ~20 caracteres)
+    detalles  una línea por tarjeta, en el mismo orden, separadas con "|" (opcional; se puede
+              dejar alguna vacía: "Lunes|" )
+    nota      una línea debajo de las tarjetas, hasta ~8 palabras (opcional)
+    marca     1 | 0 (por defecto): logo en negativo arriba, para usarla como placa
+    fondo     noche (por defecto, con una trama de puntos muy suave) | transparente
+    entra     segundo en que aparece el primer elemento (0.3)
+    paso      segundos entre una tarjeta y la siguiente (0.35)
+    sale      segundo en que todo se va (por defecto, 0.6 s antes del final; "no" = queda)
+    formato   16x9 | 9x16 | 1x1      dur  recomendado 4–6 s      salida  1 | 0
+  Respeta las zonas seguras: en 9:16 el bloque va entre los 250 px de arriba y los 420 de abajo.
+-->
+<link rel="stylesheet" href="base.css">
+<style>
+  body { background: transparent; }
+  body[data-fondo="noche"] {
+    background:
+      radial-gradient(circle, rgba(255,255,255,.075) 1.6px, transparent 2px) 0 0 / 44px 44px,
+      radial-gradient(circle at 78% 18%, #1d4a92 0%, var(--iita-noche) 62%);
+  }
+  /* La trama se apaga hacia los bordes para que no compita con el texto */
+  .trama { position: absolute; inset: 0; pointer-events: none;
+           background: radial-gradient(ellipse 70% 60% at 50% 50%, transparent 0%, rgba(14,34,72,.55) 100%); }
+  body:not([data-fondo="noche"]) .trama { display: none; }
+
+  .bloque { position: absolute; left: 120px; right: 120px; top: 120px; bottom: 120px;
+            display: flex; flex-direction: column; justify-content: center; }
+  .logo { display: block; height: 110px; margin: 0 auto 44px; }
+  .etiqueta { font: 600 30px/1.2 var(--fuente-texto); letter-spacing: .22em; text-transform: uppercase;
+              color: var(--iita-naranja); text-align: center; margin-bottom: 22px; }
+  h1 { font: 800 76px/1.08 var(--fuente-titulos); color: var(--iita-blanco); text-align: center;
+       text-wrap: balance; margin-bottom: 52px; }
+
+  .tarjetas { display: flex; gap: 32px; }
+  .tarjeta { position: relative; flex: 1; padding: 40px 44px 40px 62px; border-radius: 28px;
+             background: linear-gradient(135deg, rgba(255,255,255,.10), rgba(255,255,255,.04));
+             border: 1.5px solid rgba(255,255,255,.16);
+             box-shadow: 0 18px 50px rgba(5,14,32,.35); overflow: hidden; }
+  .barra { position: absolute; left: 0; top: 0; bottom: 0; width: 12px; background: var(--iita-naranja);
+           transform-origin: top; }
+  .nombre { font: 800 58px/1.1 var(--fuente-titulos); color: var(--iita-blanco); text-wrap: balance; }
+  .detalle { font: 500 34px/1.3 var(--fuente-texto); color: rgba(255,255,255,.84); margin-top: 12px; }
+  .nota { font: 600 36px/1.35 var(--fuente-texto); color: var(--iita-blanco); text-align: center;
+          margin-top: 48px; text-wrap: balance; }
+
+  /* Vertical y cuadrado: tarjetas apiladas */
+  .f-9x16 .bloque { left: 80px; right: 80px; top: 250px; bottom: 420px; }
+  .f-9x16 .tarjetas, .f-1x1 .tarjetas { flex-direction: column; gap: 26px; }
+  .f-9x16 .etiqueta { font-size: 32px; }
+  .f-9x16 h1 { font-size: 80px; margin-bottom: 56px; }
+  .f-9x16 .nombre { font-size: 62px; }
+  .f-9x16 .detalle { font-size: 38px; }
+  .f-9x16 .nota { font-size: 38px; }
+  .f-9x16 .logo { height: 130px; }
+  .f-1x1 .bloque { left: 80px; right: 80px; top: 70px; bottom: 70px; }
+  .f-1x1 h1 { font-size: 60px; margin-bottom: 36px; }
+  .f-1x1 .tarjeta { padding: 26px 36px 26px 52px; }
+  .f-1x1 .nombre { font-size: 46px; }
+  .f-1x1 .detalle { font-size: 30px; margin-top: 6px; }
+  .f-1x1 .logo { height: 90px; margin-bottom: 28px; }
+
+  @keyframes entrar-tarjeta { from { opacity: 0; transform: translateX(-36px); filter: blur(8px); }
+                              to   { opacity: 1; transform: none; filter: blur(0); } }
+  @keyframes subir { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+  @keyframes crecer-alto { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+  @keyframes espaciar { from { opacity: 0; letter-spacing: .32em; } to { opacity: 1; letter-spacing: .22em; } }
+  @keyframes irse { from { opacity: 1; } to { opacity: 0; } }
+  .logo, .etiqueta, h1, .tarjeta, .barra, .nota { animation-fill-mode: both; }
+</style>
+</head>
+<body class="con-salida" data-dur="5" data-fondo="noche">
+  <div class="trama"></div>
+  <div class="bloque">
+    <img class="logo" src="../marca/logo/iita-logo-negativo.png" alt="IITA">
+    <div class="etiqueta" data-param="etiqueta" data-opcional></div>
+    <h1 data-param="titulo" data-opcional></h1>
+    <div class="tarjetas"></div>
+    <p class="nota" data-param="nota" data-opcional></p>
+  </div>
+  <script>
+    // Antes de base.js: arma las tarjetas y fija los tiempos de cada elemento.
+    (function () {
+      const q = new URLSearchParams(location.search);
+      const b = document.body;
+      if (q.get("marca") !== "1") document.querySelector(".logo").remove();
+      const items = (q.get("items") || "Primero|Segundo|Tercero").split("|").slice(0, 4);
+      const detalles = (q.get("detalles") || "").split("|");
+      const caja = document.querySelector(".tarjetas");
+      items.forEach((txt, i) => {
+        const t = document.createElement("div");
+        t.className = "tarjeta";
+        t.innerHTML = '<div class="barra"></div><div class="nombre"></div>';
+        t.querySelector(".nombre").textContent = txt.trim();
+        const d = (detalles[i] || "").trim();
+        if (d) {
+          const p = document.createElement("div");
+          p.className = "detalle";
+          p.textContent = d;
+          t.appendChild(p);
+        }
+        caja.appendChild(t);
+      });
+
+      const dur = parseFloat(q.get("dur") || b.dataset.dur);
+      const entra = parseFloat(q.get("entra") || "0.3");
+      const paso = parseFloat(q.get("paso") || "0.35");
+      const sale = q.get("sale") === "no" ? null : parseFloat(q.get("sale") || String(dur - 0.6));
+      const curva = "cubic-bezier(0.22, 1, 0.36, 1)";
+      const anim = (el, entrada) => {
+        el.style.animation = entrada + (sale === null ? "" : `, irse .5s ease ${sale}s forwards`);
+      };
+      let t = entra;
+      const logo = document.querySelector(".logo");
+      if (logo) { anim(logo, `aparecer .6s ease ${t}s both`); t += 0.3; }
+      if (q.get("etiqueta")) { anim(document.querySelector(".etiqueta"), `espaciar 1s ${curva} ${t}s both`); t += 0.3; }
+      if (q.get("titulo")) { anim(document.querySelector("h1"), `subir .8s ${curva} ${t}s both`); t += 0.5; }
+      document.querySelectorAll(".tarjeta").forEach((el, i) => {
+        const ti = t + i * paso;
+        anim(el, `entrar-tarjeta .8s ${curva} ${ti}s both`);
+        anim(el.querySelector(".barra"), `crecer-alto .6s ${curva} ${ti + 0.25}s both`);
+      });
+      if (q.get("nota")) anim(document.querySelector(".nota"), `subir .8s ${curva} ${t + items.length * paso + 0.2}s both`);
+    })();
+  </script>
+  <script src="base.js"></script>
+</body>
+</html>
