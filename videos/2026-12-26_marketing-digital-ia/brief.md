@@ -40,12 +40,12 @@ Textos y datos tal cual los dio la persona (26/12/2026):
 ## Material disponible
 - **Dónde está**: `biblioteca/medios/2026-12_marketing-digital-ia/`. La persona los mandó por WhatsApp el 26/12/2026 y llegaron comprimidos (848×478). [CONFIRMAR: pedir los originales como documento]
 - **Qué hay**: tres grabaciones de pantalla.
-  - `google-ads-panel.mp4`: panel de Google Ads con la campaña «Marketing Digital - IITA». [CONFIRMAR: ¿cifras reales o demostración?]
-  - `meta-ads-ecohogar.mp4`: Meta Ads de la cuenta «EcoHogar Salta». [CONFIRMAR: ¿negocio real? ¿hay permiso para mostrarlo?]
-  - `sitio-nutreando.mp4`: sitio web de «Nutreando / Ana Ardiles», en un teléfono. [CONFIRMAR: ¿negocio real? ¿hay permiso para mostrarlo?]
+  - `google-ads-panel.mp4`: panel de Google Ads con la campaña «Marketing Digital - IITA». Recreación con IA: las cifras no son reales.
+  - `meta-ads-ecohogar.mp4`: Meta Ads de la cuenta «EcoHogar Salta». Recreación con IA; el nombre de la cuenta va tapado. [CONFIRMAR: ¿el negocio existe?]
+  - `sitio-nutreando.mp4`: sitio web de «Nutreando / Ana Ardiles», en un teléfono. Recreación con IA; la dirección del sitio y los precios van tapados. [CONFIRMAR: ¿el negocio existe?]
 - **Autorización de imagen**: en el sitio de Nutreando (0–2,9 s) aparece una foto recortada de una mujer; ese tramo no se usa. Los nombres, cifras y precios de negocios de terceros necesitan permiso.
 - **Revisión del archivista (26/12/2026)**:
-  - En los tres clips el texto chico tiene palabras que no existen (por ejemplo, «Patrocinado» se lee «Potbatcd»). Parecen recreaciones hechas con IA, no grabaciones reales. [CONFIRMAR: ¿son reales o generados?] Si son generados, no se pueden presentar como resultados ni como «captura original» (lo dicen las placas de Nutreando).
+  - En los tres clips el texto chico tiene palabras que no existen (por ejemplo, «Patrocinado» se lee «Potbatcd»). **Confirmado por la persona (26/12/2026): son recreaciones hechas con IA.** Se usan solo como imagen ilustrativa, con el rótulo «Imagen ilustrativa» en pantalla. No se presentan como resultados ni como «captura original» (lo dicen las placas de Nutreando, que no se usan).
   - El anuncio del panel de Google Ads dice www.iita.edu.ar, y el sitio oficial es iita.com.ar. Ese tramo no se usa.
   - Se ven los logos de Google Ads y Meta arriba a la izquierda, y precios de los negocios ($ 45.000, $ 44.000, $ 208.149). Se recortan.
   - En la biblioteca no hay otro material adecuado: las aulas y pantallas que hay son de cursos para chicos.
@@ -61,3 +61,4 @@ Textos y datos tal cual los dio la persona (26/12/2026):
 | Fecha | Versión | Qué cambió |
 |---|---|---|
 | 26/12/2026 | brief | Pedido de la persona con textos, contenidos, horarios y tres grabaciones de pantalla |
+| 26/12/2026 | guion v1 y borrador | Guion de 39,6 s en 9 escenas. La persona confirmó que los tres clips son recreaciones con IA: van con «Imagen ilustrativa» y con nombres, dirección y precios tapados. Borrador 9:16 con música provisoria (−14,0 LUFS, −1,4 dBTP), pendiente de aprobación |

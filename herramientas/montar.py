@@ -44,6 +44,10 @@ el clip ocupa la tarjeta (franja 16:9 a lo ancho); si no, ocupa toda la pantalla
 plantilla se superpone con transparencia. "velocidad" (0.5–2) acelera o ralentiza el clip;
 "zoom" (1–1.2: el manual no permite ampliar más de un 120 %) lo acerca y "enfoque" ("x% y%", como en la plantilla escena) elige qué parte se ve.
 Cada formato puede tener su propio "video" dentro de su bloque de ajustes ("9x16": {"video": {…}}).
+"tapar": [[x, y, ancho, alto], …], en píxeles del clip original, borra esas zonas rellenándolas
+con lo que las rodea (FFmpeg delogo): para nombres, direcciones, precios o patentes que no
+deben verse. Funciona bien sobre fondos lisos, como pantallas de aplicaciones; sobre caras o
+fondos con detalle deja una mancha, y en ese caso conviene elegir otro tramo o encuadre.
 
 Salida: <carpeta del montaje>/salida/<nombre>-<formato>.mp4, más una hoja de contactos y el
 control técnico de verificar_video.py. Los intermedios quedan en trabajo/<formato>/.
@@ -109,7 +113,8 @@ def filtro_clip(ancho, alto, video, con_velocidad=True):
     # PTS-STARTPTS: después de -ss el primer cuadro del clip no queda en 0 (p. ej. 0,017 s) y el
     # overlay sacaba el primer cuadro sin el clip (en la previa, la tarjeta quedaba vacía).
     vel = f"setpts=(PTS-STARTPTS)/{velocidad}," if velocidad != 1 else "setpts=PTS-STARTPTS,"
-    return (f"{vel}scale={zw}:{zh}:force_original_aspect_ratio=increase:flags=lanczos,"
+    tapar = "".join(f"delogo=x={int(x)}:y={int(y)}:w={int(a)}:h={int(b)}," for x, y, a, b in video.get("tapar", []))
+    return (f"{tapar}{vel}scale={zw}:{zh}:force_original_aspect_ratio=increase:flags=lanczos,"
             f"crop={ancho}:{alto}:(iw-{ancho})*{px}:(ih-{alto})*{py},fps={FPS},setsar=1")
 
 
@@ -222,8 +227,11 @@ def preparar_musica(montaje, total, carpeta):
         correr(cmd)
     salida_fade = max(0.0, total - 1.8)
     tmp = carpeta / "musica-cortada.wav"
+    # Corte en 16 kHz: la energía muy aguda (platillos, ruido) hace que la codificación AAC suba
+    # los picos varios dB (una música electrónica pasó de -1,8 a +3,1 dBTP). Lo que está por
+    # encima casi no se oye, y el AAC lo recorta igual.
     correr(["ffmpeg", "-y", "-loglevel", "error", "-i", origen, "-t", str(total), "-af",
-            f"afade=t=out:st={salida_fade}:d=1.8", "-ar", "48000", "-ac", "2", str(tmp)])
+            f"lowpass=f=16000:poles=2,afade=t=out:st={salida_fade}:d=1.8", "-ar", "48000", "-ac", "2", str(tmp)])
     med = medir_lufs(tmp)
     correr(["ffmpeg", "-y", "-loglevel", "error", "-i", str(tmp), "-af",
             f"loudnorm=I=-14:TP={TP_OBJETIVO}:LRA=11:linear=true:"

@@ -5,7 +5,7 @@
   "escenas": [
     {"id": "01-gancho", "plantilla": "escena", "dur": 2.7,
      "video": {"archivo": "biblioteca/medios/2026-12_marketing-digital-ia/google-ads-panel.mp4", "desde": 0, "velocidad": 0.55},
-     "params": {"encuadre": "tarjeta", "etiqueta": "Nuevo curso", "titulo": "MARKETING DIGITAL\u00a0+\u00a0IA"},
+     "params": {"encuadre": "tarjeta", "etiqueta": "Nuevo curso", "titulo": "MARKETING DIGITAL\u00a0+\u00a0IA", "aviso": "Imagen ilustrativa"},
      "9x16": {"video": {"zoom": 1.2, "enfoque": "0% 100%"}}},
 
     {"id": "02-frase", "plantilla": "frase", "dur": 5.9,
@@ -15,8 +15,9 @@
                 "entra": 0.1, "paso": 0.6}},
 
     {"id": "03-campanas", "plantilla": "escena", "dur": 2.7,
-     "video": {"archivo": "biblioteca/medios/2026-12_marketing-digital-ia/meta-ads-ecohogar.mp4", "desde": 6.15, "velocidad": 0.6},
-     "params": {"encuadre": "tarjeta", "titulo": "Campañas en Instagram y Facebook"},
+     "video": {"archivo": "biblioteca/medios/2026-12_marketing-digital-ia/meta-ads-ecohogar.mp4", "desde": 6.15, "velocidad": 0.6,
+               "tapar": [[555, 150, 88, 30], [553, 383, 180, 42]]},
+     "params": {"encuadre": "tarjeta", "titulo": "Campañas en Instagram y Facebook", "aviso": "Imagen ilustrativa"},
      "9x16": {"video": {"zoom": 1.2, "enfoque": "100% 45%"}}},
 
     {"id": "04-ia", "plantilla": "destacados", "dur": 4.2,
@@ -25,13 +26,14 @@
                 "entra": 0.5, "paso": 0.4}},
 
     {"id": "05-web", "plantilla": "escena", "dur": 3.2,
-     "video": {"archivo": "videos/2026-12-26_marketing-digital-ia/trabajo/clips/sitio-telefono.mp4", "desde": 9.35, "velocidad": 0.8},
-     "params": {"encuadre": "tarjeta", "titulo": "Páginas web y landing pages con IA"}},
+     "video": {"archivo": "videos/2026-12-26_marketing-digital-ia/trabajo/clips/sitio-telefono.mp4", "desde": 9.35, "velocidad": 0.8,
+               "tapar": [[350, 45, 92, 20], [340, 289, 74, 30], [432, 289, 76, 30]]},
+     "params": {"encuadre": "tarjeta", "titulo": "Páginas web y landing pages con IA", "aviso": "Imagen ilustrativa"}},
 
     {"id": "06-diferenciales", "plantilla": "destacados", "dur": 5.4,
      "params": {"items": "Clases 100\u00a0% prácticas|Asesoramiento personalizado|Clases grabadas",
                 "detalles": "Con campañas reales||Disponibles para los alumnos",
-                "entra": 0.3, "paso": 0.35}},
+                "entra": 0.1, "paso": 0.35}},
 
     {"id": "07-google", "plantilla": "frase", "dur": 4.8,
      "params": {"fondo": "noche", "velo": "no", "posicion": "centro", "marca": 1,
@@ -44,7 +46,7 @@
                 "items": "Lunes|Miércoles",
                 "detalles": "15:00 a 17:30 h|19:00 a 21:30 h",
                 "nota": "Presencial\u00a0· Sede\u00a0Centro\u00a0· 3\u00a0meses (12\u00a0clases)",
-                "entra": 0.3, "paso": 0.4}},
+                "entra": 0.1, "paso": 0.4}},
 
     {"id": "09-cierre", "plantilla": "cierre", "dur": 4.2,
      "params": {"mensaje": "Pedí información e inscribite",

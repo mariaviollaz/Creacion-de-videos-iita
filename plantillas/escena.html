@@ -22,6 +22,10 @@
                 Sirve para fotos y videos horizontales en formato vertical. En 16:9 no cambia nada.
                 Tarjeta en 9:16: x 0, y 840, 1080×608.  En 1:1: x 0, y 400, 1080×608.
     marca       1 (por defecto) muestra el logo chico arriba | 0 lo oculta
+    aviso       texto chico en un recuadro azul, por ejemplo "Imagen ilustrativa" o "Imagen generada
+                con IA" (opcional). En tarjeta va arriba a la derecha, sobre el video; con la foto
+                completa, arriba a la derecha. Para material recreado o generado que no muestra un
+                caso real
     fondo       noche (por defecto, si no hay imagen) | transparente (para superponer sobre video con --alpha)
     formato     16x9 | 9x16 | 1x1     dur  recomendado 3–5 s     salida  1 | 0
 
@@ -87,6 +91,14 @@
   body.tarjeta:not(.f-16x9) .velo { display: none; }
   body.tarjeta.f-9x16 .logo { top: 270px; bottom: auto; left: 80px; right: auto; }
   body.tarjeta.f-1x1 .logo { display: none; }
+  .aviso { position: absolute; right: 96px; top: 64px; padding: 8px 16px; border-radius: 10px;
+           background: rgba(10,26,56,.78); color: #fff; font: 500 24px/1.2 var(--fuente-texto);
+           letter-spacing: .02em; animation: aparecer .5s ease .2s both; }
+  .f-9x16 .aviso { right: 80px; top: 270px; }
+  .f-1x1 .aviso { right: 60px; top: 60px; }
+  /* En tarjeta, arriba a la derecha, justo encima del video: montar.py pone el clip por encima
+     de la plantilla, así que dentro del recuadro no se vería. */
+  body.tarjeta:not(.f-16x9) .aviso { right: 80px; top: calc(var(--tarjeta-y) - 58px); }
 
   /* Vertical: respeta 250 px arriba, 420 px abajo y 60 px a los costados */
   .f-9x16 .texto { left: 80px; right: 80px; }
@@ -127,6 +139,7 @@
   <div class="velo"></div>
   <div class="franja-iita franja-tarjeta"><span></span><span></span><span></span><span></span></div>
   <img class="logo" src="../marca/logo/iita-logo-negativo.png" alt="IITA">
+  <div class="aviso" data-param="aviso" data-opcional></div>
   <div class="texto">
     <div class="etiqueta" data-param="etiqueta" data-opcional>Etiqueta</div>
     <h1 data-param="titulo" data-opcional>Título de la escena</h1>
