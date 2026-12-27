@@ -27,7 +27,7 @@
 | 6 | 0:19,8–0:23,0 | Ventana con un teléfono sobre azul (`sitio-nutreando.mp4`, de 9,6 a 11,9 s a 0,72×, recortado al teléfono; antes de 9,6 s el teléfono todavía se desliza y las zonas tapadas quedan corridas): tienda online y clic en «Ver producto». La dirección del sitio y los precios van tapados. Rótulo «Imagen ilustrativa» arriba a la derecha de la ventana (recreación hecha con IA). | Título: «Páginas web y landing pages con IA» | — | `escena` en tarjeta |
 | 7 | 0:23,0–0:26,3 | Ventana con la foto del aula (`aula-marketing-docente.jpg`): alumnos adultos frente a las computadoras y el docente junto a la pantalla con «Marketing digital». Acercamiento lento hacia el docente | Título: «Modalidad presencial» / Bajada: «Sede Centro» | — | `escena` en tarjeta, con foto |
 | 8 | 0:26,3–0:30,0 | Placa azul noche con dos tarjetas | «Clases 100 % prácticas» con el detalle «Con campañas reales» / «Asesoramiento personalizado» | — | `destacados` |
-| 9 | 0:30,0–0:34,3 | Ventana con la foto del aula y la diapositiva «Marketing digital» con el logo del IITA (`aula-marketing-diapositiva.jpg`) | Título: «Reconocido por Google Argentina» / Bajada: «por el uso de herramientas de marketing digital.» | — | `escena` en tarjeta, con foto |
+| 9 | 0:30,0–0:34,3 | Ventana con la foto del aula y la diapositiva «Marketing digital» con el logo del IITA (`aula-marketing-diapositiva.jpg`). Acercamiento anclado al borde derecho (`enfoque` «100% 35%») para no cortar al docente; el texto queda hasta el corte | Título: «Reconocido por Google Argentina» / Bajada: «por el uso de herramientas de marketing digital.» | — | `escena` en tarjeta, con foto |
 | 10 | 0:34,3–0:40,7 | Placa azul noche con dos tarjetas grandes y una nota | Etiqueta: «Dos opciones de horario» / «Lunes»: «15:00 a 17:30 h» / «Miércoles»: «19:00 a 21:30 h» / Nota: «Presencial · Sede Centro · 3 meses (12 clases)» | — | `destacados` |
 | 11 | 0:40,7–0:45,0 | Cierre sobre blanco: logo a color y franja de cuatro colores | Mensaje: «Pedí información e inscribite» / Redes: «WhatsApp: +54 9 387 544-2676» [CONFIRMAR: ¿el mismo número para este curso?] / Web: «Presencial · Sede Centro» | — (acorde final) | `cierre` |
 
@@ -135,7 +135,7 @@ Si fallan los tres clips, el video queda todo en placas azules. Lo mejor en ese 
 - **Etiqueta de horarios: «Dos opciones de horario»** en lugar de «Dos horarios». Así no se entiende que se cursa lunes y miércoles. Usa las palabras de la persona («Dos opciones de horarios presenciales») y entra en un renglón (23 caracteres). Si se prefiere «Dos horarios», se cambia solo la etiqueta.
 - **Reconocimiento con el logo del IITA arriba**, para que se entienda que el reconocido es el instituto y no el curso. Va sin el logo de Google.
 - **Rótulo «Imagen ilustrativa» y zonas tapadas.** Las grabaciones son recreaciones hechas con IA. En una pieza que dice «campañas reales», hay que dejar claro que esas pantallas ilustran y no muestran resultados ni clientes. El rótulo es el parámetro `aviso` de la plantilla escena. Los nombres, la dirección y los precios se borran con `tapar` de `montar.py`, que rellena la zona con lo que la rodea.
-- **Placas hasta el corte** (`sale` "no" en las placas de las escenas 2, 4, 5, 8 y 10; revisión, vuelta 1). Así no quedan pantallas vacías entre escenas, y la escena 3 gana tiempo para que su título se lea más de 2 s antes del barrido.
+- **Textos hasta el corte** (`sale` "no" en las placas de las escenas 2, 4, 5, 8 y 10, y `salida` "0" en las escenas con ventana 6, 7 y 9; revisiones de la v1 y la v2). Así no quedan pantallas vacías entre escenas, y la escena 3 gana tiempo para que su título se lea más de 2 s antes del barrido.
 - **Herramientas y plataformas solo con su nombre**, en la tipografía del IITA, sin logos y sin decir qué hace cada una.
 - **Sin fundidos.** El manual pide corte directo. Además, un fundido obliga a sacar el texto antes de que empiece y a hacerlo entrar después de que termine, y estas pantallas ya están al límite de lectura. Hay un solo barrido de marca.
 - **Duraciones al pulso de 112 BPM** (un tiempo dura 0,536 s), redondeadas a décimas, y no en múltiplos de 0,5 s, porque la música pedida no es de 120 BPM. Los clips duran de 2,7 a 3,2 s, como se pidió. Las placas con más texto duran lo que piden 3 palabras por segundo.
@@ -153,7 +153,9 @@ Las tres grabaciones son de baja resolución, recreadas con IA y con nombres de 
 - [x] Las grabaciones son recreaciones hechas con IA (confirmado el 26/12/2026). Van como imagen ilustrativa, con los nombres, la dirección y los precios tapados.
 - [ ] Confirmar si EcoHogar Salta y Nutreando / Ana Ardiles existen y, si existen, si hay permiso. Si no, usar las alternativas.
 - [ ] Pedir los originales como documento o volver a grabar (ver arriba).
-- [ ] Confirmar la autorización de imagen de los alumnos y del docente de las dos fotos del aula (escenas 7 y 9). No se ven menores.
+- [ ] Confirmar la autorización de imagen de los alumnos y del docente de las dos fotos del aula (escenas 7 y 9).
+- [ ] Confirmar que todos los alumnos de las fotos son mayores de edad: la revisión marcó tres que se ven muy jóvenes (dos chicos al fondo de la foto de la escena 7 y una chica de buzo gris que aparece en las dos). Si alguno es menor y no hay constancia, no se usa la foto.
+- [ ] Confirmar que se puede mostrar el nombre del docente, que se lee en la diapositiva de la escena 9, y que las fotos son del aula de la Sede Centro.
 - [ ] Confirmar el WhatsApp del cierre para este curso.
 - [ ] Confirmar la fecha de inicio o si se dice «inscripciones abiertas». Hoy no aparece en pantalla.
 - [ ] Confirmar el reconocimiento de Google Argentina (nombre, año, constancia), aunque en pantalla vaya sin esos datos.

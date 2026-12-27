@@ -34,11 +34,11 @@
     {"id": "06-web", "plantilla": "escena", "dur": 3.2,
      "video": {"archivo": "videos/2026-12-26_marketing-digital-ia/trabajo/clips/sitio-telefono.mp4", "desde": 9.6, "velocidad": 0.72,
                "tapar": [[350, 45, 92, 20], [340, 289, 74, 30], [432, 289, 76, 30]]},
-     "params": {"encuadre": "tarjeta", "titulo": "Páginas web y landing pages con IA", "aviso": "Imagen ilustrativa"}},
+     "params": {"encuadre": "tarjeta", "titulo": "Páginas web y landing pages con IA", "aviso": "Imagen ilustrativa", "salida": "0"}},
 
     {"id": "07-aula", "plantilla": "escena", "dur": 3.233,
      "params": {"encuadre": "tarjeta", "imagen": "biblioteca/medios/2026-12_marketing-digital-ia/aula-marketing-docente.jpg", "enfoque": "75% 50%",
-                "titulo": "Modalidad presencial", "bajada": "Sede Centro"}},
+                "titulo": "Modalidad presencial", "bajada": "Sede Centro", "salida": "0"}},
 
     {"id": "08-diferenciales", "plantilla": "destacados", "dur": 3.733,
      "params": {"items": "Clases 100\u00a0% prácticas|Asesoramiento personalizado",
@@ -46,7 +46,7 @@
                 "entra": 0.1, "paso": 0.35, "sale": "no"}},
 
     {"id": "09-google", "plantilla": "escena", "dur": 4.3,
-     "params": {"encuadre": "tarjeta", "imagen": "biblioteca/medios/2026-12_marketing-digital-ia/aula-marketing-diapositiva.jpg", "enfoque": "60% 35%",
+     "params": {"encuadre": "tarjeta", "imagen": "biblioteca/medios/2026-12_marketing-digital-ia/aula-marketing-diapositiva.jpg", "enfoque": "100% 35%", "salida": "0",
                 "titulo": "Reconocido por Google Argentina",
                 "bajada": "por el uso de herramientas de marketing digital."}},
 
