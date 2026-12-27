@@ -17,7 +17,7 @@ Textos y datos tal cual los dio la persona (26/12/2026):
 - Título principal: «MARKETING DIGITAL + IA»
 - Frase de impacto: «Potenciá tu negocio con las herramientas de inteligencia artificial que están transformando el marketing digital.»
 - Herramientas de IA, para destacar: Claude Code, Google Antigravity y OpenAI Codex.
-- Herramientas que incorpora el curso (la persona, 27/12/2026): Google Ads, Google Analytics, Google SEO – Posicionamiento en buscadores, YouTube Ads, Google Antigravity, Claude Code y OpenAI Codex.
+- Herramientas que incorpora el curso (la persona, 27/12/2026): Google Ads, Google Analytics, Google SEO – Posicionamiento en buscadores, YouTube Ads, Google Antigravity, Claude Code y OpenAI Codex. Después pidió que se vea también Meta Ads.
 - «Integramos herramientas de marketing digital e inteligencia artificial para crear y optimizar campañas publicitarias, analizar resultados, desarrollar sitios web y landing pages, generar contenidos y automatizar procesos de marketing.» (la persona, 27/12/2026)
 - Duración: 3 meses (12 clases).
 - Modalidad presencial, Sede Centro.
@@ -42,7 +42,7 @@ Textos y datos tal cual los dio la persona (26/12/2026):
 ## Material disponible
 - **Dónde está**: `biblioteca/medios/2026-12_marketing-digital-ia/`. La persona los mandó por WhatsApp el 26/12/2026 y llegaron comprimidos (848×478). [CONFIRMAR: pedir los originales como documento]
 - **Qué hay**: tres grabaciones de pantalla y dos fotos del aula.
-  - `aula-marketing-docente.jpg` y `aula-marketing-diapositiva.jpg`: clase de marketing digital en el aula, con alumnos y el docente. Llegaron por el chat el 27/12/2026 (1280×720 y 1280×960). [CONFIRMAR: autorización de imagen de los alumnos y del docente.] [CONFIRMAR: que todos sean mayores de edad; la revisión marcó tres alumnos que se ven muy jóvenes.] [CONFIRMAR: que sean del aula de la Sede Centro y que se pueda mostrar el nombre del docente que se lee en la diapositiva.]
+  - `aula-marketing-docente.jpg` y `aula-marketing-diapositiva.jpg`: clase de marketing digital en el aula, con alumnos y el docente. Llegaron por el chat el 27/12/2026 (1280×720 y 1280×960). Autorización de imagen de los alumnos y del docente, y todos mayores de edad: confirmado por la persona el 27/12/2026. [CONFIRMAR: que sean del aula de la Sede Centro y que se pueda mostrar el nombre del docente que se lee en la diapositiva.]
   - `google-ads-panel.mp4`: panel de Google Ads con la campaña «Marketing Digital - IITA». Recreación con IA: las cifras no son reales.
   - `meta-ads-ecohogar.mp4`: Meta Ads de la cuenta «EcoHogar Salta». Recreación con IA; el nombre de la cuenta va tapado. [CONFIRMAR: ¿el negocio existe?]
   - `sitio-nutreando.mp4`: sitio web de «Nutreando / Ana Ardiles», en un teléfono. Recreación con IA; la dirección del sitio y los precios van tapados. [CONFIRMAR: ¿el negocio existe?]
@@ -68,3 +68,4 @@ Textos y datos tal cual los dio la persona (26/12/2026):
 | 27/12/2026 | v1 | La persona aprobó el guion. Revisión de marca en 2 vueltas: se corrigieron el tiempo del título de la escena 3, las pantallas vacías y el arranque del tramo del teléfono. Queda pendiente de la persona el cambio 4 (redes y web en el cierre). Entregados el reel 9:16 (1080×1920) y la versión para anuncios (1440×2560, 10 Mb/s), los dos de 39,6 s, −14,0 LUFS. Música provisoria |
 | 27/12/2026 | v2 | Pedido de la persona: dos fotos del aula, pantalla de herramientas de marketing (Google Ads, Google Analytics, Google SEO, YouTube Ads), «Modalidad presencial» en lugar de «Clases grabadas». 45,0 s |
 | 27/12/2026 | v2 entregada | Revisión de marca de la v2 en 2 vueltas: acercamiento de la escena 9 anclado a la derecha para no cortar al docente, y textos de las escenas 6, 7 y 9 hasta el corte. Sin cambios pendientes del equipo. Entregados el reel 9:16 y la versión para anuncios, de 45,0 s y −14,0 LUFS. Pendientes de la persona: autorización y edades de las fotos, cierre, WhatsApp, música con licencia |
+| 27/12/2026 | v2.1 | La persona confirmó que todos los alumnos de las fotos son mayores y tienen autorización. Pidió que se vea Meta Ads: pasó a ser el título de la escena 3. 45,0 s |

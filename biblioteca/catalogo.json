@@ -715,12 +715,12 @@
         "logo iita"
       ],
       "personas": "grupo (adultos) y docente",
-      "menores": null,
-      "autorizacion": "pendiente",
+      "menores": false,
+      "autorizacion": "si",
       "destacado": true,
       "momentos": [],
       "drive_id": "",
-      "notas": "Llegó por el chat el 27/12/2026 (1280×960, copia de WhatsApp). La persona pidió sumarla al reel de Marketing Digital + IA. [CONFIRMAR: autorización de imagen de los alumnos y del docente.] La diapositiva muestra el nombre del docente. [CONFIRMAR: edades: la revisión de marca del 27/12/2026 marcó alumnos que se ven muy jóvenes; hasta confirmar que son mayores, tratarla como posible toma con menores.] En 9:16 usarla en tarjeta: la diapositiva con el logo ocupa x 60–100 % e y 10–45 %, y los alumnos, la mitad de abajo.",
+      "notas": "Llegó por el chat el 27/12/2026 (1280×960, copia de WhatsApp). La persona pidió sumarla al reel de Marketing Digital + IA. Autorización de imagen de los alumnos y del docente: confirmada por la persona el 27/12/2026. La diapositiva muestra el nombre del docente. Todos los alumnos son mayores de edad (confirmado por la persona el 27/12/2026). En 9:16 usarla en tarjeta: la diapositiva con el logo ocupa x 60–100 % e y 10–45 %, y los alumnos, la mitad de abajo.",
       "usado_en": [
         "2026-12-26_marketing-digital-ia"
       ],
@@ -749,12 +749,12 @@
         "logo iita"
       ],
       "personas": "grupo (adultos) y docente",
-      "menores": null,
-      "autorizacion": "pendiente",
+      "menores": false,
+      "autorizacion": "si",
       "destacado": true,
       "momentos": [],
       "drive_id": "",
-      "notas": "Llegó por el chat el 27/12/2026 (1280×720, copia de WhatsApp). La persona pidió sumarla al reel de Marketing Digital + IA. [CONFIRMAR: autorización de imagen de los alumnos y del docente.] [CONFIRMAR: edades: la revisión de marca del 27/12/2026 marcó alumnos que se ven muy jóvenes; hasta confirmar que son mayores, tratarla como posible toma con menores.] En 9:16 usarla en tarjeta (1080×608): queda achicada y nítida; a pantalla completa habría que ampliarla más de 2,6 veces. Para el encuadre, la pantalla y el docente están en x 85–100 %; el grupo, en x 10–75 %.",
+      "notas": "Llegó por el chat el 27/12/2026 (1280×720, copia de WhatsApp). La persona pidió sumarla al reel de Marketing Digital + IA. Autorización de imagen de los alumnos y del docente: confirmada por la persona el 27/12/2026. Todos los alumnos son mayores de edad (confirmado por la persona el 27/12/2026). En 9:16 usarla en tarjeta (1080×608): queda achicada y nítida; a pantalla completa habría que ampliarla más de 2,6 veces. Para el encuadre, la pantalla y el docente están en x 85–100 %; el grupo, en x 10–75 %.",
       "usado_en": [
         "2026-12-26_marketing-digital-ia"
       ],

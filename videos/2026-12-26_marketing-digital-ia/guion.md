@@ -20,7 +20,7 @@
 |---|---|---|---|---|---|
 | 1 | 0:00,0–0:02,7 | **Gancho.** Ventana 16:9 sobre azul con el panel de Google Ads (`google-ads-panel.mp4`, de 0 a 1,5 s a 0,55×): las cuatro cifras grandes y el gráfico que sube, y el cursor hace clic en «Campañas». Recorte sin el logo de Google Ads (arriba a la izquierda) ni la dirección del anuncio (abajo a la derecha). Se mueve desde el cuadro 0. Rótulo «Imagen ilustrativa» arriba a la derecha de la ventana (recreación hecha con IA). | Etiqueta: «Nuevo curso» / Título: «MARKETING DIGITAL + IA» | — (arranca la música con un golpe) | `escena` en tarjeta, con el logo negativo chico arriba |
 | 2 | 0:02,7–0:08,1 | Placa azul noche con la frase centrada | Título: «Potenciá tu negocio» / Bajada: «con las herramientas de inteligencia artificial que están transformando el marketing digital.» | — | `frase` (fondo noche) |
-| 3 | 0:08,1–0:11,3 | Ventana con Meta Ads (`meta-ads-ecohogar.mp4`, de 6,15 a 7,93 s a 0,55×; no pasar de 8,0 s, donde vuelve el panel con importes): vista previa de un anuncio de Instagram; se hace clic en «Secuencia» y entra la segunda tarjeta del carrusel. Recorte sin el logo de Meta; el nombre de la cuenta y el texto del anuncio van tapados. Rótulo «Imagen ilustrativa» arriba a la derecha de la ventana (recreación hecha con IA). | Título: «Campañas en Instagram y Facebook» | — | `escena` en tarjeta |
+| 3 | 0:08,1–0:11,3 | Ventana con Meta Ads (`meta-ads-ecohogar.mp4`, de 6,15 a 7,93 s a 0,55×; no pasar de 8,0 s, donde vuelve el panel con importes): vista previa de un anuncio de Instagram; se hace clic en «Secuencia» y entra la segunda tarjeta del carrusel. Recorte sin el logo de Meta; el nombre de la cuenta y el texto del anuncio van tapados. Rótulo «Imagen ilustrativa» arriba a la derecha de la ventana (recreación hecha con IA). | Título: «Meta Ads» / Bajada: «Campañas en Instagram y Facebook» | — | `escena` en tarjeta |
 | — | 0:11,3 | Barrido de cuatro colores | — | golpe de la música | `transicion` |
 | 4 | 0:11,3–0:16,1 | Placa azul noche con trama de puntos. Cuatro tarjetas con barra naranja que entran una tras otra | Etiqueta: «Marketing digital» / Tarjetas: «Google Ads», «Google Analytics», «Google SEO» con el detalle «Posicionamiento en buscadores», «YouTube Ads» | — | `destacados` |
 | 5 | 0:16,1–0:19,8 | La misma placa con tres tarjetas | Etiqueta: «Inteligencia artificial» / Tarjetas: «Claude Code», «Google Antigravity», «OpenAI Codex» | — | `destacados` |
@@ -38,7 +38,7 @@ Sin locución. Para la revisión de textos y como texto alternativo, estos son l
 
 > Nuevo curso. MARKETING DIGITAL + IA.
 > Potenciá tu negocio con las herramientas de inteligencia artificial que están transformando el marketing digital.
-> Campañas en Instagram y Facebook.
+> Meta Ads. Campañas en Instagram y Facebook.
 > Marketing digital: Google Ads, Google Analytics, Google SEO (posicionamiento en buscadores), YouTube Ads.
 > Inteligencia artificial: Claude Code, Google Antigravity, OpenAI Codex.
 > Páginas web y landing pages con IA.
@@ -127,6 +127,7 @@ Si fallan los tres clips, el video queda todo en placas azules. Lo mejor en ese 
 
 ## Decisiones y excepciones al manual
 - **v2 (27/12/2026), pedido de la persona.** Se sumaron las dos fotos del aula (escenas 7 y 9, en la ventana de la tarjeta, porque son de 1280 px: a pantalla completa habría que ampliarlas más de 2,6 veces) y la pantalla de herramientas de marketing con la lista que mandó (escena 4). Se sacó «Clases grabadas» y la modalidad presencial pasó a tener su propia escena con la foto del aula. La frase de integración va en el texto de la publicación, porque en pantalla son 26 palabras. Con eso el reel llega a 45,0 s, el máximo del manual: para entrar, la escena de la IA bajó a 3,8 s y el reconocimiento a 4,3 s.
+- **«Meta Ads» como título de la escena 3** (pedido de la persona, 27/12/2026), con «Campañas en Instagram y Facebook» de bajada. Va sobre la pantalla de Meta y no como quinta tarjeta de la escena 4: así no pasa de 45 s ni de 3 palabras por segundo. El título se lee unos 2,3 s antes del barrido.
 - **Etiquetas «Marketing digital» e «Inteligencia artificial»** en las dos pantallas de herramientas, en lugar de «Herramientas de…»: repiten el título «MARKETING DIGITAL + IA» y ahorran palabras para que la de cuatro tarjetas se lea a 3 palabras por segundo.
 - **Gancho con «Nuevo curso»** en lugar de «Nuevo curso presencial». Así el gancho tiene 6 palabras y entra en 2,7 s a 3 palabras por segundo. «Presencial» aparece en los horarios y en el cierre.
 - **«MARKETING DIGITAL + IA» en mayúsculas**, como lo escribió la persona. El manual reserva las mayúsculas sostenidas para etiquetas cortas, pero este es el título principal del brief y tiene 4 palabras. Si el revisor lo pide, se cambia a «Marketing digital + IA».
@@ -153,8 +154,7 @@ Las tres grabaciones son de baja resolución, recreadas con IA y con nombres de 
 - [x] Las grabaciones son recreaciones hechas con IA (confirmado el 26/12/2026). Van como imagen ilustrativa, con los nombres, la dirección y los precios tapados.
 - [ ] Confirmar si EcoHogar Salta y Nutreando / Ana Ardiles existen y, si existen, si hay permiso. Si no, usar las alternativas.
 - [ ] Pedir los originales como documento o volver a grabar (ver arriba).
-- [ ] Confirmar la autorización de imagen de los alumnos y del docente de las dos fotos del aula (escenas 7 y 9).
-- [ ] Confirmar que todos los alumnos de las fotos son mayores de edad: la revisión marcó tres que se ven muy jóvenes (dos chicos al fondo de la foto de la escena 7 y una chica de buzo gris que aparece en las dos). Si alguno es menor y no hay constancia, no se usa la foto.
+- [x] Autorización de imagen de los alumnos y del docente de las dos fotos del aula (escenas 7 y 9), y todos mayores de edad: confirmado por la persona el 27/12/2026.
 - [ ] Confirmar que se puede mostrar el nombre del docente, que se lee en la diapositiva de la escena 9, y que las fotos son del aula de la Sede Centro.
 - [ ] Confirmar el WhatsApp del cierre para este curso.
 - [ ] Confirmar la fecha de inicio o si se dice «inscripciones abiertas». Hoy no aparece en pantalla.
@@ -179,6 +179,7 @@ Instagram ya rechazó una promoción por «baja resolución» (ver `docs/publica
 >
 > En nuestro curso incorporamos estas herramientas:
 > 🔹 Google Ads
+> 🔹 Meta Ads – Instagram y Facebook
 > 🔹 Google Analytics
 > 🔹 Google SEO – Posicionamiento en buscadores
 > 🔹 YouTube Ads

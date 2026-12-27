@@ -486,3 +486,9 @@ No queda ninguno que pueda hacer el equipo. Según el flujo, como esta es la seg
 - **Horarios**: la nota queda como está, porque la persona pidió que los horarios vayan junto con la modalidad y la duración. Se lee a 3,3 palabras por segundo, con cada horario más de 5 s en pantalla. La sugerencia 1 de la vuelta 1 queda cerrada.
 - **Guion al día**: anotar en «Decisiones y excepciones al manual» que en las escenas 6, 7 y 9 el texto también queda hasta el corte (`salida` 0), y que la 9 usa el enfoque al 100 % para que no se corte el docente. También siguen pendientes las correcciones de la sugerencia 5 de la vuelta 1. (guionista)
 - Siguen valiendo las sugerencias 2 y 4 de la vuelta 1: el salto de bloque entre las escenas 4 y 5, y las fotos al 115–122 % en el anuncio.
+
+## v2.1 (27/12/2026), control del coordinador
+Cambio de texto pedido por la persona después de la vuelta 2: la escena 3 pasa a tener el título «Meta Ads» y la bajada «Campañas en Instagram y Facebook». No cambian las duraciones, los cortes ni los encuadres.
+- `verificar_video.py`: reel de 45,0 s, −14,0 LUFS, −1,7 dBTP; anuncio de 1440×2560, −14,0 LUFS, −1,9 dBTP. Sin errores ni avisos.
+- Cuadros a 8,3, 8,6, 9,0 y 10,8 s: el título se lee entero desde unos 8,5 s hasta el barrido (10,87 s), unos 2,3 s. La bajada entra a unos 8,9 s y son 7 palabras en total, a unas 2,9 palabras por segundo. El texto queda dentro de las zonas seguras y no tapa el rótulo «Imagen ilustrativa».
+- La autorización de imagen y las edades de las fotos de las escenas 7 y 9 quedan confirmadas por la persona.

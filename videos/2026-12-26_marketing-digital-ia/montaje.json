@@ -17,7 +17,7 @@
     {"id": "03-campanas", "plantilla": "escena", "dur": 3.233,
      "video": {"archivo": "biblioteca/medios/2026-12_marketing-digital-ia/meta-ads-ecohogar.mp4", "desde": 6.15, "velocidad": 0.55,
                "tapar": [[555, 150, 88, 30], [553, 383, 180, 42]]},
-     "params": {"encuadre": "tarjeta", "titulo": "Campañas en Instagram y Facebook", "aviso": "Imagen ilustrativa"},
+     "params": {"encuadre": "tarjeta", "titulo": "Meta Ads", "bajada": "Campañas en Instagram y Facebook", "aviso": "Imagen ilustrativa"},
      "9x16": {"video": {"zoom": 1.2, "enfoque": "100% 45%"}}},
 
     {"id": "04-marketing", "plantilla": "destacados", "dur": 4.767,
