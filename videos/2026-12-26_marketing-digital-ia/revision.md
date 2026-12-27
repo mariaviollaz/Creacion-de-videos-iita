@@ -161,3 +161,101 @@ Los cambios 1, 2 y 3 se hacen en un solo render (`montar.py … --anuncio`). El 
 - **Etiqueta de IA de Meta**: al promocionarlo, ver si corresponde activar la información de contenido hecho con IA. El rótulo en pantalla ya lo dice, y el texto de la publicación también («Imágenes ilustrativas generadas con IA»).
 - **Límite de 40 s**: el guion habla de «30–40 s pedidos», pero el brief no lo registra. Si no es firme, se puede usar la alternativa del cambio 1 (40,1 s), o sumar la pantalla de «otros contenidos» (unos 43 s; el manual admite hasta 45). Si es firme, anotarlo en el brief.
 - **Reconocimiento de Google Argentina**: en un anuncio pago, conviene tener la constancia a mano antes de promocionarlo, por si Meta o algún cliente la piden.
+
+---
+
+# Revisión: Curso de Marketing Digital + IA (v2, reel 9:16 y versión de anuncio) · vuelta 2  ·  27/12/2026
+**Resultado:** CAMBIOS REQUERIDOS
+
+Vuelta 2 de 2. Volví a correr `verificar_video.py` en los dos archivos; las hojas `trabajo/revision_9x16.jpg` y `trabajo/revision_anuncio-9x16.jpg` ahora son las de la v2. Saqué cuadros propios en `trabajo/rev2/`:
+- cada corte que cambió, cuadro por cuadro (`corte_*.jpg`);
+- la salida de la escena 3 y el barrido (`esc3_salida.jpg`);
+- la vista previa de Meta en todo el tramo nuevo (`meta_prev_tramo.jpg`);
+- el teléfono, cuadro por cuadro en la entrada y cada 0,2 s en toda la escena (`web_*`, `z_web_entrada_tapado.png`);
+- la versión de anuncio en esos mismos momentos (`anuncio_control.png`).
+
+También detecté cada corte por diferencia entre cuadros y los comparé con los golpes de la música, que medí en el audio del video.
+
+**Lo que se resolvió desde la vuelta 1**
+- **Cambio 1, resuelto.**
+  - «Campañas en Instagram y Facebook» se lee entero, con la tilde de la ñ, desde 8,55 s. A 8,45 s la primera línea todavía está entrando.
+  - Sigue entero hasta 10,83 s, y el barrido lo tapa desde 10,87 s: son unos 2,3 s.
+  - El clip de Meta no llega al cambio de pantalla del original (8,05 s): en lo que se ve de la tarjeta entre 10,9 y 11,1 s sigue el carrusel.
+  - La frase de la escena 2 queda hasta el corte (8,0 s): se lee 5,3 s.
+- **Cambio 2, resuelto.**
+  - Las tarjetas de la escena 6 siguen enteras hasta el último cuadro (24,07 s), y el reconocimiento hasta 28,87 s.
+  - Después de cada corte hay unos 0,07 s de fondo solo. Entre 24,1 y 24,45 s se ve el logo, y entre 28,9 y 29,3 s solo la etiqueta chica, antes de que llegue «Lunes». Antes eran 0,65 y 0,6 s sin nada, y ahora queda como en los demás cortes.
+  - Los horarios siguen enteros hasta 35,37 s.
+- **Cambio 3, resuelto.**
+  - El teléfono está quieto desde el primer cuadro de la escena (15,50 s).
+  - No se lee nada en la barra de direcciones ni quedan restos rojos de «Queda 1 unidad». Lo medí cuadro por cuadro en los dos archivos: cero píxeles rojos en la zona de los precios en toda la escena.
+  - Las manchas no sobresalen y no se ve la franja del fondo original.
+  - El clip se sigue moviendo hasta el corte (18,67 s), sin quedarse sin material.
+- **No se rompió otra cosa.**
+  - Los cortes caen en los mismos cuadros en los dos archivos: 2,700, 8,067, 15,5, 18,7, 24,1, 28,9 y 35,4 s.
+  - El corte nuevo (8,067 s) cae 0,026 s después del golpe de la música de 8,04 s. Los demás quedan a menos de 0,055 s de un golpe, como en la v1.
+  - El barrido sigue en 11,3 s, sobre el golpe de 11,25 s.
+  - La duración no cambió.
+  - Los nombres, la dirección y los precios siguen tapados en todo el tramo de los tres clips.
+
+## Datos técnicos
+| Archivo | Destino | Duración | Resolución | Códec | Sonoridad | Pico real | Resultado |
+|---|---|---|---|---|---|---|---|
+| `salida/2026-12-26_marketing-digital-ia-9x16.mp4` (v2) | reels | 39,6 s (1188 cuadros) | 1080×1920, 30 fps | H.264 High, yuv420p, CRF 18 (~0,67 Mb/s), `+faststart` · AAC LC 48 kHz estéreo, ~209 kb/s | −14,0 LUFS | −1,4 dBTP | aprobado, sin ERROR ni AVISO |
+| `salida/2026-12-26_marketing-digital-ia-anuncio-9x16.mp4` (v2) | anuncio | 39,6 s (1188 cuadros) | 1440×2560, 30 fps | H.264 High 5.1, yuv420p, 10,0 Mb/s constantes, `+faststart` · AAC LC 48 kHz estéreo, ~272 kb/s · 50,8 MB | −14,0 LUFS | −1,9 dBTP | aprobado, sin ERROR ni AVISO |
+
+### Tiempos de lectura (v2)
+| Pantalla | Palabras | Ventana | Ritmo |
+|---|---|---|---|
+| 1 «Nuevo curso» / «MARKETING DIGITAL + IA» | 6 | 0,15–2,2 s | 2,9 p/s (sin cambios) |
+| 2 «Potenciá tu negocio…» | 15 | 2,8–8,07 s | 2,8 p/s |
+| 3 «Campañas en Instagram y Facebook» | 5 | entero 8,55–10,85 s | 2,3 s en pantalla |
+| 4 Herramientas de IA | 9 | 11,85–14,9 s | 2,9 p/s; «OpenAI Codex» 1,95 s (sin cambios, sugerencia 2) |
+| 5 «Páginas web y landing pages con IA» | 7 | 15,7–18,2 s | 2,8 p/s (sin cambios) |
+| 6 Diferenciales | 14 | 18,8–24,1 s | 2,6 p/s |
+| 7 Reconocimiento | 12 | 24,4–28,9 s | 2,7 p/s |
+| 8 Horarios | 21 | 28,9–35,4 s | 3,2 p/s |
+| 9 Cierre | ~10 | 35,75–39,0 s | 3,1 p/s (sin cambios) |
+
+## Control contra el manual (sección 13)
+- [x] `verificar_video.py` sin errores en los dos archivos.
+- [x] Logo, colores, tipografías, textos, zonas seguras, gancho y duración: sin cambios desde la v1.
+- [x] **Ritmo y lectura**: todos los textos se leen 2 s o más y a unas 3 palabras por segundo o menos. Las placas quedan más tiempo quietas (sugerencia 3, actualizada).
+- [ ] **Cierre sin redes ni web** (cambio 4).
+- [ ] **Audio**: música provisoria sin licencia (pendiente ya conocido).
+- [x] **Coherencia con el guion**: están las 9 escenas y el barrido. Las duraciones nuevas suman 39,6 s: 2,7 + 5,367 + 3,233 + 4,2 + 3,2 + 5,4 + 4,8 + 6,5 + 4,2. Conviene pasarlas al guion (sugerencia 9).
+
+## Cambios requeridos (bloquean la publicación)
+4. [00:35.4–00:39.6] **El cierre no tiene redes ni web.** Sigue igual que en la vuelta 1 y depende de la persona. (responsable: editor; el dato lo confirma la persona)
+
+No queda ningún cambio que pueda hacer el equipo sin la persona. Como es la segunda y última vuelta, según el flujo lo que sigue abierto lo decide ella.
+
+## Pendientes ya conocidos (no son hallazgos nuevos, pero mientras sigan abiertos el video no se publica)
+Siguen igual que en la vuelta 1:
+- **WhatsApp del cierre** sin confirmar para este curso. Es un dato en pantalla, así que bloquea la aprobación.
+- **Música** provisoria, sin comprobante de licencia.
+- **Originales** en alta resolución.
+- **EcoHogar Salta y Nutreando**: si existen, y si hay permiso.
+- **Constancia** del reconocimiento de Google Argentina.
+- **Logos de terceros**: confirmación de la persona.
+- **Fecha de publicación** y **aprobación final**.
+
+## Sugerencias (no bloquean)
+Siguen valiendo las sugerencias 1, 2 y 4 a 8 de la vuelta 1. Cambian estas:
+3. **Placas quietas** (actualizada). Con los textos hasta el corte, las placas quedan más tiempo quietas:
+   - 4,2–8,07 s (3,9 s);
+   - 20,0–24,1 s (4,1 s);
+   - 25,3–28,9 s (3,6 s);
+   - 30,7–35,4 s (4,7 s), la más larga, en los horarios.
+
+   Es el costo de que se lean bien. Si se quiere resolver para todos los videos, la propuesta es la misma: un movimiento muy lento del fondo en `frase` y `destacados`. (motion)
+9. **Guion al día**: anotar en «Escenas» y en «Ritmo» las duraciones nuevas de las escenas 2 y 3 (5,367 y 3,233 s) y los tramos nuevos de los clips de las escenas 3 y 5: 6,15–7,93 s a 0,55× y 9,6–11,9 s a 0,72×. Corregir también la nota «Revisado en el borrador», que daba por bueno el tramo anterior del teléfono. (guionista)
+
+## Para validar con una persona
+Lo mismo que en la vuelta 1:
+- redes y web del cierre (cambio 4) y el WhatsApp;
+- los dos punteros de la escena 3 (ahora 8,3–10,85 s), el puntero enorme de la escena 5 (16,5–18,67 s) y las palabras inventadas del formulario de Meta;
+- los íconos de Facebook e Instagram;
+- la etiqueta de IA de Meta;
+- el límite de 40 s;
+- la constancia del reconocimiento.

@@ -62,3 +62,4 @@ Textos y datos tal cual los dio la persona (26/12/2026):
 |---|---|---|
 | 26/12/2026 | brief | Pedido de la persona con textos, contenidos, horarios y tres grabaciones de pantalla |
 | 26/12/2026 | guion v1 y borrador | Guion de 39,6 s en 9 escenas. La persona confirmó que los tres clips son recreaciones con IA: van con «Imagen ilustrativa» y con nombres, dirección y precios tapados. Borrador 9:16 con música provisoria (−14,0 LUFS, −1,4 dBTP), pendiente de aprobación |
+| 27/12/2026 | v1 | La persona aprobó el guion. Revisión de marca en 2 vueltas: se corrigieron el tiempo del título de la escena 3, las pantallas vacías y el arranque del tramo del teléfono. Queda pendiente de la persona el cambio 4 (redes y web en el cierre). Entregados el reel 9:16 (1080×1920) y la versión para anuncios (1440×2560, 10 Mb/s), los dos de 39,6 s, −14,0 LUFS. Música provisoria |
