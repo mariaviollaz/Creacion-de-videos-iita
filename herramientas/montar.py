@@ -339,11 +339,25 @@ def armar(montaje, carpeta_montaje, formato, previa, hilos, anuncio=False):
             f"[{ultimo}]scale={wa}:{ha}:flags=lanczos+accurate_rnd+full_chroma_int,"
             "unsharp=5:5:0.3:5:5:0,format=yuv420p,setsar=1[vf]"]
         final_a = salida / f"{nombre}-anuncio-{formato}.mp4"
-        correr(["ffmpeg", "-y", "-loglevel", "error", *entradas, "-filter_complex", ";".join(filtros_a),
-                "-map", "[vf]", "-map", f"{idx_audio}:a", "-t", str(total),
-                "-c:v", "libx264", "-preset", "slow", "-crf", "12", "-maxrate", "30M", "-bufsize", "60M",
-                "-profile:v", "high", "-level", "5.1", "-pix_fmt", "yuv420p", "-r", str(FPS),
-                "-c:a", "aac", "-b:a", "256k", "-ar", "48000", "-movflags", "+faststart", str(final_a)])
+
+        def codificar_anuncio(tasa):
+            correr(["ffmpeg", "-y", "-loglevel", "error", *entradas, "-filter_complex", ";".join(filtros_a),
+                    "-map", "[vf]", "-map", f"{idx_audio}:a", "-t", str(total),
+                    "-c:v", "libx264", "-preset", "slow", *tasa,
+                    "-profile:v", "high", "-level", "5.1", "-pix_fmt", "yuv420p", "-r", str(FPS),
+                    "-c:a", "aac", "-b:a", "256k", "-ar", "48000", "-movflags", "+faststart", str(final_a)])
+
+        codificar_anuncio(["-crf", "12", "-maxrate", "30M", "-bufsize", "60M"])
+        # Con placas lisas, CRF 12 ya da la máxima calidad con pocos bits (un video de placas azules
+        # salió en 3 Mb/s). Para que ningún control de Meta lo tome por un archivo pobre, en ese caso
+        # se vuelve a codificar a 10 Mb/s constantes: con contenido tan simple nunca queda peor.
+        tasa = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
+                               "stream=bit_rate", "-of", "csv=p=0", str(final_a)],
+                              capture_output=True, text=True).stdout.strip()
+        if tasa.isdigit() and int(tasa) < 8_000_000:
+            print(f"Anuncio: {int(tasa) / 1e6:.1f} Mb/s con CRF 12; se codifica a 10 Mb/s constantes")
+            codificar_anuncio(["-b:v", "10M", "-minrate", "10M", "-maxrate", "10M", "-bufsize", "10M",
+                               "-x264-params", "nal-hrd=cbr"])
         print(f"Anuncio: {final_a}")
         r = subprocess.run([sys.executable, str(RAIZ / "herramientas/verificar_video.py"), str(final_a),
                             "--destino", "anuncio"], capture_output=True, text=True)
