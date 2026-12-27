@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-26",
+  "actualizado": "2026-12-27 12:13",
   "archivos": {
     "2026-06-robots-low-battery-messi-whatsapp-image-2026-06-22-at-5-02-42-pm-jpeg": {
       "descripcion": "Dos estudiantes sostienen los robots de fútbol con ruedas omnidireccionales, al aire libre.",
@@ -701,6 +701,75 @@
       "orientacion": "vertical",
       "calidad": "media",
       "miniatura": "biblioteca/miniaturas/2026-12-curso-ia-en-accion-135102-jpg.jpg"
+    },
+    "2026-12-marketing-digital-ia-aula-marketing-diapositiva-jpg": {
+      "descripcion": "Clase de marketing digital en un aula del IITA: alumnos adultos frente a computadoras y el docente que explica junto a la diapositiva «Marketing digital – Mucho más que un medio para hacer publicidad», con el logo del IITA y el nombre del instituto.",
+      "etiquetas": [
+        "marketing digital",
+        "aula",
+        "clase",
+        "adultos",
+        "docente",
+        "computadoras",
+        "diapositiva",
+        "logo iita"
+      ],
+      "personas": "grupo (adultos) y docente",
+      "menores": false,
+      "autorizacion": "pendiente",
+      "destacado": true,
+      "momentos": [],
+      "drive_id": "",
+      "notas": "Llegó por el chat el 27/12/2026 (1280×960, copia de WhatsApp). La persona pidió sumarla al reel de Marketing Digital + IA. [CONFIRMAR: autorización de imagen de los alumnos y del docente.] La diapositiva muestra el nombre del docente. No se ven menores. En 9:16 usarla en tarjeta: la diapositiva con el logo ocupa x 60–100 % e y 10–45 %, y los alumnos, la mitad de abajo.",
+      "usado_en": [
+        "2026-12-26_marketing-digital-ia"
+      ],
+      "ruta": "biblioteca/medios/2026-12_marketing-digital-ia/aula-marketing-diapositiva.jpg",
+      "tipo": "foto",
+      "evento": "2026-12_marketing-digital-ia",
+      "bytes": 126050,
+      "ancho": 1280,
+      "alto": 960,
+      "fecha": "",
+      "nitidez": 451.8,
+      "brillo": 101.3,
+      "orientacion": "horizontal",
+      "calidad": "media",
+      "miniatura": "biblioteca/miniaturas/2026-12-marketing-digital-ia-aula-marketing-diapositiva-jpg.jpg"
+    },
+    "2026-12-marketing-digital-ia-aula-marketing-docente-jpg": {
+      "descripcion": "Clase de marketing digital en un aula del IITA: unos quince adultos sentados frente a computadoras miran la pantalla, donde se proyecta «Marketing digital» con el logo del IITA, y el docente, de pie a la derecha, señala la pantalla.",
+      "etiquetas": [
+        "marketing digital",
+        "aula",
+        "clase",
+        "adultos",
+        "docente",
+        "computadoras",
+        "logo iita"
+      ],
+      "personas": "grupo (adultos) y docente",
+      "menores": false,
+      "autorizacion": "pendiente",
+      "destacado": true,
+      "momentos": [],
+      "drive_id": "",
+      "notas": "Llegó por el chat el 27/12/2026 (1280×720, copia de WhatsApp). La persona pidió sumarla al reel de Marketing Digital + IA. [CONFIRMAR: autorización de imagen de los alumnos y del docente.] No se ven menores. En 9:16 usarla en tarjeta (1080×608): queda achicada y nítida; a pantalla completa habría que ampliarla más de 2,6 veces. Para el encuadre, la pantalla y el docente están en x 85–100 %; el grupo, en x 10–75 %.",
+      "usado_en": [
+        "2026-12-26_marketing-digital-ia"
+      ],
+      "ruta": "biblioteca/medios/2026-12_marketing-digital-ia/aula-marketing-docente.jpg",
+      "tipo": "foto",
+      "evento": "2026-12_marketing-digital-ia",
+      "bytes": 104149,
+      "ancho": 1280,
+      "alto": 720,
+      "fecha": "",
+      "nitidez": 821.6,
+      "brillo": 129.9,
+      "orientacion": "horizontal",
+      "calidad": "media",
+      "miniatura": "biblioteca/miniaturas/2026-12-marketing-digital-ia-aula-marketing-docente-jpg.jpg"
     },
     "2026-12-marketing-digital-ia-google-ads-panel-mp4": {
       "descripcion": "Grabación de pantalla de un panel de Google Ads con la campaña «Marketing Digital - IITA» (26 nov – 25 dic 2026): cifras de clics, impresiones, CTR y conversiones, un gráfico que sube y el cursor que recorre las palabras clave, las ubicaciones de Salta y el anuncio «Curso de Marketing Digital | IITA».",

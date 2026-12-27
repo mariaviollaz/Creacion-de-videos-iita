@@ -58,7 +58,10 @@
 
   /* Vertical y cuadrado: tarjetas apiladas */
   .f-9x16 .bloque { left: 80px; right: 80px; top: 250px; bottom: 420px; }
-  .f-9x16 .tarjetas, .f-1x1 .tarjetas { flex-direction: column; gap: 26px; }
+  /* Grilla y no flex: con flex:1 en columna las tarjetas se repartían el alto en partes iguales
+     y la que tenía detalle quedaba más baja que su contenido. Así todas miden como la más alta. */
+  .f-9x16 .tarjetas, .f-1x1 .tarjetas { display: grid; grid-auto-rows: 1fr; gap: 26px; }
+  .f-9x16 .tarjeta, .f-1x1 .tarjeta { display: flex; flex-direction: column; justify-content: center; }
   .f-9x16 .etiqueta { font-size: 32px; }
   .f-9x16 h1 { font-size: 80px; margin-bottom: 56px; }
   .f-9x16 .nombre { font-size: 62px; }

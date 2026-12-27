@@ -17,12 +17,14 @@ Textos y datos tal cual los dio la persona (26/12/2026):
 - Título principal: «MARKETING DIGITAL + IA»
 - Frase de impacto: «Potenciá tu negocio con las herramientas de inteligencia artificial que están transformando el marketing digital.»
 - Herramientas de IA, para destacar: Claude Code, Google Antigravity y OpenAI Codex.
+- Herramientas que incorpora el curso (la persona, 27/12/2026): Google Ads, Google Analytics, Google SEO – Posicionamiento en buscadores, YouTube Ads, Google Antigravity, Claude Code y OpenAI Codex.
+- «Integramos herramientas de marketing digital e inteligencia artificial para crear y optimizar campañas publicitarias, analizar resultados, desarrollar sitios web y landing pages, generar contenidos y automatizar procesos de marketing.» (la persona, 27/12/2026)
 - Duración: 3 meses (12 clases).
 - Modalidad presencial, Sede Centro.
 - Horarios (tienen que verse los dos con claridad):
   - Lunes de 15:00 a 17:30 h.
   - Miércoles de 19:00 a 21:30 h.
-- Clases 100 % prácticas con campañas reales. Asesoramiento personalizado. Clases grabadas disponibles para los alumnos.
+- Clases 100 % prácticas con campañas reales. Asesoramiento personalizado. Modalidad presencial. (El 27/12/2026 la persona pidió sacar «Clases grabadas» del video y poner «Modalidad presencial».)
 - El IITA fue reconocido por Google Argentina por el uso de herramientas de marketing digital. [CONFIRMAR: nombre o año del reconocimiento, si se quiere mostrar, y si hay foto o constancia]
 - Contenidos del curso (no van todos en pantalla, para no saturar; van agrupados):
   - Campañas en Google Ads, Instagram, Facebook y YouTube.
@@ -39,7 +41,8 @@ Textos y datos tal cual los dio la persona (26/12/2026):
 
 ## Material disponible
 - **Dónde está**: `biblioteca/medios/2026-12_marketing-digital-ia/`. La persona los mandó por WhatsApp el 26/12/2026 y llegaron comprimidos (848×478). [CONFIRMAR: pedir los originales como documento]
-- **Qué hay**: tres grabaciones de pantalla.
+- **Qué hay**: tres grabaciones de pantalla y dos fotos del aula.
+  - `aula-marketing-docente.jpg` y `aula-marketing-diapositiva.jpg`: clase de marketing digital en el aula, con alumnos adultos y el docente. Llegaron por el chat el 27/12/2026 (1280×720 y 1280×960). [CONFIRMAR: autorización de imagen de los alumnos y del docente.] No se ven menores.
   - `google-ads-panel.mp4`: panel de Google Ads con la campaña «Marketing Digital - IITA». Recreación con IA: las cifras no son reales.
   - `meta-ads-ecohogar.mp4`: Meta Ads de la cuenta «EcoHogar Salta». Recreación con IA; el nombre de la cuenta va tapado. [CONFIRMAR: ¿el negocio existe?]
   - `sitio-nutreando.mp4`: sitio web de «Nutreando / Ana Ardiles», en un teléfono. Recreación con IA; la dirección del sitio y los precios van tapados. [CONFIRMAR: ¿el negocio existe?]
@@ -63,3 +66,4 @@ Textos y datos tal cual los dio la persona (26/12/2026):
 | 26/12/2026 | brief | Pedido de la persona con textos, contenidos, horarios y tres grabaciones de pantalla |
 | 26/12/2026 | guion v1 y borrador | Guion de 39,6 s en 9 escenas. La persona confirmó que los tres clips son recreaciones con IA: van con «Imagen ilustrativa» y con nombres, dirección y precios tapados. Borrador 9:16 con música provisoria (−14,0 LUFS, −1,4 dBTP), pendiente de aprobación |
 | 27/12/2026 | v1 | La persona aprobó el guion. Revisión de marca en 2 vueltas: se corrigieron el tiempo del título de la escena 3, las pantallas vacías y el arranque del tramo del teléfono. Queda pendiente de la persona el cambio 4 (redes y web en el cierre). Entregados el reel 9:16 (1080×1920) y la versión para anuncios (1440×2560, 10 Mb/s), los dos de 39,6 s, −14,0 LUFS. Música provisoria |
+| 27/12/2026 | v2 | Pedido de la persona: dos fotos del aula, pantalla de herramientas de marketing (Google Ads, Google Analytics, Google SEO, YouTube Ads), «Modalidad presencial» en lugar de «Clases grabadas». 45,0 s |
