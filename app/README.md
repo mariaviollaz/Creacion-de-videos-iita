@@ -54,6 +54,11 @@ FFmpeg ni la biblioteca descargada, solo el catálogo). Paso a paso, con la clav
 `datos/evaluaciones/<fecha>-<generador>/informe.md`. Qué se prueba y cómo se decide si el resultado alcanza:
 [`docs/app/diseno.md`](../docs/app/diseno.md#82-fase-1-cómo-se-evalúa-el-generador).
 
+## En Windows, con Google Drive
+
+La forma más simple de probarla con el equipo: la app en una computadora con Windows, leyendo la biblioteca de la
+carpeta de Drive y guardando ahí los videos. Paso a paso: [`docs/app/windows.md`](../docs/app/windows.md).
+
 ## Con inicio de sesión
 
 Para que otras personas usen la app desde su computadora o su celular, cada una entra con su cuenta de Google y
@@ -101,6 +106,8 @@ npm run typecheck && npm test
 | `TRUST_PROXY` | — | `1` si la app está detrás de un proxy con HTTPS (fase 3) |
 | `DIR_DATOS` | `app/datos` | Base de datos y archivos de cada pedido (no va a git) |
 | `PYTHON` | `python3` | En Windows puede ser `python` o `py` |
+| `IITA_MEDIOS` | `biblioteca/medios` | Carpeta con las fotos y videos, por ejemplo la de Google Drive para computadoras. El catálogo no cambia: sus rutas siguen diciendo `biblioteca/medios/…`. La usan también `montar.py`, `catalogar.py` y `animar_foto.py` |
+| `IITA_VIDEOS` | — | Carpeta donde se copia cada video terminado (una subcarpeta por pedido), por ejemplo «IITA – Videos» en Drive |
 | `PRECIO_ENTRADA`, `PRECIO_SALIDA`, `PRECIO_CACHE_LEIDA`, `PRECIO_CACHE_ESCRITA` | los de `server/config.ts` | Dólares por millón de tokens, para estimar el costo |
 
 ## Cómo está organizada

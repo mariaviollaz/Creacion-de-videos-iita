@@ -79,9 +79,19 @@ def correr(cmd, **kw):
     return r
 
 
+# Las fotos y videos de la biblioteca pueden estar fuera del repositorio, por ejemplo en la carpeta de
+# Google Drive para computadoras: la variable IITA_MEDIOS la indica. En los montajes y en el catálogo las
+# rutas se siguen escribiendo como biblioteca/medios/…
+MEDIOS_EXTERNOS = os.environ.get("IITA_MEDIOS", "").strip()
+
+
 def ruta(p):
     p = Path(p)
-    return p if p.is_absolute() else RAIZ / p
+    if p.is_absolute():
+        return p
+    if MEDIOS_EXTERNOS and p.parts[:2] == ("biblioteca", "medios"):
+        return Path(MEDIOS_EXTERNOS).expanduser().joinpath(*p.parts[2:])
+    return RAIZ / p
 
 
 def params_de(escena, formato):

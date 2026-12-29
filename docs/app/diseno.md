@@ -236,30 +236,28 @@ La biblioteca sigue siendo el límite: hacen falta fotos y videos de clases en S
 
 ### 8.6 Fase 2: plan (29/12/2026)
 
-Cuatro sprints. Cada uno se puede probar solo; los de Google se prueban en esta sesión con un Google falso, y de
-verdad en una computadora con la preparación de [`google-cloud.md`](google-cloud.md).
+**Cambio de enfoque (D10, 29/12/2026).** El equipo prefiere seguir con Google Drive, sin Google Cloud ni servidor,
+y probar primero en una computadora con Windows. La app corre en esa computadora y usa **Google Drive para
+computadoras**: lee la biblioteca de la carpeta sincronizada y copia cada video terminado a «IITA – Videos». Así no
+hacen falta el proyecto de Google Cloud, la cuenta de servicio ni el inicio de sesión mientras la app se use solo
+en esa computadora. Guía: [`windows.md`](windows.md).
 
 | Sprint | Qué incluye | Estado |
 |---|---|---|
-| **2.1 Inicio de sesión** | Entrar con Google (solo nombre y correo), lista de correos autorizados, sesiones de 30 días, control de acceso a toda la API, rechazo de acciones que vienen de otro sitio, quién hizo cada pedido. Sin inicio de sesión, la app no arranca abierta a la red | ✅ Hecho y probado con un Google falso. Falta la prueba con Google de verdad |
-| **2.2 Biblioteca desde Drive** | Una cuenta de servicio con permiso de lectura sobre la carpeta de la biblioteca. La app baja lo nuevo a `biblioteca/medios/` y lo cataloga con `catalogar.py`, cada tantos minutos y con un botón | Pendiente |
+| **2.1 Inicio de sesión** | Entrar con Google (solo nombre y correo), lista de correos autorizados, sesiones de 30 días, control de acceso a toda la API, rechazo de acciones que vienen de otro sitio, quién hizo cada pedido. Sin inicio de sesión, la app no arranca abierta a la red | ✅ Hecho y probado con un Google falso. Queda para cuando la app se use desde otros dispositivos ([`google-cloud.md`](google-cloud.md)) |
+| **2.2 Biblioteca y videos en Drive** | `IITA_MEDIOS` (la carpeta de la biblioteca en Drive para computadoras) en la app y en las herramientas, sin cambiar las rutas del catálogo; botón «Actualizar biblioteca» (`catalogar.py escanear`); lo que no está descripto no se le ofrece al generador; `IITA_VIDEOS` copia cada video terminado a una carpeta por pedido. Arreglos para Windows: rutas con «C:» en los filtros de FFmpeg y sin ventanas de consola | ✅ Hecho y probado con carpetas simuladas. Falta la prueba en Windows |
 | **2.3 Material nuevo** | Claude describe las fotos y videos nuevos para el catálogo (con un costo por archivo a medir), y una pantalla para confirmar la autorización de imagen de cada uno | Pendiente |
-| **2.4 Videos a Drive** | Guardar el video terminado en el Drive de quien lo pidió | Pendiente |
+| **2.4 Desde el celular** | Cecilia trabaja desde el celular: la app tiene que poder abrirse desde ahí. Opciones a evaluar después de la prueba en Windows: una red privada entre la computadora y el celular (sin servidor, la computadora prendida) o el servidor de la fase 3. En los dos casos se usa el inicio de sesión del sprint 2.1 o la identidad de la red privada | Pendiente |
 
-Decisiones de Google (D9), con la documentación de Google consultada el 29/12/2026:
+Decisiones de Google (D9), con la documentación de Google consultada el 29/12/2026, para cuando se use Google Cloud:
 
 - **El ingreso pide solo nombre y correo** (`openid`, `email`, `profile`). Con eso Google no exige verificar la
   app y las sesiones no vencen a los 7 días, aunque la app quede «en prueba».
-- **La biblioteca se lee con una cuenta de servicio**, no con la cuenta de cada persona: leer Drive con la cuenta
-  de una persona (`drive.readonly`) es un permiso «restringido» que exige una evaluación de seguridad.
-- **Los videos se guardan con el permiso `drive.file`** (solo los archivos que crea la app), que no es sensible.
-  La cuenta de servicio no sirve para esto porque no tiene espacio propio en Drive (a validar al empezar el
-  sprint 2.4).
+- **Leer Drive con la cuenta de una persona** (`drive.readonly`) es un permiso «restringido» que exige una
+  evaluación de seguridad. Por eso, si algún día la app no corre en una computadora con Drive para computadoras,
+  la biblioteca se lee con una cuenta de servicio, y los videos se guardan con `drive.file`, que no es sensible.
 
-**Para la prueba real hace falta la app corriendo donde la persona la pueda abrir.** En una computadora alcanza
-para probar el ingreso; para que Cecilia la use desde la suya o desde el celular hace falta el servidor de la
-fase 3 (D3). Conviene decidir D3 durante esta fase.
-
+La interfaz se revisó en un celular (412 px de ancho): las cuatro pantallas entran sin desplazarse de costado.
 
 ## 9. Decisiones (registro)
 
@@ -274,6 +272,7 @@ fase 3 (D3). Conviene decidir D3 durante esta fase.
 | D7 | Trato en los textos (vos, tú o usted) y lema oficial | **Pendiente** (ver `CLAUDE.md`). Mientras tanto se usa vos, como el sitio oficial |
 | D8 | ¿Sumar un servidor MCP para pedir videos desde ChatGPT, Claude u otra IA? MCP es un estándar abierto: el mismo servidor sirve para varias. Pero ChatGPT solo acepta servidores propios en Business y Enterprise/Edu, en la web (no en el celular), publicados por un administrador. Gemini solo en EE. UU., en inglés y con cuenta personal. En cualquier caso, el servidor tiene que estar en internet con HTTPS y con inicio de sesión. La IA del chat escribe el guion (sin costo de API, pero con menos control), y el render sigue en nuestro servidor | **Tomada (28/12/2026): no por ahora, se sigue con la app.** El instituto tiene ChatGPT Plus y Gemini gratis. La ayuda de OpenAI (actualizada en diciembre de 2026) dice que los servidores MCP propios son solo para Business y Enterprise/Edu, y solo en la web. Revisar si el instituto pasa a ChatGPT Business o empieza a usar Claude: el MCP sería una capa delgada sobre el mismo motor y necesitaría lo mismo que la fase 3 (servidor en internet con HTTPS y OAuth) |
 | D9 | Cómo usa la app las cuentas de Google: qué permisos pide y con qué cuenta lee y escribe en Drive | **Tomada (29/12/2026)**: ingreso solo con nombre y correo; biblioteca con una cuenta de servicio de solo lectura; videos con `drive.file`. Detalle en la sección 8.6 |
+| D10 | ¿Google Cloud y servidor, o Google Drive para computadoras? | **Tomada (29/12/2026)**: para las primeras pruebas, la app en una computadora con Windows y Drive para computadoras (sección 8.6). Cómo llega Cecilia desde el celular queda para después de la prueba (sprint 2.4, ligado a D3) |
 
 ## 10. Riesgos
 

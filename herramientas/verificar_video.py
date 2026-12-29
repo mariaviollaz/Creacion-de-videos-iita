@@ -122,7 +122,8 @@ def main():
         cols = 4 if h <= w else 6
         cuadros = int(dur // a.cada) + 1
         filas = max(1, -(-cuadros // cols))
-        fuente = (Path(__file__).resolve().parent.parent / "marca/fuentes/Inter-SemiBold.ttf").as_posix()
+        # Con barras normales y el «:» de la unidad de Windows (C:) escapado, para el filtro de FFmpeg.
+        fuente = (Path(__file__).resolve().parent.parent / "marca/fuentes/Inter-SemiBold.ttf").as_posix().replace(":", "\\:")
         ancho = 480 if h <= w else 240
         r = correr(["ffmpeg", "-y", "-loglevel", "error", "-i", a.video, "-vf",
                     # select (y no fps) para que cada cuadro lleve su tiempo real

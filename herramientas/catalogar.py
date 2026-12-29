@@ -28,6 +28,7 @@ Campos que completa una persona (o el agente archivista después de mirar el arc
 """
 import argparse
 import json
+import os
 import re
 import subprocess
 import sys
@@ -39,7 +40,10 @@ from PIL import Image, ImageOps
 
 RAIZ = Path(__file__).resolve().parent.parent
 BIBLIOTECA = RAIZ / "biblioteca"
-MEDIOS = BIBLIOTECA / "medios"
+# La carpeta de los medios puede estar en otro lado, por ejemplo en Google Drive para computadoras:
+# IITA_MEDIOS la indica. En el catálogo las rutas se escriben igual, como biblioteca/medios/…
+MEDIOS = Path(os.environ["IITA_MEDIOS"].strip()).expanduser() if os.environ.get("IITA_MEDIOS", "").strip() \
+    else BIBLIOTECA / "medios"
 MINIATURAS = BIBLIOTECA / "miniaturas"
 CATALOGO = BIBLIOTECA / "catalogo.json"
 
@@ -47,6 +51,16 @@ FOTOS = {".jpg", ".jpeg", ".png", ".webp", ".heic", ".tif", ".tiff"}
 VIDEOS = {".mp4", ".mov", ".m4v", ".mkv", ".avi", ".webm", ".mts"}
 MANUALES = {"descripcion": "", "etiquetas": [], "personas": "", "menores": None, "autorizacion": "pendiente",
             "destacado": False, "momentos": [], "drive_id": "", "notas": "", "usado_en": []}
+
+
+def ruta_para_filtro(p):
+    """Ruta escrita para un filtro de FFmpeg: con barras normales y el «:» de la unidad de Windows escapado."""
+    return Path(p).as_posix().replace(":", "\\:")
+
+
+def logica(ruta):
+    """Ruta con la que el archivo figura en el catálogo y en los montajes."""
+    return "biblioteca/medios/" + ruta.relative_to(MEDIOS).as_posix()
 
 
 def id_de(ruta):
@@ -141,7 +155,7 @@ def escanear_video(ruta, mini, hoja):
     paso = max(1.0, dur / 24)
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(ruta), "-vf",
                     f"fps=1/{paso:.3f},scale=320:-2,drawtext=text='%{{pts\\:hms}}':x=6:y=6:fontsize=18:"
-                    f"fontcolor=white:box=1:boxcolor=black@0.6:fontfile={RAIZ / 'marca/fuentes/Inter-SemiBold.ttf'},"
+                    f"fontcolor=white:box=1:boxcolor=black@0.6:fontfile='{ruta_para_filtro(RAIZ / 'marca/fuentes/Inter-SemiBold.ttf')}',"
                     "tile=6x4:padding=4:color=0xd6dbe4", "-frames:v", "1", str(hoja)], check=False)
     return {"ancho": w, "alto": h, "duracion_s": round(dur, 2), "fps": fps, "audio": audio,
             "fecha": fecha_de_nombre(ruta.name) or creado, "nitidez": nitidez, "brillo": brillo,
@@ -178,7 +192,7 @@ def cmd_escanear(a):
             datos = escanear_foto(ruta, mini) if tipo == "foto" else \
                 escanear_video(ruta, mini, MINIATURAS / f"{i}-hoja.jpg")
         except Exception as e:  # archivo dañado o formato no soportado
-            print(f"  ! {ruta.relative_to(RAIZ)}: {e}", file=sys.stderr)
+            print(f"  ! {logica(ruta)}: {e}", file=sys.stderr)
             continue
         evento = ruta.relative_to(MEDIOS).parts[0] if len(ruta.relative_to(MEDIOS).parts) > 1 else ""
         # Cámaras con el reloj mal configurado (pasa mucho con GoPro): si la fecha no coincide
@@ -189,7 +203,7 @@ def cmd_escanear(a):
             datos["fecha_camara"] = datos["fecha"]
             datos["fecha"] = f"{m[1]}-{m[2]}"
         entrada = {**MANUALES, **{k: v for k, v in previo.items() if k in MANUALES}}
-        entrada.update({"ruta": ruta.relative_to(RAIZ).as_posix(), "tipo": tipo, "evento": evento,
+        entrada.update({"ruta": logica(ruta), "tipo": tipo, "evento": evento,
                         "bytes": st.st_size, **datos,
                         "orientacion": orientacion(datos["ancho"], datos["alto"]),
                         "calidad": calidad(datos["ancho"], datos["alto"], datos["nitidez"]),

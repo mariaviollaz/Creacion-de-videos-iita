@@ -6,7 +6,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import fastifyStatic from "@fastify/static";
 import Fastify, { type FastifyInstance } from "fastify";
-import { Biblioteca } from "./biblioteca.ts";
+import { ActualizadorBiblioteca, Biblioteca } from "./biblioteca.ts";
 import { leerConfig, RAIZ_REPO, type Config } from "./config.ts";
 import { abrirBase, type BaseDeDatos } from "./db.ts";
 import { EstudioPython, type Estudio } from "./estudio.ts";
@@ -32,14 +32,23 @@ export interface PiezasApp {
 export async function crearApp(piezas: PiezasApp): Promise<{ app: FastifyInstance; flujo: Flujo }> {
   const { config } = piezas;
   const db = piezas.db ?? abrirBase(config.dirDatos);
-  const biblioteca = piezas.biblioteca ?? new Biblioteca(RAIZ_REPO);
+  const biblioteca = piezas.biblioteca ?? new Biblioteca(RAIZ_REPO, config.dirMedios);
   const generador =
     piezas.generador ??
     (config.generador === "claude"
       ? new GeneradorClaude({ raiz: RAIZ_REPO, modelo: config.modelo, clave: config.claveClaude })
       : new GeneradorSimulado());
-  const estudio = piezas.estudio ?? new EstudioPython(RAIZ_REPO, config.python);
-  const flujo = new Flujo({ db, dirDatos: config.dirDatos, biblioteca, generador, estudio, precios: config.precios });
+  const estudio = piezas.estudio ?? new EstudioPython(RAIZ_REPO, config.python, config.dirMedios);
+  const flujo = new Flujo({
+    db,
+    dirDatos: config.dirDatos,
+    dirVideos: config.dirVideos,
+    biblioteca,
+    generador,
+    estudio,
+    precios: config.precios,
+  });
+  const actualizador = estudio.catalogar ? new ActualizadorBiblioteca(biblioteca, () => estudio.catalogar!()) : null;
 
   // Detrás de un proxy con HTTPS (fase 3), TRUST_PROXY=1 hace que se respete la dirección original.
   const app = Fastify({
@@ -61,7 +70,7 @@ export async function crearApp(piezas: PiezasApp): Promise<{ app: FastifyInstanc
   const identidad =
     config.sesion.modo === "google" ? (piezas.identidad ?? new ProveedorGoogle(config.sesion)) : null;
   await registrarSesion(app, config.sesion, new Sesiones(db, config.sesion.duracionDias), identidad);
-  registrarRutas(app, flujo, biblioteca, generador.nombre);
+  registrarRutas(app, { flujo, biblioteca, actualizador, generador: generador.nombre, videosEnDrive: !!config.dirVideos });
   app.addHook("onClose", async () => {
     flujo.cola.detener();
     estudio.cancelar?.();

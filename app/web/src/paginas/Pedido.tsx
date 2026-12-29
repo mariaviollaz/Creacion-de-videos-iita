@@ -191,6 +191,11 @@ function Estados({ p, alCambiar, alFallar }: { p: PedidoVista; alCambiar: (p: Pe
               );
             })}
           </div>
+          {p.carpeta_drive && (
+            <p className="secundario">
+              También se guardó en la carpeta de videos de Drive, en «{p.carpeta_drive}».
+            </p>
+          )}
           <Avisos p={p} />
           <Aviso tipo="info" titulo="Antes de publicar">
             La música es provisoria (generada, sin licencia de una biblioteca). Revisá también las autorizaciones de imagen y los datos a confirmar.

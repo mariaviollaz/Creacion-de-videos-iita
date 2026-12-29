@@ -31,7 +31,7 @@ La carpeta `medios/` se guarda en Google Drive, en la carpeta **[IITA – Biblio
 
 Hay dos formas de traerla a la computadora donde trabaja Claude:
 
-- **Recomendada: Google Drive para computadora.** Sincroniza la carpeta compartida con `biblioteca/medios/` y trae los archivos originales, de cualquier tamaño.
+- **Recomendada: Google Drive para computadora.** Sincroniza la carpeta compartida y trae los archivos originales, de cualquier tamaño. Las herramientas la usan directo si la variable `IITA_MEDIOS` indica dónde está (por ejemplo, `G:\Mi unidad\IITA – Biblioteca de medios`): no hace falta copiarla a `biblioteca/medios/`, y el catálogo sigue escribiendo las rutas como `biblioteca/medios/…`. La app hace lo mismo ([`docs/app/windows.md`](../docs/app/windows.md)).
 - **Desde Claude, con el conector de Google Drive.** Sirve para buscar y bajar archivos sueltos, pero **solo baja archivos de hasta 10 MB**: los videos originales casi nunca entran. En ese caso, Claude te avisa qué archivos faltan para que los copies a mano.
 
 ## Catálogo

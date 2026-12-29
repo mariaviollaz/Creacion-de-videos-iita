@@ -11,6 +11,8 @@ export interface Estudio {
   previa(montaje: string, formatos: string[]): Promise<string[]>;
   /** El video final y su control técnico. */
   render(montaje: string, formatos: string[]): Promise<{ videos: string[]; verificacion: Verificacion[] }>;
+  /** Vuelve a recorrer la carpeta de la biblioteca y actualiza el catálogo (catalogar.py). */
+  catalogar?(): Promise<void>;
   /** Corta lo que esté corriendo (al cerrar la app). */
   cancelar?(): void;
 }
@@ -21,10 +23,20 @@ export class EstudioPython implements Estudio {
   private readonly raiz: string;
   private readonly python: string;
   private readonly activos = new Set<ChildProcess>();
+  private readonly env: NodeJS.ProcessEnv;
 
-  constructor(raiz: string, python = "python3") {
+  /** dirMedios: se les pasa a las herramientas como IITA_MEDIOS (dónde están las fotos y videos). */
+  constructor(raiz: string, python = "python3", dirMedios?: string) {
     this.raiz = raiz;
     this.python = python;
+    this.env = dirMedios ? { ...process.env, IITA_MEDIOS: dirMedios } : process.env;
+  }
+
+  async catalogar(): Promise<void> {
+    // -I: catalogar.py abre archivos que subió cualquiera; así no carga código de la carpeta actual.
+    const script = path.join(this.raiz, "herramientas/catalogar.py");
+    await this.correr(["-I", script, "escanear"], 30 * MINUTO);
+    await this.correr(["-I", script, "resumen"], 2 * MINUTO);
   }
 
   async previa(montaje: string, formatos: string[]): Promise<string[]> {
@@ -58,7 +70,14 @@ export class EstudioPython implements Estudio {
     return new Promise((resolver, rechazar) => {
       // detached: el proceso queda en su propio grupo, así al cortarlo por tiempo también se
       // cortan los ffmpeg y navegadores que lanzó.
-      const hijo = spawn(this.python, args, { cwd: this.raiz, stdio: ["ignore", "pipe", "pipe"], detached: true });
+      // windowsHide: en Windows, sin esto se abre una ventana de consola por cada render.
+      const hijo = spawn(this.python, args, {
+        cwd: this.raiz,
+        env: this.env,
+        stdio: ["ignore", "pipe", "pipe"],
+        detached: true,
+        windowsHide: true,
+      });
       let out = "";
       let err = "";
       hijo.stdout.on("data", (d: Buffer) => (out += d.toString()));
@@ -75,7 +94,8 @@ export class EstudioPython implements Estudio {
         this.activos.delete(hijo);
         if (codigo !== null && codigosOk.includes(codigo)) return resolver(out);
         const motivo = senal ? `se cortó por tiempo (${Math.round(limite / MINUTO)} min)` : `salió con código ${codigo}`;
-        rechazar(new Error(`${path.basename(args[0]!)} ${motivo}: ${(err || out).trim().slice(-1500)}`));
+        const nombre = path.basename(args.find((a) => a.endsWith(".py")) ?? args[0]!);
+        rechazar(new Error(`${nombre} ${motivo}: ${(err || out).trim().slice(-1500)}`));
       });
     });
   }

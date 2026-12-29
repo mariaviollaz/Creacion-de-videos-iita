@@ -1,33 +1,69 @@
-import { useEffect, useState } from "react";
-import type { ElementoBiblioteca } from "../../../compartido/esquemas.ts";
-import { api } from "../api.ts";
+import { useCallback, useEffect, useState } from "react";
+import { api, type EstadoBiblioteca } from "../api.ts";
 import { Aviso } from "../componentes.tsx";
 import { nombreEvento } from "./NuevoPedido.tsx";
 
 const AUTORIZACION: Record<string, string> = { si: "Autorizada", pendiente: "Autorización pendiente", no: "No usar" };
 
 export function Biblioteca() {
-  const [datos, setDatos] = useState<{ eventos: string[]; archivos: ElementoBiblioteca[] } | null>(null);
+  const [datos, setDatos] = useState<EstadoBiblioteca | null>(null);
   const [evento, setEvento] = useState<string>("");
   const [error, setError] = useState<string | null>(null);
 
+  const cargar = useCallback(() => api.biblioteca().then(setDatos, (e: Error) => setError(e.message)), []);
   useEffect(() => {
-    api.biblioteca().then(setDatos, (e: Error) => setError(e.message));
-  }, []);
+    void cargar();
+  }, [cargar]);
+  const actualizando = datos?.actualizacion?.actualizando ?? false;
+  // Mientras se actualiza, se consulta cada 3 segundos hasta que termine.
+  useEffect(() => {
+    if (!actualizando) return;
+    const reloj = setInterval(() => void cargar(), 3000);
+    return () => clearInterval(reloj);
+  }, [actualizando, cargar]);
 
   if (error) return <Aviso tipo="error" titulo="No se pudo cargar la biblioteca">{error}</Aviso>;
   if (!datos) return null;
   const archivos = datos.archivos.filter((a) => !evento || a.evento === evento);
+  const ultima = datos.actualizacion?.ultima;
+  const actualizar = () => {
+    setError(null);
+    api.actualizarBiblioteca().then(() => cargar(), (e: Error) => setError(e.message));
+  };
 
   return (
     <section>
-      <div className="titulo-pagina">
-        <h1>Biblioteca de medios</h1>
-        <p className="secundario">
-          {datos.archivos.length} archivos. Para sumar material, subilo a la carpeta de Drive «IITA – Biblioteca de medios» y catalogalo
-          (por ahora lo hace el agente archivista; en la fase 2 lo hace la app sola).
-        </p>
+      <div className="titulo-pagina titulo-con-estado">
+        <div>
+          <h1>Biblioteca de medios</h1>
+          <p className="secundario">
+            {datos.archivos.length} archivos. Para sumar material, subilo a la carpeta de Drive «IITA – Biblioteca de medios»
+            (una subcarpeta por evento) y tocá «Actualizar biblioteca».
+          </p>
+        </div>
+        {datos.actualizacion && (
+          <button type="button" className="boton" onClick={actualizar} disabled={actualizando}>
+            {actualizando ? "Actualizando…" : "Actualizar biblioteca"}
+          </button>
+        )}
       </div>
+      {ultima && !actualizando && (
+        ultima.error ? (
+          <Aviso tipo="error" titulo="No se pudo actualizar la biblioteca">
+            {ultima.error} Revisá que Google Drive para computadoras esté abierto y sincronizado.
+          </Aviso>
+        ) : (
+          <p className="secundario pequeno">
+            Actualizada: {ultima.nuevos === 0 ? "no había archivos nuevos" : ultima.nuevos === 1 ? "1 archivo nuevo" : `${ultima.nuevos} archivos nuevos`}.
+          </p>
+        )
+      )}
+      {datos.sin_describir > 0 && (
+        <Aviso tipo="atencion" titulo={datos.sin_describir === 1 ? "1 archivo sin describir" : `${datos.sin_describir} archivos sin describir`}>
+          La app todavía no los usa en las propuestas, porque no sabe qué muestran. Por ahora los describe el agente archivista en
+          Claude Code; más adelante, la app sola.
+        </Aviso>
+      )}
       <div className="opciones filtros">
         <button className={`opcion ${evento === "" ? "elegida" : ""}`} onClick={() => setEvento("")}>Todo</button>
         {datos.eventos.map((ev) => (

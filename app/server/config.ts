@@ -45,6 +45,13 @@ export interface Config {
   /** Archivos de la interfaz ya compilada (npm run build). */
   dirWeb: string;
   sesion: ConfigSesion;
+  /**
+   * Carpeta con las fotos y videos de la biblioteca, si no es biblioteca/medios del repositorio. Por ejemplo,
+   * la carpeta «IITA – Biblioteca de medios» de Google Drive para computadoras.
+   */
+  dirMedios: string | undefined;
+  /** Carpeta donde se copia cada video terminado (por ejemplo, una carpeta de Drive para computadoras). */
+  dirVideos: string | undefined;
 }
 
 const LOCALES = new Set(["127.0.0.1", "localhost", "::1"]);
@@ -81,6 +88,8 @@ export function leerConfig(env: NodeJS.ProcessEnv = process.env): Config {
     },
     dirWeb: path.join(RAIZ_REPO, "app", "web", "dist"),
     sesion,
+    dirMedios: carpeta(env.IITA_MEDIOS),
+    dirVideos: carpeta(env.IITA_VIDEOS),
   };
 }
 
@@ -118,6 +127,11 @@ function leerSesion(env: NodeJS.ProcessEnv, puerto: number): ConfigSesion {
     if (raro.length > 0) throw new Error(`CORREOS_AUTORIZADOS tiene valores que no son correos: ${raro.join(", ")}`);
   }
   return config;
+}
+
+function carpeta(valor: string | undefined): string | undefined {
+  const v = valor?.trim().replace(/^"(.*)"$/, "$1");
+  return v ? path.resolve(v) : undefined;
 }
 
 function numero(valor: string | undefined, porDefecto: number): number {

@@ -33,6 +33,8 @@ export class ErrorDeFlujo extends Error {
 export interface Dependencias {
   db: BaseDeDatos;
   dirDatos: string;
+  /** Si está, cada video terminado se copia ahí, en una carpeta por pedido (por ejemplo, en Drive). */
+  dirVideos?: string;
   biblioteca: Biblioteca;
   generador: Generador;
   estudio: Estudio;
@@ -191,8 +193,29 @@ export class Flujo {
 
   private async renderizar(id: string): Promise<void> {
     const p = this.repo.actualizar(id, { estado: "renderizando" });
-    const { verificacion } = await this.d.estudio.render(path.join(this.carpeta(id), "montaje.json"), p.pedido.formatos);
-    this.repo.actualizar(id, { estado: "listo", verificacion });
+    const { videos, verificacion } = await this.d.estudio.render(path.join(this.carpeta(id), "montaje.json"), p.pedido.formatos);
+    const advertencias = p.advertencias.filter((a) => !a.startsWith(AVISO_COPIA));
+    const fallo = this.copiarVideos(p, videos);
+    this.repo.actualizar(id, { estado: "listo", verificacion, advertencias: fallo ? [...advertencias, fallo] : advertencias });
+  }
+
+  /** Carpeta del pedido dentro de la de videos de Drive: «2026-12-29 Inscripciones de robótica…». */
+  private carpetaVideos(p: Pedido): string | null {
+    return this.d.dirVideos ? path.join(this.d.dirVideos, nombreDeCarpeta(`${p.creado.slice(0, 10)} ${p.titulo}`)) : null;
+  }
+
+  /** Copia los videos a la carpeta de Drive. Si falla, el pedido igual queda listo: se avisa y se puede descargar. */
+  private copiarVideos(p: Pedido, videos: string[]): string | null {
+    const destino = this.carpetaVideos(p);
+    if (!destino) return null;
+    try {
+      fs.mkdirSync(destino, { recursive: true });
+      for (const v of videos) fs.copyFileSync(v, path.join(destino, path.basename(v)));
+      return null;
+    } catch (e) {
+      console.error(`[${p.id}] no se pudo copiar a ${destino}:`, e);
+      return `${AVISO_COPIA} Descargalo desde acá y subilo a mano. (${(e as Error).message.split("\n")[0]})`;
+    }
   }
 
   private registrarError(id: string, tipo: TipoTrabajo, e: unknown): void {
@@ -214,6 +237,12 @@ export class Flujo {
       throw new ErrorDeFlujo(409, `No se puede ${accion} mientras el pedido está «${p.estado}».`);
     }
     return p;
+  }
+
+  private carpetaConVideos(p: Pedido): string | null {
+    const destino = this.carpetaVideos(p);
+    if (!destino || !fs.existsSync(destino) || fs.readdirSync(destino).length === 0) return null;
+    return path.basename(destino);
   }
 
   private aVista(p: Pedido): PedidoVista {
@@ -241,10 +270,24 @@ export class Flujo {
       error: p.error,
       posicion_en_cola: this.cola.posicion(p.id),
       creado_por: p.creado_por_nombre ?? p.creado_por,
+      carpeta_drive: p.estado === "listo" ? this.carpetaConVideos(p) : null,
       creado: p.creado,
       actualizado: p.actualizado,
     };
   }
+}
+
+const AVISO_COPIA = "No se pudo guardar el video en la carpeta de Drive.";
+
+/** Nombre válido para una carpeta en Windows, macOS y Drive. */
+export function nombreDeCarpeta(texto: string): string {
+  const limpio = texto
+    .replace(/[<>:"/\\|?*\u0000-\u001f]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim()
+    .slice(0, 80)
+    .replace(/[. …]+$/, "");
+  return limpio || "video";
 }
 
 function recortar(texto: string, palabras: number): string {

@@ -16,6 +16,13 @@ async function pedir<T>(url: string, metodo = "GET", cuerpo?: unknown): Promise<
 
 export const SIN_SESION = "estudio:sin-sesion";
 
+export interface EstadoBiblioteca {
+  eventos: string[];
+  archivos: ElementoBiblioteca[];
+  sin_describir: number;
+  actualizacion: { actualizando: boolean; ultima: { fecha: string; nuevos: number; error: string | null } | null } | null;
+}
+
 export interface Sesion {
   correo: string;
   nombre: string;
@@ -25,8 +32,9 @@ export interface Sesion {
 export const api = {
   sesion: () => pedir<Sesion>("/api/sesion"),
   salir: () => pedir<{ ok: boolean }>("/api/sesion/salir", "POST"),
-  salud: () => pedir<{ ok: boolean; generador: "claude" | "simulado" }>("/api/salud"),
-  biblioteca: () => pedir<{ eventos: string[]; archivos: ElementoBiblioteca[] }>("/api/biblioteca"),
+  salud: () => pedir<{ ok: boolean; generador: "claude" | "simulado"; videos_en_drive: boolean }>("/api/salud"),
+  biblioteca: () => pedir<EstadoBiblioteca>("/api/biblioteca"),
+  actualizarBiblioteca: () => pedir<EstadoBiblioteca["actualizacion"]>("/api/biblioteca/actualizar", "POST"),
   pedidos: () => pedir<PedidoVista[]>("/api/pedidos"),
   pedido: (id: string) => pedir<PedidoVista>(`/api/pedidos/${id}`),
   crear: (p: PedidoEntrada) => pedir<PedidoVista>("/api/pedidos", "POST", p),

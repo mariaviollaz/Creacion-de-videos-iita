@@ -124,6 +124,8 @@ export interface PedidoVista {
   posicion_en_cola: number | null;
   /** Nombre de quien hizo el pedido, si se hizo con inicio de sesión. */
   creado_por: string | null;
+  /** Si el video terminado se copió a la carpeta de videos de Drive, el nombre de su carpeta. */
+  carpeta_drive: string | null;
   creado: string;
   actualizado: string;
 }

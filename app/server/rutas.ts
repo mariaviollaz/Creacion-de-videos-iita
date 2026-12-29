@@ -5,7 +5,7 @@ import path from "node:path";
 import type { FastifyInstance, FastifyReply } from "fastify";
 import { z } from "zod";
 import { CambiosEntrada, PedidoEntrada } from "../compartido/esquemas.ts";
-import type { Biblioteca } from "./biblioteca.ts";
+import type { ActualizadorBiblioteca, Biblioteca } from "./biblioteca.ts";
 import { ErrorDeFlujo, type Flujo } from "./flujo.ts";
 import { USUARIO_LOCAL } from "./sesion.ts";
 
@@ -13,7 +13,18 @@ import { USUARIO_LOCAL } from "./sesion.ts";
 const ARCHIVO_PERMITIDO = /^(trabajo\/(previa|hoja)-(9x16|16x9)\.jpg|salida\/[\w.-]+\.mp4)$/;
 const ID_PEDIDO = /^\d{4}-\d{2}-\d{2}-[0-9a-f]{6}$/;
 
-export function registrarRutas(app: FastifyInstance, flujo: Flujo, biblioteca: Biblioteca, generador: string): void {
+export interface PiezasRutas {
+  flujo: Flujo;
+  biblioteca: Biblioteca;
+  /** null si el estudio no sabe catalogar (pruebas). */
+  actualizador: ActualizadorBiblioteca | null;
+  generador: string;
+  /** Si los videos terminados se copian a una carpeta de Drive. */
+  videosEnDrive: boolean;
+}
+
+export function registrarRutas(app: FastifyInstance, piezas: PiezasRutas): void {
+  const { flujo, biblioteca, actualizador, generador, videosEnDrive } = piezas;
   app.setErrorHandler((error, _req, reply) => {
     if (error instanceof ErrorDeFlujo) return reply.code(error.estado).send({ error: error.message });
     if (error instanceof z.ZodError) {
@@ -24,11 +35,22 @@ export function registrarRutas(app: FastifyInstance, flujo: Flujo, biblioteca: B
     return reply.code(codigo).send({ error: codigo >= 500 ? "Error interno" : (error as Error).message });
   });
 
-  app.get("/api/salud", async () => ({ ok: true, generador }));
+  app.get("/api/salud", async () => ({ ok: true, generador, videos_en_drive: videosEnDrive }));
 
   // ---------- Biblioteca ----------
 
-  app.get("/api/biblioteca", async () => ({ eventos: biblioteca.eventos(), archivos: biblioteca.vista() }));
+  app.get("/api/biblioteca", async () => ({
+    eventos: biblioteca.eventos(),
+    archivos: biblioteca.vista(),
+    sin_describir: biblioteca.sinDescribir(),
+    actualizacion: actualizador?.estado() ?? null,
+  }));
+
+  app.post("/api/biblioteca/actualizar", async (_req, reply) => {
+    if (!actualizador) return reply.code(501).send({ error: "Esta instalación no puede actualizar la biblioteca." });
+    if (!actualizador.iniciar()) return reply.code(409).send({ error: "La biblioteca ya se está actualizando." });
+    return reply.code(202).send(actualizador.estado());
+  });
 
   app.get<{ Params: { nombre: string } }>("/api/biblioteca/miniaturas/:nombre", async (req, reply) => {
     const ruta = biblioteca.rutaMiniatura(req.params.nombre);
