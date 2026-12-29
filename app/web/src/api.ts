@@ -8,11 +8,23 @@ async function pedir<T>(url: string, metodo = "GET", cuerpo?: unknown): Promise<
     body: cuerpo === undefined ? undefined : JSON.stringify(cuerpo),
   });
   const datos = (await r.json().catch(() => ({}))) as { error?: string; detalle?: string[] };
+  // Si la sesión venció mientras la página estaba abierta, la app vuelve a la pantalla de ingreso.
+  if (r.status === 401 && url !== "/api/sesion") window.dispatchEvent(new Event(SIN_SESION));
   if (!r.ok) throw new Error(datos.detalle?.join(" ") || datos.error || `Error ${r.status}`);
   return datos as T;
 }
 
+export const SIN_SESION = "estudio:sin-sesion";
+
+export interface Sesion {
+  correo: string;
+  nombre: string;
+  modo: "google" | "desactivado";
+}
+
 export const api = {
+  sesion: () => pedir<Sesion>("/api/sesion"),
+  salir: () => pedir<{ ok: boolean }>("/api/sesion/salir", "POST"),
   salud: () => pedir<{ ok: boolean; generador: "claude" | "simulado" }>("/api/salud"),
   biblioteca: () => pedir<{ eventos: string[]; archivos: ElementoBiblioteca[] }>("/api/biblioteca"),
   pedidos: () => pedir<PedidoVista[]>("/api/pedidos"),

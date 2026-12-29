@@ -15,6 +15,7 @@ import { GeneradorClaude } from "./generador/claude.ts";
 import { GeneradorSimulado } from "./generador/simulado.ts";
 import type { Generador } from "./generador/tipos.ts";
 import { registrarRutas } from "./rutas.ts";
+import { ProveedorGoogle, registrarSesion, Sesiones, type ProveedorIdentidad } from "./sesion.ts";
 
 export interface PiezasApp {
   config: Config;
@@ -22,6 +23,8 @@ export interface PiezasApp {
   generador?: Generador;
   estudio?: Estudio;
   biblioteca?: Biblioteca;
+  /** Quién confirma la identidad al entrar (Google). Las pruebas pasan uno falso. */
+  identidad?: ProveedorIdentidad;
   registrar?: boolean;
 }
 
@@ -38,7 +41,11 @@ export async function crearApp(piezas: PiezasApp): Promise<{ app: FastifyInstanc
   const estudio = piezas.estudio ?? new EstudioPython(RAIZ_REPO, config.python);
   const flujo = new Flujo({ db, dirDatos: config.dirDatos, biblioteca, generador, estudio, precios: config.precios });
 
-  const app = Fastify({ logger: piezas.registrar === false ? false : { level: "info" } });
+  // Detrás de un proxy con HTTPS (fase 3), TRUST_PROXY=1 hace que se respete la dirección original.
+  const app = Fastify({
+    logger: piezas.registrar === false ? false : { level: "info" },
+    trustProxy: process.env.TRUST_PROXY === "1",
+  });
   app.addHook("onSend", async (_req, reply) => {
     reply.header("x-content-type-options", "nosniff");
     reply.header("referrer-policy", "same-origin");
@@ -51,6 +58,9 @@ export async function crearApp(piezas: PiezasApp): Promise<{ app: FastifyInstanc
     await app.register(fastifyStatic, { root: config.dirWeb, prefix: "/", decorateReply: false, wildcard: false });
   }
 
+  const identidad =
+    config.sesion.modo === "google" ? (piezas.identidad ?? new ProveedorGoogle(config.sesion)) : null;
+  await registrarSesion(app, config.sesion, new Sesiones(db, config.sesion.duracionDias), identidad);
   registrarRutas(app, flujo, biblioteca, generador.nombre);
   app.addHook("onClose", async () => {
     flujo.cola.detener();
@@ -72,7 +82,10 @@ async function principal(): Promise<void> {
     });
   }
   await app.listen({ port: config.puerto, host: config.host });
-  app.log.info(`Estudio IITA en http://${config.host}:${config.puerto} (generador: ${config.generador})`);
+  app.log.info(
+    `Estudio IITA en http://${config.host}:${config.puerto} (generador: ${config.generador}, ` +
+      `inicio de sesión: ${config.sesion.modo}${config.sesion.modo === "google" ? `, ${config.sesion.autorizados.size} correos autorizados` : ""})`,
+  );
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

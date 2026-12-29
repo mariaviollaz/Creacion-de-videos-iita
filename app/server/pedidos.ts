@@ -18,6 +18,9 @@ export interface Pedido {
   error: string | null;
   creado: string;
   actualizado: string;
+  /** Correo y nombre de quien hizo el pedido (null en los pedidos de antes del inicio de sesión). */
+  creado_por: string | null;
+  creado_por_nombre: string | null;
 }
 
 const COLUMNAS = new Set([
@@ -37,9 +40,9 @@ export class RepositorioPedidos {
     this.db
       .prepare(
         `INSERT INTO pedidos (id, titulo, estado, pedido, propuesta, montaje, problemas, advertencias,
-           comentarios, verificacion, uso, error, creado, actualizado)
+           comentarios, verificacion, uso, error, creado, actualizado, creado_por, creado_por_nombre)
          VALUES (@id, @titulo, @estado, @pedido, @propuesta, @montaje, @problemas, @advertencias,
-           @comentarios, @verificacion, @uso, @error, @creado, @actualizado)`,
+           @comentarios, @verificacion, @uso, @error, @creado, @actualizado, @creado_por, @creado_por_nombre)`,
       )
       .run(aFila(p));
   }

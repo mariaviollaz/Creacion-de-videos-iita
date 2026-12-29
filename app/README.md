@@ -54,6 +54,18 @@ FFmpeg ni la biblioteca descargada, solo el catálogo). Paso a paso, con la clav
 `datos/evaluaciones/<fecha>-<generador>/informe.md`. Qué se prueba y cómo se decide si el resultado alcanza:
 [`docs/app/diseno.md`](../docs/app/diseno.md#82-fase-1-cómo-se-evalúa-el-generador).
 
+## Con inicio de sesión
+
+Para que otras personas usen la app desde su computadora o su celular, cada una entra con su cuenta de Google y
+solo pasan los correos de `CORREOS_AUTORIZADOS`. Preparación de Google, una sola vez:
+[`docs/app/google-cloud.md`](../docs/app/google-cloud.md). Después:
+
+```bash
+INICIO_SESION=google GOOGLE_CLIENTE_ID=… GOOGLE_CLIENTE_SECRETO=… CORREOS_AUTORIZADOS=… npm start
+```
+
+Sin `INICIO_SESION` la app no pide ingreso y solo se abre en la misma computadora.
+
 ## Desarrollo
 
 Dos terminales:
@@ -80,7 +92,13 @@ npm run typecheck && npm test
 | `IITA_CLAVE_CLAUDE` | — | Clave de la API (solo con `GENERADOR=claude`). Sin ella se usa `ANTHROPIC_API_KEY` o la sesión de `ant auth login` |
 | `MODELO_CLAUDE` | el de `server/config.ts` | Modelo que arma las propuestas |
 | `PUERTO` | `3001` | Puerto del servidor |
-| `HOST` | `127.0.0.1` | Solo esta computadora. No exponer a la red hasta tener inicio de sesión (fase 2) |
+| `HOST` | `127.0.0.1` | Solo esta computadora. Para abrir la app a la red (`0.0.0.0`) hace falta `INICIO_SESION=google`: si no, no arranca |
+| `INICIO_SESION` | `desactivado` | `google` para entrar con una cuenta de Google de la lista. Cómo prepararlo: [`docs/app/google-cloud.md`](../docs/app/google-cloud.md) |
+| `GOOGLE_CLIENTE_ID`, `GOOGLE_CLIENTE_SECRETO` | — | El cliente de Google para iniciar sesión. El secreto nunca va en el repositorio |
+| `CORREOS_AUTORIZADOS` | — | Quiénes pueden entrar, separados por comas. Al sacar un correo, sus sesiones dejan de valer |
+| `URL_PUBLICA` | `http://localhost:<PUERTO>` | Dirección con la que se abre la app; con ella se arma la vuelta desde Google |
+| `SESION_DIAS` | `30` | Cuántos días dura una sesión |
+| `TRUST_PROXY` | — | `1` si la app está detrás de un proxy con HTTPS (fase 3) |
 | `DIR_DATOS` | `app/datos` | Base de datos y archivos de cada pedido (no va a git) |
 | `PYTHON` | `python3` | En Windows puede ser `python` o `py` |
 | `PRECIO_ENTRADA`, `PRECIO_SALIDA`, `PRECIO_CACHE_LEIDA`, `PRECIO_CACHE_ESCRITA` | los de `server/config.ts` | Dólares por millón de tokens, para estimar el costo |
@@ -94,6 +112,7 @@ app/
 ├── server/
 │   ├── index.ts             Arranque: arma las piezas y escucha
 │   ├── rutas.ts             API HTTP
+│   ├── sesion.ts            Inicio de sesión con Google, lista de autorizados y control de acceso a /api
 │   ├── flujo.ts             Estados de un pedido y qué pasa en cada uno
 │   ├── cola.ts              Trabajos de a uno, guardados en la base (sobreviven a un reinicio)
 │   ├── estudio.ts           Llama a herramientas/montar.py y verificar_video.py

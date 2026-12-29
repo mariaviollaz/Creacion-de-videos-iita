@@ -251,3 +251,13 @@ input:not([type]):focus, textarea:focus { outline: none; border-color: var(--azu
   .titulo-con-estado { flex-direction: column; }
   .pasos li { font-size: 0.72rem; }
 }
+
+/* ---------- Ingreso ---------- */
+
+.ingreso { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; }
+.ingreso-tarjeta { max-width: 440px; width: 100%; text-align: center; padding: 40px 32px; }
+.ingreso-tarjeta h1 { margin: 16px 0 8px; }
+.ingreso-tarjeta .aviso { text-align: left; }
+.ingreso-tarjeta .boton { margin-top: 12px; }
+.ingreso .franja { width: 100%; max-width: 440px; border-radius: 0 0 4px 4px; overflow: hidden; margin-top: -20px; }
+.usuario { display: inline-flex; align-items: center; gap: 8px; margin-left: 12px; font-size: 0.9rem; color: var(--gris); }

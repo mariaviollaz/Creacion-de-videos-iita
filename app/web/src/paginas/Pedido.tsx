@@ -39,7 +39,7 @@ export function Pedido({ id }: { id: string }) {
         <div>
           <h1>{p.titulo}</h1>
           <p className="secundario">
-            {p.pedido.formatos.map((f) => NOMBRE_FORMATO[f]).join(" y ")} · {p.pedido.duracion} s · pedido el {fecha(p.creado)}
+            {p.pedido.formatos.map((f) => NOMBRE_FORMATO[f]).join(" y ")} · {p.pedido.duracion} s · pedido el {fecha(p.creado)}{p.creado_por ? ` por ${p.creado_por}` : ""}
           </p>
         </div>
         <Estado estado={p.estado} />

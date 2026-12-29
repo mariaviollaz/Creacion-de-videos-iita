@@ -123,7 +123,7 @@ Cada fase termina con algo que funciona y se puede mostrar. Trabajamos en una ra
 |---|---|---|
 | **0. Esqueleto** ✅ terminada | Diseño, estructura del proyecto, base de datos, cola, generador simulado, render con `montar.py`, interfaz mínima, pruebas | Un pedido recorre todos los estados en la computadora de desarrollo y produce un MP4 |
 | **1. Generador real** ✅ terminada | Generador, 5 pedidos de prueba con chequeos automáticos (`app/evaluacion/`), costo por pedido en la app y dos corridas con Claude (secciones 8.3 y 8.4): 5 de 5 pasan los chequeos, US$ 0,19 y 46 s por pedido. Una persona del equipo marcó 5 de 5 aprobables (sección 8.5) | 4 de 5 pedidos de prueba aprobables sin tocar el código; costo por pedido conocido |
-| **2. Cuentas y Drive** | Inicio de sesión con Google, lista de autorizados, biblioteca leída desde Drive, descripción automática de material nuevo, videos finales a Drive | Cecilia entra con su cuenta y usa material subido a Drive ese día |
+| **2. Cuentas y Drive** (en curso) | Inicio de sesión con Google, lista de autorizados, biblioteca leída desde Drive, descripción automática de material nuevo, videos finales a Drive. Plan en la sección 8.6 | Cecilia entra con su cuenta y usa material subido a Drive ese día |
 | **3. Puesta en producción** | Imagen Docker, servidor, dominio con HTTPS, respaldos diarios, monitoreo y alertas | La app funciona en internet, con respaldo probado |
 | **4. Piloto y mejoras** | Dos semanas de uso real con Cecilia; editar textos en la interfaz, música con licencia, nuevas plantillas | Se cumplen los indicadores de la sección 1 |
 
@@ -234,6 +234,33 @@ logros y eventos y otra para cursos. Una tercera corrida de los casos 2, 3 y 4 c
 La biblioteca sigue siendo el límite: hacen falta fotos y videos de clases en Salta, con personas trabajando.
 
 
+### 8.6 Fase 2: plan (29/12/2026)
+
+Cuatro sprints. Cada uno se puede probar solo; los de Google se prueban en esta sesión con un Google falso, y de
+verdad en una computadora con la preparación de [`google-cloud.md`](google-cloud.md).
+
+| Sprint | Qué incluye | Estado |
+|---|---|---|
+| **2.1 Inicio de sesión** | Entrar con Google (solo nombre y correo), lista de correos autorizados, sesiones de 30 días, control de acceso a toda la API, rechazo de acciones que vienen de otro sitio, quién hizo cada pedido. Sin inicio de sesión, la app no arranca abierta a la red | ✅ Hecho y probado con un Google falso. Falta la prueba con Google de verdad |
+| **2.2 Biblioteca desde Drive** | Una cuenta de servicio con permiso de lectura sobre la carpeta de la biblioteca. La app baja lo nuevo a `biblioteca/medios/` y lo cataloga con `catalogar.py`, cada tantos minutos y con un botón | Pendiente |
+| **2.3 Material nuevo** | Claude describe las fotos y videos nuevos para el catálogo (con un costo por archivo a medir), y una pantalla para confirmar la autorización de imagen de cada uno | Pendiente |
+| **2.4 Videos a Drive** | Guardar el video terminado en el Drive de quien lo pidió | Pendiente |
+
+Decisiones de Google (D9), con la documentación de Google consultada el 29/12/2026:
+
+- **El ingreso pide solo nombre y correo** (`openid`, `email`, `profile`). Con eso Google no exige verificar la
+  app y las sesiones no vencen a los 7 días, aunque la app quede «en prueba».
+- **La biblioteca se lee con una cuenta de servicio**, no con la cuenta de cada persona: leer Drive con la cuenta
+  de una persona (`drive.readonly`) es un permiso «restringido» que exige una evaluación de seguridad.
+- **Los videos se guardan con el permiso `drive.file`** (solo los archivos que crea la app), que no es sensible.
+  La cuenta de servicio no sirve para esto porque no tiene espacio propio en Drive (a validar al empezar el
+  sprint 2.4).
+
+**Para la prueba real hace falta la app corriendo donde la persona la pueda abrir.** En una computadora alcanza
+para probar el ingreso; para que Cecilia la use desde la suya o desde el celular hace falta el servidor de la
+fase 3 (D3). Conviene decidir D3 durante esta fase.
+
+
 ## 9. Decisiones (registro)
 
 | # | Decisión | Estado |
@@ -243,9 +270,10 @@ La biblioteca sigue siendo el límite: hacen falta fotos y videos de clases en S
 | D3 | Dónde se aloja: un servidor propio (VPS o máquina virtual en Google Cloud) con Docker, o un servicio administrado | **Pendiente**: recomendación, un servidor chico con Docker |
 | D4 | Cuenta de la API de Claude (Claude Console) del instituto, con límite de gasto mensual. **Dónde corre la clave:** en las sesiones de Claude Code en la nube no se puede guardar como secreto protegido (no se admite para los servidores de Anthropic), y como variable de entorno puede ser rechazada con red limitada. Lo más firme es usarla en la computadora o el servidor donde corra la app | **En curso**: hay una clave con límite de gasto, guardada como `IITA_CLAVE_CLAUDE` en el entorno de Claude Code `creacion-de-videos-iita`, con la red sin restricción (con red limitada la API la rechaza). Funciona en las sesiones nuevas de ese entorno. Para producción, decidir con D3 |
 | D5 | Google: ¿el IITA tiene Google Workspace (dominio propio, unidades compartidas)? Cambia cómo la app lee y guarda en Drive | **Tomada (28/12/2026): no hay Workspace.** Es un plan familiar de Google One con tres personas del equipo: comparten el espacio, no los archivos, y no hay unidades compartidas ni dominio propio. Para la fase 2: inicio de sesión con Google y lista de correos autorizados (D6); la biblioteca se lee de la carpeta de Drive compartida con la app, solo lectura; los videos finales se descargan desde la app o se suben al Drive de quien inició sesión, y ocupan el espacio del plan familiar. La carpeta de la biblioteca hay que compartirla aparte con cada persona. Validar los permisos de Google al empezar la fase 2 |
-| D6 | Quiénes tienen acceso en el MVP | **Pendiente**: propuesta, las tres cuentas del plan familiar de Google (D5), Cecilia incluida |
+| D6 | Quiénes tienen acceso en el MVP | **Pendiente**: propuesta, las tres cuentas del plan familiar de Google (D5), Cecilia incluida. Se configura con `CORREOS_AUTORIZADOS` en el servidor, no en el repositorio |
 | D7 | Trato en los textos (vos, tú o usted) y lema oficial | **Pendiente** (ver `CLAUDE.md`). Mientras tanto se usa vos, como el sitio oficial |
 | D8 | ¿Sumar un servidor MCP para pedir videos desde ChatGPT, Claude u otra IA? MCP es un estándar abierto: el mismo servidor sirve para varias. Pero ChatGPT solo acepta servidores propios en Business y Enterprise/Edu, en la web (no en el celular), publicados por un administrador. Gemini solo en EE. UU., en inglés y con cuenta personal. En cualquier caso, el servidor tiene que estar en internet con HTTPS y con inicio de sesión. La IA del chat escribe el guion (sin costo de API, pero con menos control), y el render sigue en nuestro servidor | **Tomada (28/12/2026): no por ahora, se sigue con la app.** El instituto tiene ChatGPT Plus y Gemini gratis. La ayuda de OpenAI (actualizada en diciembre de 2026) dice que los servidores MCP propios son solo para Business y Enterprise/Edu, y solo en la web. Revisar si el instituto pasa a ChatGPT Business o empieza a usar Claude: el MCP sería una capa delgada sobre el mismo motor y necesitaría lo mismo que la fase 3 (servidor en internet con HTTPS y OAuth) |
+| D9 | Cómo usa la app las cuentas de Google: qué permisos pide y con qué cuenta lee y escribe en Drive | **Tomada (29/12/2026)**: ingreso solo con nombre y correo; biblioteca con una cuenta de servicio de solo lectura; videos con `drive.file`. Detalle en la sección 8.6 |
 
 ## 10. Riesgos
 

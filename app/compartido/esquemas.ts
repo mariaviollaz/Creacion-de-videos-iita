@@ -122,6 +122,8 @@ export interface PedidoVista {
   uso: UsoPedido;
   error: string | null;
   posicion_en_cola: number | null;
+  /** Nombre de quien hizo el pedido, si se hizo con inicio de sesión. */
+  creado_por: string | null;
   creado: string;
   actualizado: string;
 }

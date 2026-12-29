@@ -36,6 +36,21 @@ const MIGRACIONES: string[] = [
      terminado  TEXT
    );
    CREATE INDEX trabajos_pendientes ON trabajos(estado, id);`,
+  // Fase 2: inicio de sesión. De las sesiones se guarda solo un resumen (hash) de la cookie.
+  `ALTER TABLE pedidos ADD COLUMN creado_por TEXT;
+   ALTER TABLE pedidos ADD COLUMN creado_por_nombre TEXT;
+   CREATE TABLE sesiones (
+     hash    TEXT PRIMARY KEY,
+     correo  TEXT NOT NULL,
+     nombre  TEXT NOT NULL,
+     creada  TEXT NOT NULL,
+     expira  TEXT NOT NULL
+   );
+   CREATE TABLE ingresos (
+     estado      TEXT PRIMARY KEY,
+     verificador TEXT NOT NULL,
+     creado      TEXT NOT NULL
+   );`,
 ];
 
 export function abrirBase(dirDatos: string): BaseDeDatos {

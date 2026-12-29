@@ -20,6 +20,7 @@ import { aMontaje } from "./generador/montaje.ts";
 import { RechazoDelModelo, type Generador } from "./generador/tipos.ts";
 import { textosEnPantalla, validarPropuesta } from "./generador/validar.ts";
 import { RepositorioPedidos, type Pedido } from "./pedidos.ts";
+import type { Usuario } from "./sesion.ts";
 
 export class ErrorDeFlujo extends Error {
   readonly estado: number;
@@ -55,7 +56,7 @@ export class Flujo {
 
   // ---------- Acciones de la persona ----------
 
-  crear(entrada: PedidoEntrada): PedidoVista {
+  crear(entrada: PedidoEntrada, usuario: Usuario | null = null): PedidoVista {
     const ahora = new Date();
     const id = `${ahora.toISOString().slice(0, 10)}-${randomBytes(3).toString("hex")}`;
     this.repo.insertar({
@@ -73,6 +74,8 @@ export class Flujo {
       error: null,
       creado: ahora.toISOString(),
       actualizado: ahora.toISOString(),
+      creado_por: usuario?.correo ?? null,
+      creado_por_nombre: usuario?.nombre ?? null,
     });
     this.cola.encolar(id, "generar");
     return this.vista(id);
@@ -237,6 +240,7 @@ export class Flujo {
       uso: p.uso,
       error: p.error,
       posicion_en_cola: this.cola.posicion(p.id),
+      creado_por: p.creado_por_nombre ?? p.creado_por,
       creado: p.creado,
       actualizado: p.actualizado,
     };

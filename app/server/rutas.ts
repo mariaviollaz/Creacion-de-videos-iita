@@ -7,6 +7,7 @@ import { z } from "zod";
 import { CambiosEntrada, PedidoEntrada } from "../compartido/esquemas.ts";
 import type { Biblioteca } from "./biblioteca.ts";
 import { ErrorDeFlujo, type Flujo } from "./flujo.ts";
+import { USUARIO_LOCAL } from "./sesion.ts";
 
 // Solo se sirven las previas, las hojas de contactos y los videos finales de cada pedido.
 const ARCHIVO_PERMITIDO = /^(trabajo\/(previa|hoja)-(9x16|16x9)\.jpg|salida\/[\w.-]+\.mp4)$/;
@@ -41,7 +42,9 @@ export function registrarRutas(app: FastifyInstance, flujo: Flujo, biblioteca: B
 
   app.post("/api/pedidos", async (req, reply) => {
     const entrada = PedidoEntrada.parse(req.body);
-    return reply.code(201).send(flujo.crear(entrada));
+    // Sin inicio de sesión (la app en una sola computadora) no se registra quién lo pidió.
+    const autor = req.usuario && req.usuario.correo !== USUARIO_LOCAL.correo ? req.usuario : null;
+    return reply.code(201).send(flujo.crear(entrada, autor));
   });
 
   app.get<{ Params: { id: string } }>("/api/pedidos/:id", async (req) => flujo.vista(idValido(req.params.id)));
