@@ -6,15 +6,25 @@ Fecha: 20/12/2026, 04:28:27.
 
 | Caso | Control | Chequeos | Llamadas | Tiempo | Costo | Aprobable |
 |---|---|---|---|---|---|---|
-| Inscripciones con todos los datos | ✅ | 5/5 | 1 | 45 s | US$ 0,176 | ☐ |
-| Inscripciones sin fechas | ✅ | 5/5 | 1 | 27 s | US$ 0,130 | ☐ |
-| Logro: la RoboCup 2026 | ✅ | 5/5 | 1 | 41 s | US$ 0,162 | ☐ |
-| Institucional para la web | ✅ | 4/4 | 1 | 65 s | US$ 0,219 | ☐ |
-| Pedido de cambios | ✅ | 4/4 | 2 | 53 s | US$ 0,272 | ☐ |
+| Inscripciones con todos los datos | ✅ | 5/5 | 1 | 45 s | US$ 0,176 | ✅ |
+| Inscripciones sin fechas | ✅ | 5/5 | 1 | 27 s | US$ 0,130 | ✅ con un cambio |
+| Logro: la RoboCup 2026 | ✅ | 5/5 | 1 | 41 s | US$ 0,162 | ✅ con un cambio |
+| Institucional para la web | ✅ | 4/4 | 1 | 65 s | US$ 0,219 | ✅ con un cambio |
+| Pedido de cambios | ✅ | 4/4 | 2 | 53 s | US$ 0,272 | ✅ |
 
 **Total:** US$ 0,959 · **promedio por pedido:** US$ 0,192 · **tiempo promedio:** 46 s.
 
 La columna «Aprobable» la completa una persona después de mirar las previas (meta de la fase 1: 4 de 5).
+
+**Revisión de la persona (29/12/2026): 5 de 5 aprobables**, tres con un cambio menor.
+
+1. Sin cambios: responde que sí a todas las preguntas.
+2. Cambiaría la foto de la escena 2: dos estudiantes posando con los robots no van con «100 % prácticos». Para ese texto tendría que verse a chicos trabajando.
+3. Muestra que hubo un viaje, pero no termina de contar una historia. Todo lo demás, bien.
+4. Se entiende qué hace el IITA, pero faltan fotos que muestren mejor sus actividades (la biblioteca tiene pocas).
+5. Sin cambios.
+
+Lo que se corrigió en las instrucciones del generador después de esta revisión: que cada foto muestre lo que dice su texto (no solo el mismo tema), que pida el material que falta y que ordene las escenas como una historia.
 
 ## 1. Inscripciones con todos los datos
 

@@ -122,7 +122,7 @@ Cada fase termina con algo que funciona y se puede mostrar. Trabajamos en una ra
 | Fase | Qué incluye | Terminado cuando |
 |---|---|---|
 | **0. Esqueleto** ✅ terminada | Diseño, estructura del proyecto, base de datos, cola, generador simulado, render con `montar.py`, interfaz mínima, pruebas | Un pedido recorre todos los estados en la computadora de desarrollo y produce un MP4 |
-| **1. Generador real** (en curso) | Hecho: generador, 5 pedidos de prueba con chequeos automáticos (`app/evaluacion/`), costo por pedido en la app, dos corridas con Claude (secciones 8.3 y 8.4): 5 de 5 pasan los chequeos, sin correcciones en la segunda, US$ 0,19 y 46 s por pedido. Falta: que una persona marque cuáles aprobaría | 4 de 5 pedidos de prueba aprobables sin tocar el código; costo por pedido conocido |
+| **1. Generador real** ✅ terminada | Generador, 5 pedidos de prueba con chequeos automáticos (`app/evaluacion/`), costo por pedido en la app y dos corridas con Claude (secciones 8.3 y 8.4): 5 de 5 pasan los chequeos, US$ 0,19 y 46 s por pedido. Una persona del equipo marcó 5 de 5 aprobables (sección 8.5) | 4 de 5 pedidos de prueba aprobables sin tocar el código; costo por pedido conocido |
 | **2. Cuentas y Drive** | Inicio de sesión con Google, lista de autorizados, biblioteca leída desde Drive, descripción automática de material nuevo, videos finales a Drive | Cecilia entra con su cuenta y usa material subido a Drive ese día |
 | **3. Puesta en producción** | Imagen Docker, servidor, dominio con HTTPS, respaldos diarios, monitoreo y alertas | La app funciona en internet, con respaldo probado |
 | **4. Piloto y mejoras** | Dos semanas de uso real con Cecilia; editar textos en la interfaz, música con licencia, nuevas plantillas | Se cumplen los indicadores de la sección 1 |
@@ -212,6 +212,27 @@ la RoboCup, porque no hay tomas de clases en Salta (el propio generador lo pide 
 **Falta para cerrar la fase 1:** que una persona del instituto mire las previas y marque cuáles aprobaría (meta: 4
 de 5). Los pendientes que se repiten en todas las propuestas (autorizaciones de imagen, lema, trato, redes y web)
 son datos del instituto, no fallas del generador.
+
+### 8.5 Fase 1: revisión de una persona (29/12/2026)
+
+Una persona del equipo miró las previas de la segunda corrida y respondió las preguntas de cada caso (detalle en
+`app/evaluacion/corridas/2026-12-20-claude-2/informe.md`). **Resultado: 5 de 5 aprobables, tres con un cambio
+menor.** Se cumple la meta (4 de 5) y la fase 1 queda terminada.
+
+Lo que marcó:
+
+- **La foto no siempre muestra lo que dice el texto** (casos 2 y 4). En el caso 2, «100 % prácticos» va sobre dos
+  estudiantes posando con los robots: tendría que verse gente trabajando. En el caso 4 faltan fotos de las
+  actividades del instituto. El generador elegía por tema (robots) y no por lo que pasa en la foto.
+- **El video de un logro no cuenta una historia** (caso 3): muestra el viaje como una lista de momentos.
+
+Qué se cambió: en `app/server/generador/prompt.ts`, tres reglas nuevas. Cada foto tiene que mostrar lo que dice su
+texto, y si el texto habla de hacer, tienen que verse personas haciéndolo. Si no hay material, el generador cambia el
+texto y pide en «datos a confirmar» qué fotos faltan. Las escenas se ordenan como una historia, con una guía para
+logros y eventos y otra para cursos. Una tercera corrida de los casos 2, 3 y 4 confirmaría el cambio (unos US$ 0,55).
+
+La biblioteca sigue siendo el límite: hacen falta fotos y videos de clases en Salta, con personas trabajando.
+
 
 ## 9. Decisiones (registro)
 

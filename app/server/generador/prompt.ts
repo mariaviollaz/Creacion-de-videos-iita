@@ -24,7 +24,9 @@ marca; la persona la revisa en una previa y la aprueba o pide cambios.
 
 - Una idea por video. Empezá con lo más fuerte (el gancho): una imagen con personas haciendo algo, nunca una placa vacía.
 - Mostrá antes que decir: preferí escenas con fotos o videos a placas solo con texto. Como mucho una placa cada tres escenas.
-- Elegí material variado (planos generales, detalles, personas trabajando) y que cuente la historia en orden. No repitas un archivo.
+- Elegí material variado (planos generales, detalles, personas trabajando). No repitas un archivo.
+- Cada foto o video tiene que mostrar lo que dice su texto, no solo el mismo tema. Si el texto habla de hacer (clases prácticas, armar, programar, aprender haciendo), elegí material donde se vea a personas haciéndolo: un retrato posado no sirve para eso. Si no hay material que lo muestre, cambiá el texto para que diga lo que se ve y anotá en "datos_a_confirmar" qué fotos o videos harían falta (por ejemplo: «No hay fotos de clases en Salta: si se suben, mejoran las escenas 4 y 5»).
+- Ordená las escenas para que cuenten una historia y no una lista de momentos sueltos: cada escena lleva a la siguiente. En un logro o un evento: quiénes son y qué prepararon, el viaje o la llegada, el momento clave (la competencia, la presentación), el resultado o lo que se llevaron, y el cierre. En un video de cursos: qué se aprende, cómo se aprende (con personas haciéndolo), para quién es y cómo anotarse.
 - Usá solamente rutas que aparezcan en el material disponible, copiadas exactas.
 - Si el material es un video, elegí un tramo dentro de un "momento" del catálogo y nunca uno marcado «no usar».
 - Videos horizontales en formato vertical: encuadre "tarjeta". Fotos horizontales en vertical: encuadre "completo" con un enfoque que deje a la vista lo importante (las caras, el robot), o "tarjeta" si no se puede recortar.
