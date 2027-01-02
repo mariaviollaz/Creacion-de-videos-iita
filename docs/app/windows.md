@@ -109,7 +109,7 @@ $env:IITA_MEDIOS = "G:\Mi unidad\IITA – Biblioteca de medios"; $env:IITA_VIDEO
 
 Después, abrir <http://localhost:3001> en el navegador. Para cerrar la app, volver a PowerShell y apretar `Ctrl + C`.
 
-Así como está, la app arma propuestas de prueba con un generador simulado, sin Claude y sin costo. Para usar Claude hay que agregar `$env:GENERADOR = "claude"` y la clave de la API, como se explica en [`app/evaluacion/README.md`](../../app/evaluacion/README.md). **La clave se escribe solo en PowerShell, nunca en un chat.**
+Así como está, la app arma propuestas de prueba con un generador simulado, sin Claude y sin costo. Para usar Claude, ver la sección 6, que además guarda estas variables para que alcance con `npm start`.
 
 ## 5. Primera prueba
 
@@ -118,4 +118,37 @@ Así como está, la app arma propuestas de prueba con un generador simulado, sin
 3. **Aprobar** y esperar el render, que tarda unos minutos.
 4. Revisar que el video quedó en «IITA – Videos», dentro de una carpeta con la fecha y el tema del pedido.
 
-Las herramientas de video se hicieron y probaron en Linux, y en Windows se usan por primera vez en esta prueba. Si algo falla, en el pedido aparece «Detalle técnico»: abrirlo, copiar el texto y pasárselo a Claude.
+Las herramientas de video se probaron en Windows el 2/1/2027: el primer video salió aprobado en el control técnico. Si algo falla, en el pedido aparece «Detalle técnico»: abrirlo, copiar el texto y pasárselo a Claude.
+
+## 6. Conectar Claude
+
+Con Claude, la app escribe los textos de verdad y elige el material que muestra lo que dice cada escena. Cada propuesta cuesta unos US$0,18, según la evaluación de la fase 1. El costo de cada pedido aparece en su detalle.
+
+1. **Crear la clave.** Entrar a <https://platform.claude.com/keys/api-keys> con la cuenta de Claude Console del instituto, crear una clave llamada «Estudio IITA – Windows» y copiarla, porque se muestra una sola vez. En la configuración de la Console (**Limits**), poner un límite de gasto mensual. Si alguna vez se pegó una clave en un chat, revocarla ahí mismo.
+   Otra forma, sin clave, es instalar la herramienta `ant` y correr `ant auth login`. En Windows se instala a mano desde un zip, y la sesión vence cada algunas semanas. Por eso, para esta computadora conviene la clave.
+2. **Guardar las variables en Windows**, así no hay que escribirlas cada vez. Ir a menú Inicio, escribir «variables de entorno» y elegir **Editar las variables de entorno de esta cuenta**. En la parte de arriba, tocar **Nueva…** una vez por cada variable:
+
+   | Nombre | Valor |
+   |---|---|
+   | `IITA_CLAVE_CLAUDE` | la clave (empieza con `sk-ant-`) |
+   | `GENERADOR` | `claude` |
+   | `IITA_MEDIOS` | la ruta de la biblioteca, por ejemplo `G:\Mi unidad\IITA – Biblioteca de medios` |
+   | `IITA_VIDEOS` | la ruta de «IITA – Videos» |
+   | `PYTHON` | `py` |
+
+   Tocar **Aceptar**, y después cerrar y volver a abrir PowerShell para que las tome. La clave queda guardada solo en esta cuenta de Windows: nunca va en un archivo del repositorio ni en un chat.
+3. **Probar la conexión**, desde `Creacion-de-videos-iita\app`. Esto es gratis:
+
+   ```powershell
+   npm run probar-claude
+   ```
+
+   Esto cuesta menos de un centavo y confirma que la cuenta tiene crédito:
+
+   ```powershell
+   npm run probar-claude -- --mensaje
+   ```
+
+4. **Abrir la app** con `npm start`. Ya no tiene que aparecer el aviso de «Modo de prueba».
+
+Para volver al modo de prueba, que no tiene costo, borrar la variable `GENERADOR` o ponerle `simulado`.
