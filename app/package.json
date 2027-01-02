@@ -9,7 +9,6 @@
     "@anthropic-ai/sdk": "^1.23.0",
     "@fastify/cookie": "^11.1.6",
     "@fastify/static": "^11.0.0",
-    "better-sqlite3": "^13.2.0",
     "fastify": "^5.12.10",
     "google-auth-library": "^11.4.1",
     "react": "^19.3.1",
@@ -17,7 +16,6 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@types/better-sqlite3": "^9.6.0",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
@@ -29,7 +27,7 @@
     "dev": "node --watch-path=server --watch-path=compartido --watch-path=contexto server/index.ts",
     "dev:web": "vite --config vite.config.ts",
     "build": "vite build --config vite.config.ts",
-    "start": "node server/index.ts",
+    "start": "node --disable-warning=ExperimentalWarning server/index.ts",
     "typecheck": "tsc -p tsconfig.json",
     "test": "node --test \"test/**/*.test.ts\"",
     "evaluar": "node evaluacion/correr.ts",

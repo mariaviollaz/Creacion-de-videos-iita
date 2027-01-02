@@ -1,11 +1,12 @@
 // Base de datos SQLite: un solo archivo en datos/estudio.db.
 // Las migraciones se aplican en orden y se registran con PRAGMA user_version,
 // así una base vieja se actualiza sola al arrancar la versión nueva de la app.
-import Database from "better-sqlite3";
+// Usa el SQLite que viene con Node (node:sqlite): no hay que compilar nada al instalar, tampoco en Windows.
 import fs from "node:fs";
 import path from "node:path";
+import { DatabaseSync } from "node:sqlite";
 
-export type BaseDeDatos = Database.Database;
+export type BaseDeDatos = DatabaseSync;
 
 const MIGRACIONES: string[] = [
   `CREATE TABLE pedidos (
@@ -55,26 +56,31 @@ const MIGRACIONES: string[] = [
 
 export function abrirBase(dirDatos: string): BaseDeDatos {
   fs.mkdirSync(dirDatos, { recursive: true });
-  const db = new Database(path.join(dirDatos, "estudio.db"));
-  db.pragma("journal_mode = WAL");
-  db.pragma("foreign_keys = ON");
+  const db = new DatabaseSync(path.join(dirDatos, "estudio.db"));
+  db.exec("PRAGMA journal_mode = WAL; PRAGMA foreign_keys = ON;");
   migrar(db);
   return db;
 }
 
 export function abrirBaseEnMemoria(): BaseDeDatos {
-  const db = new Database(":memory:");
-  db.pragma("foreign_keys = ON");
+  const db = new DatabaseSync(":memory:");
+  db.exec("PRAGMA foreign_keys = ON;");
   migrar(db);
   return db;
 }
 
 function migrar(db: BaseDeDatos): void {
-  const version = db.pragma("user_version", { simple: true }) as number;
+  const { user_version: version } = db.prepare("PRAGMA user_version").get() as { user_version: number };
   for (let i = version; i < MIGRACIONES.length; i++) {
-    db.transaction(() => {
+    // Cada migración entra entera o no entra.
+    db.exec("BEGIN");
+    try {
       db.exec(MIGRACIONES[i]!);
-      db.pragma(`user_version = ${i + 1}`);
-    })();
+      db.exec(`PRAGMA user_version = ${i + 1}`);
+      db.exec("COMMIT");
+    } catch (e) {
+      db.exec("ROLLBACK");
+      throw e;
+    }
   }
 }

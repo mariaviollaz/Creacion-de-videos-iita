@@ -2,6 +2,7 @@
 import type { EstadoPedido, PedidoEntrada, Propuesta, UsoPedido, Verificacion } from "../compartido/esquemas.ts";
 import type { BaseDeDatos } from "./db.ts";
 import type { Montaje } from "./generador/montaje.ts";
+import type { SQLInputValue } from "node:sqlite";
 
 export interface Pedido {
   id: string;
@@ -67,11 +68,11 @@ export class RepositorioPedidos {
   }
 }
 
-function aFila(p: Partial<Pedido>): Record<string, unknown> {
-  const fila: Record<string, unknown> = {};
+function aFila(p: Partial<Pedido>): Record<string, SQLInputValue> {
+  const fila: Record<string, SQLInputValue> = {};
   for (const [k, v] of Object.entries(p)) {
     if (v === undefined) continue;
-    fila[k] = (JSON_CAMPOS as readonly string[]).includes(k) ? (v === null ? null : JSON.stringify(v)) : v;
+    fila[k] = (JSON_CAMPOS as readonly string[]).includes(k) ? (v === null ? null : JSON.stringify(v)) : (v as SQLInputValue);
   }
   return fila;
 }

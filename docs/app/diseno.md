@@ -89,7 +89,7 @@ cualquier paso ─► error (con mensaje y botón para reintentar)
 | Servidor | Fastify 5 | Rápido, con validación y registros incluidos |
 | Interfaz | React 19 + Vite | Lo más usado: fácil conseguir ayuda y documentación |
 | Validación | Zod 4 | El mismo esquema valida la API y la respuesta de Claude |
-| Base de datos | SQLite (better-sqlite3) | Sin servidor aparte; respaldo = copiar un archivo |
+| Base de datos | SQLite (`node:sqlite`, viene con Node) | Sin servidor aparte; respaldo = copiar un archivo. Al principio era better-sqlite3, que en Windows pedía compilar con Visual Studio: se cambió el 2/1/2027 |
 | IA | API de Claude (modelo de la familia Opus), salidas estructuradas | Mejor calidad para textos y criterio visual; el esquema garantiza JSON válido |
 | Pruebas | `node --test` | Incluido en Node, sin dependencias extra |
 | Despliegue | Imagen Docker | Corre igual en la computadora de desarrollo y en el servidor |

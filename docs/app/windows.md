@@ -69,6 +69,20 @@ npm install; npm run instalar-navegador
 cd app; npm install; npm run build
 ```
 
+No hace falta Visual Studio ni ningún compilador: la app usa la base de datos que viene con Node.
+
+### Para actualizar la app
+
+Cuando haya cambios nuevos (o si `npm install` falló con un error de `better-sqlite3` o de Visual Studio, que era de una versión anterior), desde la carpeta `Creacion-de-videos-iita`:
+
+```powershell
+git pull
+```
+
+```powershell
+cd app; npm install; npm run build
+```
+
 ## 3. Google Drive para computadoras
 
 1. Instalarlo desde <https://www.google.com/drive/download/> y entrar con la cuenta de Google del equipo.
