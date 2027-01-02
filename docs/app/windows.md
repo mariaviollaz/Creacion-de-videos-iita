@@ -73,7 +73,11 @@ No hace falta Visual Studio ni ningún compilador: la app usa la base de datos q
 
 ### Para actualizar la app
 
-Cuando haya cambios nuevos (o si `npm install` falló con un error de `better-sqlite3` o de Visual Studio, que era de una versión anterior), desde la carpeta `Creacion-de-videos-iita`:
+Cuando haya cambios nuevos (o si `npm install` falló con un error de `better-sqlite3` o de Visual Studio, que era de una versión anterior), cerrar la app (`Ctrl + C`) y, desde la carpeta `Creacion-de-videos-iita`:
+
+```powershell
+git checkout -- biblioteca/catalogo.json biblioteca/catalogo.md
+```
 
 ```powershell
 git pull
@@ -82,6 +86,8 @@ git pull
 ```powershell
 cd app; npm install; npm run build
 ```
+
+El primer comando descarta lo que «Actualizar biblioteca» anotó en el catálogo de esta computadora. Si no, `git pull` se niega a traer el catálogo nuevo, que es el que tiene las descripciones. No se pierde nada: después de abrir la app, tocar otra vez **Actualizar biblioteca** y vuelve a sumar lo que falte.
 
 ## 3. Google Drive para computadoras
 
