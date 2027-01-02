@@ -15,7 +15,7 @@
       "plantilla": "escena",
       "dur": 2.5,
       "video": {
-        "archivo": "biblioteca/medios/2026-12_proyecto-otto/WA0046.mp4",
+        "archivo": "biblioteca/medios/2026-12_proyecto-otto/VID-20261221-WA0046.mp4",
         "desde": 5.0
       },
       "params": {
@@ -30,7 +30,7 @@
       "plantilla": "escena",
       "dur": 2.5,
       "params": {
-        "imagen": "biblioteca/medios/2026-12_proyecto-otto/WA0066.jpg",
+        "imagen": "biblioteca/medios/2026-12_proyecto-otto/IMG-20261221-WA0066.jpg",
         "encuadre": "tarjeta",
         "movimiento": "acercar",
         "titulo": "Construí tu robot"
@@ -44,7 +44,7 @@
       "plantilla": "escena",
       "dur": 2.5,
       "params": {
-        "imagen": "biblioteca/medios/2026-12_proyecto-otto/WA0067.jpg",
+        "imagen": "biblioteca/medios/2026-12_proyecto-otto/IMG-20261221-WA0067.jpg",
         "encuadre": "tarjeta",
         "movimiento": "acercar",
         "titulo": "Programalo con Arduino"
@@ -58,7 +58,7 @@
       "plantilla": "escena",
       "dur": 2.5,
       "video": {
-        "archivo": "biblioteca/medios/2026-12_proyecto-otto/WA0068.mp4",
+        "archivo": "biblioteca/medios/2026-12_proyecto-otto/VID-20261221-WA0068.mp4",
         "desde": 12.0
       },
       "params": {
@@ -71,7 +71,7 @@
       "plantilla": "escena",
       "dur": 2.8,
       "params": {
-        "imagen": "biblioteca/medios/2026-12_proyecto-otto/WA0082.jpg",
+        "imagen": "biblioteca/medios/2026-12_proyecto-otto/IMG-20261221-WA0082.jpg",
         "encuadre": "tarjeta",
         "movimiento": "acercar",
         "titulo": "Con tu propio estilo"
@@ -95,7 +95,7 @@
       "plantilla": "escena",
       "dur": 2.5,
       "params": {
-        "imagen": "biblioteca/medios/2026-12_proyecto-otto/WA0064.jpg",
+        "imagen": "biblioteca/medios/2026-12_proyecto-otto/IMG-20261221-WA0064.jpg",
         "encuadre": "tarjeta",
         "movimiento": "acercar",
         "etiqueta": "En el IITA",
@@ -110,7 +110,7 @@
       "plantilla": "escena",
       "dur": 2.5,
       "video": {
-        "archivo": "biblioteca/medios/2026-12_proyecto-otto/WA0070.mp4",
+        "archivo": "biblioteca/medios/2026-12_proyecto-otto/VID-20261221-WA0070.mp4",
         "desde": 3.0
       },
       "params": {
@@ -133,7 +133,7 @@
       "plantilla": "escena",
       "dur": 4.5,
       "video": {
-        "archivo": "biblioteca/medios/2026-12_proyecto-otto/WA0045.mp4",
+        "archivo": "biblioteca/medios/2026-12_proyecto-otto/VID-20261221-WA0045.mp4",
         "desde": 12.0
       },
       "params": {

@@ -184,10 +184,11 @@ def cmd_escanear(a):
         vistos.add(i)
         previo = cat["archivos"].get(i, {})
         st = ruta.stat()
-        if previo and not a.todo and previo.get("bytes") == st.st_size and not previo.get("faltante"):
+        mini = MINIATURAS / f"{i}.jpg"
+        # Las miniaturas no van a git: en una computadora nueva se arman de nuevo, aunque el archivo no haya cambiado.
+        if previo and not a.todo and previo.get("bytes") == st.st_size and not previo.get("faltante") and mini.exists():
             continue
         tipo = "foto" if ruta.suffix.lower() in FOTOS else "video"
-        mini = MINIATURAS / f"{i}.jpg"
         try:
             datos = escanear_foto(ruta, mini) if tipo == "foto" else \
                 escanear_video(ruta, mini, MINIATURAS / f"{i}-hoja.jpg")
